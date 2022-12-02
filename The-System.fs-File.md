@@ -1,0 +1,1 @@
+This page (in the future) explains how to configure BlastForth.
