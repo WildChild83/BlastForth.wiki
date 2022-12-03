@@ -15,10 +15,10 @@ Once installed, open a terminal window and execute the command `gforth`. Once in
 
 This sequence tells the interpreter to push a "2" then a "3" onto the stack, add them together, and type the result back to you. If everything comes back "ok" then you have successfully coded in the Forth language. Type the word `bye` and press Enter to leave the Gforth environment.
 
-### 3) Read the book Starting Forth by Leo Brodie.
+### 3) Read the book *Starting* Forth by Leo Brodie.
 Now that you have a working Forth on your computer, you need to learn how to use it!
 
-Use Gforth to work through the code excercises in the book, which can be read online for free:  
+Use Gforth to work through the code excercizes in the book, which can be read online for free:  
 https://www.forth.com/starting-forth/
 
 ### 4) Install a Genesis/Megadrive emulator.
@@ -87,7 +87,7 @@ If you remove the initial space then the interpreter will treat `."Hello,` as a 
 `begin again ;`  
 "Begin" marks the beginning of a loop, and "again" causes an unconditional jump back to "begin." Thus the phrase `begin again` produces an infinite loop. You will eventually expand this into your "main program loop." The `;` (semicolon) marks the end of whatever word is currently being defined, which in this case is `:entry`.
 
-If `:entry` returns to its caller, a runtime exception gets thrown and the system hangs.
+If `:entry` returns to its caller, then a runtime exception gets thrown (when in debug mode) or the system soft-resets (in release mode).
 
 `romfile: test.gen`  
 This tells the interpreter to write your compiled program to the specified disk file, free it from memory, and exit the host environment. It is always the last statement in your code.
