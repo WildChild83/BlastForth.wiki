@@ -134,57 +134,42 @@ Multiply two signed half-cell (16-bit) numbers, producing a signed single-cell r
 Multiply two unsigned half-cell numbers, producing an unsigned single-cell result.
 
 `um/mod` *( udlo udhi u -- umod uquot )*  "U M slash mod"  
-Perform *unsigned* division.  Divide double-cell number *ud* by *u*, returning the quotient and modulus (remainder).
+Perform 64/32-bit *unsigned* division.  Divide double-cell number *ud* by *u*, returning the quotient and modulus.
 
 `fm/mod` *( dlo dhi n -- mod quot )*  "F M slash mod"  
-Perform *floored signed* division.  The quotient is always rounded toward negative infinity and the modulus is always positive.
+Perform 64/32-bit *signed floored* division.  The quotient is always rounded toward negative infinity and the *modulus* takes the sign of the divisor.
 
 `sm/rem` *( dlo dhi n -- rem quot )*  "S M slash rem"  
-Perform *symmetric signed* division.  The quotient is rounded toward zero and the remainder can be positive or negative.
+Perform 64/32-bit *signed symmetric* division.  The quotient is rounded toward zero and the *remainder* takes the sign of the dividend.
 
-*NOTE: The following operators use symmetric division by default.  This can be changed in the Project Attributes portion of the "system.fs" file if you want floored division instead.*
+`u/` *( u1 u2 -- quot )*  "U slash"  
+`/f` *( n1 n2 -- quot )*  "slash F"  
+`/s` *( n1 n2 -- quot )*  "slash S"  
+Perform 32-bit *unsigned, floored,* or *symmetric* division and return the quotient.
 
-`/` *( n1 n2 -- n' )*  "slash"  
-Divide *n1* by *n2* using signed division.
-
-`u/` *( u1 u2 -- u' )*  "U slash"  
-Divide *u1* by *u2* using unsigned division.
-
-`mod` *( n1 n2 -- n')*  "mod"  
-Perform *signed* division and return the *modulus* (remainder).
-
-`umod` *( u1 u2 -- u' )*  "U mod"  
-Perform *unsigned* division and return the *modulus* (remainder).
-
-`/mod` *( n1 n2 -- mod quot )*  "slash mod"  
-Perform *signed* division and return the modulus and quotient.
+`umod` *( u1 u2 -- umod )*  "U mod"  
+`mod` *( n1 n2 -- mod )*  "mod"  
+`rem` *( n1 n2 -- rem )*  "rem"  
+Perform 32-bit *unsigned, floored,* or *symmetric* division and return the modulus/remainder.
 
 `u/mod` *( u1 u2 -- umod uquot )*  "U slash mod"  
-Perform *unsigned* division and return the modulus and quotient.
+`/mod` *( n1 n2 -- mod quot )*  "slash mod"  
+`/rem` *( n1 n2 -- rem quot )*  "slash rem"  
+Perform 32-bit *unsigned, floored,* or *symmetric* division and return both the quotient and the modulus/remainder.
 
+`u*/` *( u1 u2 u3 -- uquot )*  "U star slash"  
+`*/f` *( n1 n2 n3 -- quot )*  "star slash F"  
+`*/s` *( n1 n2 n3 -- quot )*  "star slash S"  
+Multiply *u1/n1* by *u2/n2* producing a double-cell intermediate result, then divide it by *u3/n3* producing a single-cell final result.  These words allows fractions to be implemented with integers only, without risk of overflow.
+
+`u*/mod` *( u1 u2 u3 -- umod uquot )*  "U star slash mod"  
+`*/mod` *( n1 n2 n3 -- mod quot )*  "star slash mod"  
+`*/rem` *( n1 n2 n3 -- rem quot )*  "star slash rem"  
+Like `*/` but these also return the modulus/remainder of the division operation.
+
+`/` *( n1 n2 -- quot )*  "slash"  
 `*/` *( n1 n2 n3 -- n' )*  "star slash"  
-Multiply *n1* by *n2* producing a double-cell intermediate result, then divide it by *n3* producing a single-cell final result.  This word allows fractions to be implemented with integers only, without risk of overflow.
-
-`*/mod` *( n1 n2 n3 -- mod n' )*  "star slash mod"  
-Like `*/` but also returns the modulus (remainder) of the division operation.
-
-`u*/` *( u1 u2 u3 -- u' )*  "U star slash"  
-`u*/mod` *( u1 u2 u3 -- mod u' )*  "U star slash mod"  
-Like `*/` and `*/mod` but these work on unsigned numbers.
-
-`/f` *( n1 n2 -- quot )*  "slash F"  
-`modf` *( n1 n2 -- mod )*  "mod F"  
-`/modf` *( n1 n2 -- mod quot )*  "slash mod F"  
-`*/f` *( n1 n2 n3 -- n' )*  "star slash F"  
-`*/modf` *( n1 n2 -- mod n' )*  "star slash mod F"  
-Force the use of floored division.
-
-`/s` *( n1 n2 -- quot )*  "slash S"  
-`mods` *( n1 n2 -- rem )*  "mod S"  
-`/mods` *( n1 n2 -- rem quot )*  "slash mod S"  
-`*/s` *( n1 n2 n3 -- n' )*  "star slash S"  
-`*/mods` *( n1 n2 -- rem n' )*  "star slash mod S"  
-Force the use of symmetric division.
+Depending on your Project Settings, these will either be aliases for `/s` and `*/s` (the default), or for `/f` and `*/f` if `FlooredDivision` is true.
 
 `s>d` *( n -- dlo dhi )*  "S to D"  
 Convert a signed *single*-cell number to a *double*-cell number.
@@ -214,6 +199,19 @@ Multiply or divide by a small power of 2.  These are faster than `lshift` and `r
 `d1-` *( dlo dhi -- d'lo d'hi )*  "D one minus"  
 `d2*` *( dlo dhi -- d'lo d'hi )*  "D two star"  
 `d2/` *( dlo dhi -- d'lo d'hi )*  "D two slash"  
+Modify a double-cell number by a small amount.
+
+`ilog2` *( u -- u' )*  "I log two"  
+Return the *base-2* logarithm of an unsigned integer.
+
+`ilog10` *( u -- u' )*  "I log ten"  
+Return the *base-10* logarithm of an unsigned integer.
+
+`iroot2` *( u -- u' )*  "I root two"  
+Compute the *integer square root* of *u*.  The unsigned result is truncated toward zero.
+
+`power2` *( u -- u' )*  "power two"  
+Increase *u* to the nearest power-of-two.  If *u* is already a power-of-two then it is not changed.
 
 # Bitwise Operators
 
