@@ -410,7 +410,7 @@ Create a new user value.  A `value` is the same as a `variable`, except whereas 
 
 *Example usage:*  
 `value alive`  
-`: die ( -- ) false to alive`  
+`: die ( -- ) false to alive ;`  
 `: mainloop ( -- ) begin alive while ... repeat ;`  
 
 `hvariable` *( "name" -- )*  "H variable"  
