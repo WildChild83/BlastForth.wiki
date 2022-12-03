@@ -201,17 +201,19 @@ Multiply or divide by a small power of 2.  These are faster than `lshift` and `r
 `d2/` *( dlo dhi -- d'lo d'hi )*  "D two slash"  
 Modify a double-cell number by a small amount.
 
-`ilog2` *( u -- u' )*  "I log two"  
+`log2` *( u -- u' )*  "I log two"  
 Return the *base-2* logarithm of an unsigned integer.
 
-`ilog10` *( u -- u' )*  "I log ten"  
+`log10` *( u -- u' )*  "I log ten"  
 Return the *base-10* logarithm of an unsigned integer.
-
-`iroot2` *( u -- u' )*  "I root two"  
-Compute the *integer square root* of *u*.  The unsigned result is truncated toward zero.
 
 `power2` *( u -- u' )*  "power two"  
 Increase *u* to the nearest power-of-two.  If *u* is already a power-of-two then it is not changed.
+
+`root2` *( u -- u' )*  "I root two"  
+Compute the *integer square root* of *u*.  The unsigned result is truncated toward zero.
+
+`sqrt` is a synonym for `root2`.
 
 # Bitwise Operators
 
