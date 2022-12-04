@@ -44,14 +44,14 @@ Ok then. Here we go:
 include system.fs
 Forth definitions
     
-:entry
+: entry
     ." Hello, world!"
     begin again ;
 
 romfile: test.gen
 ```
 
-Note the presence of a space between `."` and `Hello,` and between `again` and `;`. These spaces are mandatory. Also notice there *isn't* a space within `:entry`. This is also mandatory and will be explained shortly.
+Note the space between `."` and `Hello,` between `:` and `entry`, and between `again` and `;`. These spaces are all mandatory.
 
 Now open a terminal in your *Project* folder and execute the following command:
 
@@ -77,8 +77,8 @@ A Forth system contains hundreds or thousands of words, and these words are orga
 
 It is good programming practice for each source file to indicate which glossary its words belong to. This indication must come *after* any `include` statements, because included files might change the current glossary to something else.
 
-`:entry`  
-Specifies the entry point of your application. When you launch your program, BlastForth first boots the system into a useable state, then it calls `:entry` and your code is in control from there.
+`: entry`  
+Specifies the entry point of your application.  The `:` (colon) marks the beginning of a *colon definition* and places the interpreter into *compilation state*.  Everything between `: entry` and `;` (semicolon) is the runtime definition of `entry`.  When you launch your program, BlastForth first boots the system into a useable state, then it calls `entry` and your code is in control from there.
 
 `." Hello, world!"`  
 This phrase consists of two parts: the `."` is one parseable token, and `Hello, world!"` is the other. In the Forth language, ALL tokens must be separated by spaces.  As a result, quoted strings are always preceded by a single space, and this space is NOT part of the string itself.
@@ -86,9 +86,9 @@ This phrase consists of two parts: the `."` is one parseable token, and `Hello, 
 If you remove the initial space then the interpreter will treat `."Hello,` as a single word, resulting in an "undefined word" error.
 
 `begin again ;`  
-"Begin" marks the beginning of a loop, and "again" causes an unconditional jump back to "begin." Thus the phrase `begin again` produces an infinite loop. You will eventually expand this into your "main program loop." The `;` (semicolon) marks the end of whatever word is currently being defined, which in this case is `:entry`.
+"Begin" marks the beginning of a loop, and "again" causes an unconditional jump back to "begin." Thus the phrase `begin again` produces an infinite loop. You will eventually expand this into your "main program loop." The `;` (semicolon) marks the end of the current colon definition and returns the interpreter to *interpretation state.*
 
-If `:entry` returns to its caller then a runtime exception will be thrown (when in debug mode) or the system soft-resets (in release mode).
+If `entry` returns to its caller then a runtime exception will be thrown (when in debug mode) or the system soft-resets (in release mode).
 
 `romfile: test.gen`  
 This tells the interpreter to write your compiled program to the specified disk file, free it from memory, and exit the host environment. It is always the last statement in your code.
