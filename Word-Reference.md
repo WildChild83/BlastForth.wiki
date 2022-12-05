@@ -1,4 +1,4 @@
-This page shows all the words provided by the BlastForth environment.
+This page shows all the words provided by BlastForth.
 
 Forth environments use a *dual stack* machine architecture.  The *Data Stack* holds the numbers that get passed as arguments to the various words, and it also holds the return values produced by those words.  The *Return Stack* holds the return addresses of nested subroutine calls.  The use of a dual-stack architecture means there is no need to allocate a "stack frame," nor push registers, when a word invokes another word.  This makes subroutine calls very fast.
 
@@ -127,12 +127,6 @@ Multiply two single-cell (32-bit) numbers, producing a single-cell result.  Work
 `um*` *( u1 u2 -- udlo udhi )*  "U M star"  
 *Unsigned mixed* muliplication: multiply two unsigned single-cell numbers, producing an unsigned double-cell result.
 
-`h*` *( h1 h2 -- n )*  "H star"  
-Multiply two signed half-cell (16-bit) numbers, producing a signed single-cell result.
-
-`uh*` *( uh1 uh2 -- u )*  "U H star"  
-Multiply two unsigned half-cell numbers, producing an unsigned single-cell result.
-
 `um/mod` *( udlo udhi u -- umod uquot )*  "U M slash mod"  
 Perform 64/32-bit *unsigned* division.  Divide double-cell number *ud* by *u*, returning the quotient and modulus.
 
@@ -201,16 +195,16 @@ Multiply or divide by a small power of 2.  These are faster than `lshift` and `r
 `d2/` *( dlo dhi -- d'lo d'hi )*  "D two slash"  
 Modify a double-cell number by a small amount.
 
-`log2` *( u -- u' )*  "I log two"  
+`log2` *( u -- u' )*  "log two"  
 Return the *base-2* logarithm of an unsigned integer, truncated toward zero.
 
-`log10` *( u -- u' )*  "I log ten"  
+`log10` *( u -- u' )*  "log ten"  
 Return the *base-10* logarithm of an unsigned integer, truncated toward zero.
 
 `power2` *( u -- u' )*  "power two"  
 Increase *u* to the nearest power-of-two.  If *u* is already a power-of-two then it is not changed.
 
-`root2` *( u -- u' )*  "I root two"  
+`root2` *( u -- u' )*  "root two"  
 Compute the *integer square root* of *u*.  The unsigned result is truncated toward zero.
 
 `sqrt` is a synonym for `root2`.
@@ -273,6 +267,54 @@ Push a *true flag* onto the stack.  A true flag is a cell with all bits set.
 
 `false` *( -- flag )*  "false"  
 Push a *false flag* onto the stack.  A false flag has all bits cleared.
+
+`flag` *( n -- flag )*  "flag"  
+Convert *n* to a *well-formed flag* (all bits either set or cleared).  If *n* is non-zero convert it to a *true* flag, otherwise return a *false* flag.
+
+`not` *( n -- flag )*  "not"  
+If *n* is zero then return *true*, otherwise return *false*.
+
+# Comparators
+
+`0=` *( n -- flag )*  "zero equal"  
+Return *true* if *n* is zero, otherwise *false*.  Equivalent to `not`.
+
+`0<>` *( n -- flag )*  "zero not equal"  
+Return *true* if *n* is non-zero, otherwise *false*.  Equivalent to `flag`.
+
+`0<` *( n -- flag )*  "zero less"  
+`0<=` *( n -- flag )*  "zero less or equal"  
+`0>` *( n -- flag )*  "zero greater"  
+`0>=` *( n -- flag )*  "zero greater or equal"  
+Return *true* if *n* meets the specified condition, otherwise *false*.
+
+`d0=` *( dlo dhi -- flag )*  "D zero equal"  
+`d0<>` *( dlo dhi -- flag )*  "D zero not equal"  
+`d0<` *( dlo dhi -- flag )*  "D zero less"  
+`d0<=` *( dlo dhi -- flag )*  "D zero less or equal"  
+`d0>` *( dlo dhi -- flag )*  "D zero greater"  
+`d0>=` *( dlo dhi -- flag )*  "D zero greater or equal"  
+Compare a double-cell number to zero.
+
+`<` *( n1 n2 -- flag )*  "less"  
+Return *true* if *n1<n2*, otherwise *false*, comparing *signed* numbers.
+
+`<=` *( n1 n2 -- flag )*  "less or equal"  
+`>` *( n1 n2 -- flag )*  "greater"  
+`>=` *( n1 n2 -- flag )*  "greater or equal"  
+Perform a *signed* comparison of *n1* and *n2*.
+
+`u<` *( u1 u2 -- flag )*  "U less or equal"  
+`u<=` *( u1 u2 -- flag )*  "U less or equal"  
+`u>` *( u1 u2 -- flag )*  "U greater"  
+`u>=` *( u1 u2 -- flag )*  "U greater or equal"  
+Perform an *unsigned* comparison of *u1* and *u2*.
+
+`d<` *( d1lo d1hi d2lo d2hi -- flag )*  "D less"  
+`d<=` *( d1lo d1hi d2lo d2hi -- flag )*  "D less or equal"  
+`d>` *( d1lo d1hi d2lo d2hi -- flag )*  "D greater"  
+`d>=` *( d1lo d1hi d2lo d2hi -- flag )*  "D greater or equal"  
+Perform a *signed* comparison of double-cell numbers *d1* and *d2*.
 
 # Flow Control
 
