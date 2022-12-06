@@ -316,6 +316,9 @@ Perform an *unsigned* comparison of *u1* and *u2*.
 `d>=` *( d1lo d1hi d2lo d2hi -- flag )*  "D greater or equal"  
 Perform a *signed* comparison of double-cell numbers *d1* and *d2*.
 
+`within` *( n lo hi -- flag )*  "within"  
+Return *true* if *lo<=n<hi*, false otherwise.
+
 # Flow Control
 
 `if` *( n -- )*  
@@ -380,6 +383,9 @@ Use `culminate` with `loop`.
 If the step value is *positive*, use `+culminate` with `+loop` and `-culminate` with `-loop`.  
 If the step value is *negative*, use `/culminate`.  
 
+`bounds` *( addr u -- limit index )*  "bounds"  
+Convert the memory range starting at address *addr* and extending *u* bytes in length into a *limit* and *index* suitable for use by `do` or `?do`.  Equivalent to `over + swap`.
+
 # Memory Access
 
 `@` *( addr -- n )*  "fetch"  
@@ -406,7 +412,9 @@ Fetch a half cell or char and *sign extend* it to a full 32-bit cell.
 
 # Defining Words
 
-Aka "words that create new words."  Certain words in this section parse the next token from the input buffer and create a new word with that token as its name.  This is annotated with *"name"* in the Defining Word's stack comment.
+These are words that create new words.  Certain words in this section parse the next token from the input buffer and create a new word with that token as its name.  This is annotated with *"name"* in the Defining Word's stack comment.
+
+Unless otherwise noted, these words must be used in *interpretation state* (i.e. outside of another word's definition), not in *compilation state* (i.e. inside a colon definition or assembly primitive).
 
 `create` *( "name" -- )*  "create"  
 *Create* a new word named *"name"* and place its code field in ROM at the current position of the ROMspace pointer.  When invoked, the new word pushes its ROM address onto the Data Stack, allowing software to access whatever data is at that position in ROM.  This region of data is called the *data field* of the Created Word.  The "type" of the data depends on how the Created Word is used by other parts of the program.  All other Defining Words implicitly invoke `create`.
@@ -427,7 +435,15 @@ Create a new *colon definition* and switch the environment to *compilation state
 `: checkpoint ( n -- ) start-location !   rings @ 50 >= if bonus-stage endif ;`
 
 `;` *( -- )*  "semicolon"  
-Finalize the currently-compiling colon definition, and switch the environment back to *interpretation state*.
+Finalize the currently-compiling colon definition, and switch the environment back to *interpretation state*.  `;` is a *compile-only word*, which means it can only occur in *compilation state*.
+
+`code` *( "name" -- )*  "code"  
+Create a new *assembly primitive*, also called a "Code Word," and make `Assembler` the current glossary.  The body of an assembly primitive is defined using the built-in assembler rather than the Forth compiler, but otherwise a primitive functions exactly like a word defined with `:`.
+
+*Example usage:*  
+`code #object ( index -- addr ) 4 # tos lsl, objects # tos add, next`  
+
+*See [exists in the future] for more information on using the assembler.*
 
 `constant` *( n "name" -- )*  "constant"  
 Create a new *constant* and place *n* in the constant's data field.  When invoked, the new word pushes *n* onto the Data Stack.
@@ -463,4 +479,33 @@ Create a new user value.  A `value` is the same as a `variable`, except whereas 
 `2value` *( "name" -- )*  "two value"  
 Allot RAM buffers of various widths.
 
+`to` *( x "name" -- )*  "to"  
+Store *x* at the address associated with *"name"*, which must have been previously defined as a *value*.  The number of bytes written to memory corresponds to the type of *value* that was used to define *"name"*.  If *"name"* is a `2value` then *x* is a double-cell number.  `to` is a compile-only word.
+
+`+to` *( x "name" -- )*  "plus to"  
+Similar to `to`, but this word *adds* its argument to the number at the address specified by *"name"*.  `+to` is also a compile-only word.
+
+`defer` *( "name" -- )*  "defer"  
+Create a Deferred Word.  Allot 4 bytes of RAM to hold an *execution token* ("xt") which is executed when *"name"* is invoked.  Deferred Words are the equivalent of "function pointers" in other languages.
+
+`is` *( xt "name" -- )*  "is"  
+Store the given *xt* (execution token) at the address associated with *"name"*, which must have been defined with `defer`.  When *"name"* is invoked it will execute *xt*.  `is` is a compile-only word.
+
+*Example usage:*  
+`defer cpu-player`  
+`: easy-ai ( -- ) ... ;`  
+`: hard-ai ( -- ) ... ;`  
+`: set-difficulty ( flag -- ) if ['] hard-ai else ['] easy-ai endif is cpu-player ;`  
+
+`action-of` *( "name" -- xt )*  "action of"  
+Return the *xt* that *"name"* is set to execute.  *"name"* must have been defined with `defer`.  `action-of` is a compile-only word.
+
+`defer@` *( xt1 -- xt2 )*  "defer fetch"  
+Like `action-of`, but `defer@` takes its argument from the stack instead of parsing it from the input buffer.  *xt1* must be the execution token for a Deferred Word.  `defer@` is a compile-only word.
+
+`defer!` *( xt1 xt2 -- )*  "defer store"  
+Store *xt1* into the Deferred Word represented by *xt2*.  `defer!` is a compile-only word.
+
+`rawcode` *( "name" -- )*  "raw code"  
+Create an assembly subroutine.  Works just like `code`, except `rawcode` does not place a *code field* into the program ROM.  As a result, *"name"* cannot be invoked from a Forth colon definition, but only from another assembly routine using the CPU's jump or branch instructions.
 
