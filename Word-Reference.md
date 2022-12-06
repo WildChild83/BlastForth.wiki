@@ -395,7 +395,7 @@ Discard the loop parameters and branch forward to a corresponding `loop`, `+loop
 `+culminate` *( R: limit index -- limit index' )*  "plus culminate"  
 `-culminate` *( R: limit index -- limit index' )*  "minus culminate"  
 `/culminate` *( R: limit index -- limit index' )*  "slash culminate"  
-Similar to `leave` except these merely adjust the loop parameters so that the loop terminates at the end of the current iteration.  The current loop iteration continues and finishes normally.  Which version of `culminate` you should use depends on which version of `loop` you're in, and whether the step value is positive or negative.  Here are the guidelines:
+Similar to `leave` except these adjust the loop parameters so that the loop terminates at the end of the current iteration.  The current loop iteration continues and finishes normally.  Which version of `culminate` you should use depends on which type of `loop` you're in, and whether the step value is positive or negative.  Here are the guidelines:
 
 - Use `culminate` with `loop`.  
 - If the step value is *positive*, use `+culminate` with `+loop` and `-culminate` with `-loop`.  
@@ -418,6 +418,18 @@ Branch to the corresponding `endcase`.
 
 `endcase` *( value -- )*  "end case"  
 Drop *value* and continue execution, exiting the `case..endcase` structure.
+
+*Example usage:*  
+```
+: title-menu ( selection-index -- )
+    case
+        0 of one-player endof
+        1 of two-player endof
+        2 of options    endof
+        3 of credits    endof
+        abort" Invalid selection"
+    endcase ;
+````
 
 # Memory Operations
 
@@ -556,4 +568,10 @@ Like `action-of`, but `defer@` takes its argument from the stack instead of pars
 
 `defer!` *( xt1 xt2 -- )*  "defer store"  
 Store *xt1* into the Deferred Word represented by *xt2*.  `defer!` is a compile-only word.
+
+`'` *( "name" -- xt )*  "tick"  
+Parse *"name"* from the input buffer and return its execution token *xt*.  `'` can only be used in interpretation state (i.e. outside of a colon definition).
+
+`[']` *( "name" -- xt )*  "bracket tick"  
+Parse *"name"* from the input buffer and return its execution token *xt*.  `[']` is a compile-only word.  Use `[']` when compiling and `'` when interpreting.
 
