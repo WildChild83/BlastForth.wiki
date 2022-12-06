@@ -187,6 +187,11 @@ Convert a *double*-cell number to a *single*-cell number.  Equivalent to `drop`.
 `8-` *( n -- n' )*  "eight minus"  
 Increment or decrement by a small power of 2.  These are faster than `+` and `-`.
 
+`char+` and `byte+` are synonyms for `1+`.  
+`char-` and `byte-` are synonyms for `1-`.  
+`half+` and `half-` are synonyms for `2+` and `2-` respectively.  
+`cell+` and `cell-` are synonyms for `4+` and `4-` respectively.  
+
 `2*` *( n -- n' )*  "two star"  
 `4*` *( n -- n' )*  "four star"  
 `8*` *( n -- n' )*  "eight star"  
@@ -194,6 +199,10 @@ Increment or decrement by a small power of 2.  These are faster than `+` and `-`
 `4/` *( n -- n' )*  "four slash"  
 `8/` *( n -- n' )*  "eight slash"  
 Multiply or divide by a small power of 2.  These are faster than `lshift` and `rshift`.
+
+`halves` and `half/` are synonyms for `2*` and `2/` respectively.
+`cells` and `cell/` are synonyms for `4*` and `4/` respectively.
+`bytes`, `byte/`, `chars`, and `char/` are defined as null operations.
 
 `d1+` *( dlo dhi -- d'lo d'hi )*  "D one plus"  
 `d1-` *( dlo dhi -- d'lo d'hi )*  "D one minus"  
@@ -487,6 +496,9 @@ Unless otherwise noted, the words in this section must be used in *interpretatio
 `c,` *( c -- )*  "C comma"  
 `2,` *( dlo dhi -- )*  "two comma"  
 *Compile* the top-of-stack item into the *data field* in ROM of the most recent Created Word.  Different versions exist for compiling 32-bit *cells* (`,`), 16-bit *half cells* (`h,`), 8-bit *chars* (`c,`), and 64-bit *double cells* (`2,`).
+
+`zeroes,` *( u -- )*  "zeroes comma"  
+Append *u* bytes, all with a value of zero, to the data field of the most recent Created Word.
 
 `:` *( "name" -- )*  "colon"  
 Create a new *colon definition* and switch the environment to *compilation state*.  Compile each subsequent word's address into the *data field* of the new colon definition (using `,`), until a `;` (semicolon) is encountered.  Once compiled, the new word can be invoked by other words like a "subroutine call."
