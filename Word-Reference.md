@@ -606,6 +606,12 @@ Unless otherwise noted, the words in this and all subsequent sections are *compi
 `emit` *( c -- )*  "emit"  
 Display the character *c* on the terminal and advance the cursor.
 
+`space` *( -- )*  "space"  
+Emit one space to the terminal.  Equivalent to `bl emit`.
+
+`spaces` *( n -- )*  "spaces"  
+If *n* is greater than zero, emit *n* spaces to the terminal.
+
 `type` *( addr u -- )*  "type"  
 Display the string described by *addr, u* on the terminal and advance the cursor accordingly.
 
@@ -624,5 +630,13 @@ Parse *"name"* from the input buffer and return the first character of *"name"*,
 `bl` *( -- c )*  "B L"  
 Push the character code for a *blank* (i.e. space) onto the stack.  Because the text parser uses whitespace as the delimiter between tokens, this is the only way for software to get the blank character. `bl` is a state-smart word and can be used in both interpretation and compilation states.
 
+`s"` *( "text" -- addr u )*  "S quote"  
+Parse *"text"*, delimited by a double quote (") character, from the input buffer and compile the string into the current colon definition.  When executed, push the string's starting address *addr* and length *u* onto the stack.
+
+`."` *( "text" -- )*  "dot quote"  
+Similar to `s"`, except `."` types the string on the terminal display instead of pushing it onto the stack.  `."` is the standard way to display a message to the user.
+
+`.(` *( "text" -- )*  "dot paren"  
+Parse *"text"*, delimited by a *right parenthesis* character, and display the string immediately, at compile time, on the host machine's terminal.  Nothing is compiled into the ROM file.  `.(` is the standard way to display a message to the *programmer*.
 
 
