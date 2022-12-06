@@ -480,13 +480,13 @@ Create a new user value.  A `value` is the same as a `variable`, except whereas 
 Allot RAM buffers of various widths.
 
 `to` *( x "name" -- )*  "to"  
-Store *x* at the address associated with *"name"*, which must have been previously defined as a *value*.  The number of bytes written to memory corresponds to the type of *value* that was used to define *"name"*.  If *"name"* is a `2value` then *x* is a double-cell number.  `to` is a compile-only word.
+Store *x* at the address associated with *"name"*, which must have been previously defined as a `value`.  The number of bytes written to memory corresponds to the type of `value` that was used to define *"name"*.  If *"name"* is a `2value` then *x* is a double-cell number.  `to` is a compile-only word.
 
 `+to` *( x "name" -- )*  "plus to"  
 Similar to `to`, but this word *adds* its argument to the number at the address specified by *"name"*.  `+to` is also a compile-only word.
 
 `defer` *( "name" -- )*  "defer"  
-Create a Deferred Word.  Allot 4 bytes of RAM to hold an *execution token* ("xt") which is executed when *"name"* is invoked.  Deferred Words are the equivalent of "function pointers" in other languages.
+Create a Deferred Word.  Allot one cell (4 bytes) of RAM to hold an *execution token* ("xt") which is executed whenever *"name"* is invoked.  Deferred Words are Forth's equivalent of "function pointers" in other languages.
 
 `is` *( xt "name" -- )*  "is"  
 Store the given *xt* (execution token) at the address associated with *"name"*, which must have been defined with `defer`.  When *"name"* is invoked it will execute *xt*.  `is` is a compile-only word.
