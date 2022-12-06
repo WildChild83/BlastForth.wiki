@@ -269,10 +269,10 @@ Push a *true flag* onto the stack.  A true flag is a cell with all bits set.
 Push a *false flag* onto the stack.  A false flag has all bits cleared.
 
 `flag` *( n -- flag )*  "flag"  
-Convert *n* to a *well-formed flag* (all bits either set or cleared).  If *n* is non-zero convert it to a *true* flag, otherwise return a *false* flag.
+Convert *n* to a *well-formed flag* (all bits either set or cleared).  If *n* is non-zero convert it to a *true* flag, otherwise *false*.
 
 `not` *( n -- flag )*  "not"  
-If *n* is zero then return *true*, otherwise return *false*.
+If *n* is zero then return *true*, otherwise *false*.
 
 # Comparators
 
@@ -317,7 +317,7 @@ Perform an *unsigned* comparison of *u1* and *u2*.
 Perform a *signed* comparison of double-cell numbers *d1* and *d2*.
 
 `within` *( n lo hi -- flag )*  "within"  
-Return *true* if *lo<=n<hi*, false otherwise.
+Return *true* if *lo<=n<hi*, otherwise *false*.
 
 # Flow Control
 
