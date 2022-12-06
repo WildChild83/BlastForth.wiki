@@ -118,6 +118,12 @@ Perform arithmetic (two's complement) inversion on the top stack item.
 `um+` *( dlo dhi  u -- d'lo 'dhi )*  "U M plus"  
 *Unsigned mixed* addition: add an unsigned number to a double-cell number.
 
+`under+` *( n1 n2 n3 -- n' n2 )*  "under plus"  
+Add the top-of-stack to the thirdmost item, making the secondmost item the new top-of-stack.
+
+`under-` *( n1 n2 n3 -- n' n2 )*  "under minus"  
+Subtract the top-of-stack from the thirdmost item, making the secondmost item the new top-of-stack.
+
 `*` *( n1 n2 -- n' )*  "star"  
 Multiply two single-cell (32-bit) numbers, producing a single-cell result.  Works on both signed and unsigned numbers.
 
@@ -296,8 +302,14 @@ Return *true* if *n* meets the specified condition, otherwise *false*.
 `d0>=` *( dlo dhi -- flag )*  "D zero greater or equal"  
 Compare a double-cell number to zero.
 
+`=` *( n1 n2 -- flag )*  "equal"  
+Return *true* if *n1* equals *n2*, otherwise *false.*
+
+`<>` *( n1 n2 -- flag )*  "not equal"  
+Return *true* if *n1* does not equal *n2*, otherwise *false.*
+
 `<` *( n1 n2 -- flag )*  "less"  
-Return *true* if *n1<n2*, otherwise *false*, comparing *signed* numbers.
+Return *true* if *n1* is less than *n2*, otherwise *false*, comparing *signed* numbers.
 
 `<=` *( n1 n2 -- flag )*  "less or equal"  
 `>` *( n1 n2 -- flag )*  "greater"  
@@ -310,11 +322,17 @@ Perform a *signed* comparison of *n1* and *n2*.
 `u>=` *( u1 u2 -- flag )*  "U greater or equal"  
 Perform an *unsigned* comparison of *u1* and *u2*.
 
+`d=` *( d1lo d1hi d2lo d2hi -- flag )*  "D equal"  
+`d<>` *( d1lo d1hi d2lo d2hi -- flag )*  "D not equal"  
 `d<` *( d1lo d1hi d2lo d2hi -- flag )*  "D less"  
 `d<=` *( d1lo d1hi d2lo d2hi -- flag )*  "D less or equal"  
 `d>` *( d1lo d1hi d2lo d2hi -- flag )*  "D greater"  
 `d>=` *( d1lo d1hi d2lo d2hi -- flag )*  "D greater or equal"  
-Perform a *signed* comparison of double-cell numbers *d1* and *d2*.
+`ud<` *( ud1lo ud1hi ud2lo ud2hi -- flag )*  "U D less"  
+`ud<=` *( ud1lo ud1hi ud2lo ud2hi -- flag )*  "U D less or equal"  
+`ud>` *( ud1lo ud1hi ud2lo ud2hi -- flag )*  "U D greater"  
+`ud>=` *( ud1lo ud1hi ud2lo ud2hi -- flag )*  "U D greater or equal"  
+Compare double-cell numbers.
 
 `within` *( n lo hi -- flag )*  "within"  
 Return *true* if *lo<=n<hi*, otherwise *false*.
