@@ -489,7 +489,7 @@ Similar to `to`, but this word *adds* its argument to the number at the address 
 Create a Deferred Word.  Allot one cell (4 bytes) of RAM to hold an *execution token* ("xt") which is executed whenever *"name"* is invoked.  Deferred Words are Forth's equivalent of "function pointers" in other languages.
 
 `is` *( xt "name" -- )*  "is"  
-Store the given *xt* (execution token) at the address associated with *"name"*, which must have been defined with `defer`.  When *"name"* is invoked it will execute *xt*.  `is` is a compile-only word.
+Store the given *xt* (execution token) at the address associated with *"name"*, which must have been previously defined with `defer`.  When *"name"* is invoked it will execute *xt*.  `is` is a compile-only word.
 
 *Example usage:*  
 `defer cpu-player`  
@@ -498,7 +498,7 @@ Store the given *xt* (execution token) at the address associated with *"name"*, 
 `: set-difficulty ( flag -- ) if ['] hard-ai else ['] easy-ai endif is cpu-player ;`  
 
 `action-of` *( "name" -- xt )*  "action of"  
-Return the *xt* that *"name"* is set to execute.  *"name"* must have been defined with `defer`.  `action-of` is a compile-only word.
+Return the *xt* that *"name"* is set to execute.  *"name"* must be a Deferred Word.  `action-of` is a compile-only word.
 
 `defer@` *( xt1 -- xt2 )*  "defer fetch"  
 Like `action-of`, but `defer@` takes its argument from the stack instead of parsing it from the input buffer.  *xt1* must be the execution token for a Deferred Word.  `defer@` is a compile-only word.
