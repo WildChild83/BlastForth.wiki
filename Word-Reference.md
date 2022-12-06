@@ -200,9 +200,9 @@ Increment or decrement by a small power of 2.  These are faster than `+` and `-`
 `8/` *( n -- n' )*  "eight slash"  
 Multiply or divide by a small power of 2.  These are faster than `lshift` and `rshift`.
 
-`halves` and `half/` are synonyms for `2*` and `2/` respectively.
-`cells` and `cell/` are synonyms for `4*` and `4/` respectively.
-`bytes`, `byte/`, `chars`, and `char/` are defined as null operations.
+`halves` and `half/` are synonyms for `2*` and `2/` respectively.  
+`cells` and `cell/` are synonyms for `4*` and `4/` respectively.  
+`bytes`, `byte/`, `chars`, and `char/` are defined as null operations.  
 
 `d1+` *( dlo dhi -- d'lo d'hi )*  "D one plus"  
 `d1-` *( dlo dhi -- d'lo d'hi )*  "D one minus"  
