@@ -6,6 +6,8 @@ Since the Data Stack is the primary structure the programmer works with, it is u
 
 This reference uses a *stack effect notation* of the form *( operands -- results )*, where "operands" represents the items on the stack before the word is invoked, and "results" shows the state of the stack after the word returns.  The operands and results portions both have the top-of-stack item on the right and deeper items toward the left.
 
+Unless otherwise noted, BlastForth's words are *"compile only"* and cannot be used in interpretation state.  The words in the *Defining Words* section are an exception to this rule.
+
 # Data Stack Manipulators
 
 `swap` *( a b -- b a )*  
@@ -203,6 +205,11 @@ Multiply or divide by a small power of 2.  These are faster than `lshift` and `r
 `halves` and `half/` are synonyms for `2*` and `2/` respectively.  
 `cells` and `cell/` are synonyms for `4*` and `4/` respectively.  
 `bytes`, `byte/`, `chars`, and `char/` are defined as null operations.  
+
+`byte` *( -- 1 )*  "byte"  
+`half` *( -- 2 )*  "half"  
+`cell` *( -- 4 )*  "cell"  
+Push a literal 1, 2, or 4 onto the stack.  Note that the word `char` is NOT a synonym for `byte`, as it is already has a defined behavior.  See the *String Operators* section for the definition of `char`.
 
 `d1+` *( dlo dhi -- d'lo d'hi )*  "D one plus"  
 `d1-` *( dlo dhi -- d'lo d'hi )*  "D one minus"  
@@ -589,5 +596,33 @@ Parse *"name"* from the input buffer and return its execution token *xt*.  `[']`
 
 `>body` *( xt -- addr )*  "to body"  
 Return the *data field address* of *xt*.  `>body` is a state-smart word: it can be used in both interpretation and compilation states.
+
+# String Operators
+
+Some of the words in this section display output in a terminal environment.  Any word that uses a terminal assumes the system is configured properly, as it is at initial start-up.  Once the background planes are repurposed as graphical displays the terminal words will have undefined behavior.  Words that don't access the terminal directly are always safe to use.
+
+Unless otherwise noted, the words in this and all subsequent sections are *compile-only* words, and cannot be used in interpretation state.
+
+`emit` *( c -- )*  "emit"  
+Display the character *c* on the terminal and advance the cursor.
+
+`type` *( addr u -- )*  "type"  
+Display the string described by *addr, u* on the terminal and advance the cursor accordingly.
+
+`cr` *( -- )*  "C R"  
+Perform a *carriage return*.  Move the terminal cursor to the far left column and one row downward.
+
+`page` *( -- )*  "page"  
+Move the terminal cursor to the top left corner of the active plane and clear the plane to blank characters.
+
+`char` *( "name" -- c )*  "char"  
+Parse *"name"* from the input buffer and return the first character of *"name"*, discarding any subsequent characters.  `char` can only be used in *interpretation* state.
+
+`[char]` *( "name" -- c )*  "bracket char"  
+Parse *"name"* from the input buffer and return the first character of *"name"*, discarding any subsequent characters.
+
+`bl` *( -- c )*  "B L"  
+Push the character code for a *blank* (i.e. space) onto the stack.  Because the text parser uses whitespace as the delimiter between tokens, this is the only way for software to get the blank character. `bl` is a state-smart word and can be used in both interpretation and compilation states.
+
 
 
