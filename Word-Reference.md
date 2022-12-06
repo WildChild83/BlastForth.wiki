@@ -575,3 +575,7 @@ Parse *"name"* from the input buffer and return its execution token *xt*.  `'` c
 `[']` *( "name" -- xt )*  "bracket tick"  
 Parse *"name"* from the input buffer and return its execution token *xt*.  `[']` is a compile-only word.  Use `[']` when compiling and `'` when interpreting.
 
+`>body` *( xt -- addr )*  "to body"  
+Return the *data field address* of *xt*.  `>body` is a state-smart word: it can be used in both interpretation and compilation states.
+
+
