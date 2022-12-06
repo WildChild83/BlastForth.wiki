@@ -397,14 +397,29 @@ Discard the loop parameters and branch forward to a corresponding `loop`, `+loop
 `/culminate` *( R: limit index -- limit index' )*  "slash culminate"  
 Similar to `leave` except these merely adjust the loop parameters so that the loop terminates at the end of the current iteration.  The current loop iteration continues and finishes normally.  Which version of `culminate` you should use depends on which version of `loop` you're in, and whether the step value is positive or negative.  Here are the guidelines:
 
-Use `culminate` with `loop`.  
-If the step value is *positive*, use `+culminate` with `+loop` and `-culminate` with `-loop`.  
-If the step value is *negative*, use `/culminate`.  
+- Use `culminate` with `loop`.  
+- If the step value is *positive*, use `+culminate` with `+loop` and `-culminate` with `-loop`.  
+- If the step value is *negative*, use `/culminate`.  
 
 `bounds` *( addr u -- limit index )*  "bounds"  
-Convert the memory range starting at address *addr* and extending *u* bytes in length into a *limit* and *index* suitable for use by `do` or `?do`.  Equivalent to `over + swap`.
+Convert the memory range starting at address *addr* with length *u* bytes into a *limit* and *index* suitable as arguments to `do` or `?do`.  Equivalent to `over + swap`.
 
-# Memory Access
+`case` *( value -- value )*  "case"  
+Mark the beginning of a `case..endcase` structure.
+
+`of` *( value test --  | value )*  "of"  
+Compare *value* to *test*.  If they are equal, drop them both and continue execution.  If not equal, leave *value* on the stack and branch to a corresponding `endof`.
+
+`of?` *( value condition --  | value )*  "of question"  
+If *condition* is *true*, drop both arguments and continue execution.  If *false*, leave *value* on the stack and branch to a corresponding `endof`.
+
+`endof` *( -- )*  "end of"  
+Branch to the corresponding `endcase`.
+
+`endcase` *( value -- )*  "end case"  
+Drop *value* and continue execution, exiting the `case..endcase` structure.
+
+# Memory Operations
 
 `@` *( addr -- n )*  "fetch"  
 `h@` *( addr -- h )*  "H fetch"  
@@ -427,6 +442,21 @@ Fetch a half cell or char and *sign extend* it to a full 32-bit cell.
 `c+!` *( c addr -- )*  "C plus store"  
 `2+!` *( dlo dhi addr -- )*  "two plus store"  
 *Add* a stack item to the number at the given memory address, and *store* the result at the address in memory.
+
+`move` *( source destination u -- )*  "move"  
+Perform a *block move* operation.  Copy *u* bytes from the region starting at *source* address to the region starting at *destination* address.  If the two regions overlap, `move` will ensure the data is copied correctly.
+
+`cmove` *( source destination u -- )*  "C move"  
+*Move characters* from *source* address to *destination* address.  `cmove` starts at low memory and works upward without checking for overlap, making it faster than `move` when copying small regions (less than 30 bytes or so).
+
+`cmove>` *( source destination u -- )*  "C move up"  
+*Move characters up* from *source* address to *destination* address.  `cmove>` starts at high memory and works downward, making it suitable for moving data upward in memory (i.e. when *destination* is greater than *source*).
+
+`fill` *( addr u c -- )*  "fill"  
+Store the character *c* into every byte in the region starting at address *addr* with length *u* bytes.
+
+`erase` *( addr u -- )*  "erase"  
+Fill the region described by *addr, u* with zeroes.
 
 # Defining Words
 
