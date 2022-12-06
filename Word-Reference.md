@@ -507,6 +507,16 @@ Unless otherwise noted, the words in this section must be used in *interpretatio
 `zeroes,` *( u -- )*  "zeroes comma"  
 Append *u* bytes, all with a value of zero, to the data field of the most recent Created Word.
 
+`chars[` *( "..]" -- )*  "chars bracket"  
+`halves[` *( "..]" -- )*  "halves bracket"  
+`cells[` *( "..]" -- )*  "cells bracket"  
+Parse and compile a number from the input buffer, and repeat until a right bracket "]" token is encountered.  The compiler aborts with an error if a number is beyond the range of the specified data size, or if it encounters a token that isn't a valid number.
+
+*Example usage:*  
+`create base-stats  cells[ 25 50 40 10 ]`
+
+`bytes[` is a synonym of `chars[`
+
 `:` *( "name" -- )*  "colon"  
 Create a new *colon definition* and switch the environment to *compilation state*.  Compile each subsequent word's address into the *data field* of the new colon definition (using `,`), until a `;` (semicolon) is encountered.  Once compiled, the new word can be invoked by other words like a "subroutine call."
 
@@ -625,7 +635,7 @@ Move the terminal cursor to the top left corner of the active plane and clear th
 Parse *"name"* from the input buffer and return the first character of *"name"*, discarding any subsequent characters.  `char` can only be used in *interpretation* state.
 
 `[char]` *( "name" -- c )*  "bracket char"  
-Parse *"name"* from the input buffer and return the first character of *"name"*, discarding any subsequent characters.
+Parse *"name"* from the input buffer and return the first character of *"name"*, discarding any subsequent characters.  Use `[char]` when compiling and `char` when interpreting.
 
 `bl` *( -- c )*  "B L"  
 Push the character code for a *blank* (i.e. space) onto the stack.  Because the text parser uses whitespace as the delimiter between tokens, this is the only way for software to get the blank character. `bl` is a state-smart word and can be used in both interpretation and compilation states.
