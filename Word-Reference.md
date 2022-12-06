@@ -438,12 +438,15 @@ Create a new *colon definition* and switch the environment to *compilation state
 Finalize the currently-compiling colon definition, and switch the environment back to *interpretation state*.  `;` is a *compile-only word*, which means it can only occur in *compilation state*.
 
 `code` *( "name" -- )*  "code"  
-Create a new *assembly primitive*, also called a "Code Word," and make `Assembler` the current glossary.  The body of an assembly primitive is defined using the built-in assembler rather than the Forth compiler, but otherwise a primitive functions exactly like a word defined with `:`.
+Create a new *assembly primitive* and make `Assembler` the current glossary.  The body of an assembly primitive is defined using the built-in assembler rather than the Forth compiler, but otherwise a primitive functions exactly like a word defined with `:`.
 
 *Example usage:*  
 `code #object ( index -- addr ) 4 # tos lsl, objects # tos add, next`  
 
 *See [exists in the future] for more information on using the assembler.*
+
+`rawcode` *( "name" -- )*  "raw code"  
+Create an assembly subroutine.  The difference from `code` is that a `rawcode` does not have a *code field* in the program ROM.  Therefore *"name"* cannot be invoked from a Forth colon definition, but only from another assembly routine using the CPU's jump or branch instructions.  A `rawcode` will typically end with a CPU return-from-subroutine instruction, unlike `code` primitives which end with the assembler macro `next`.
 
 `constant` *( n "name" -- )*  "constant"  
 Create a new *constant* and place *n* in the constant's data field.  When invoked, the new word pushes *n* onto the Data Stack.
@@ -505,7 +508,4 @@ Like `action-of`, but `defer@` takes its argument from the stack instead of pars
 
 `defer!` *( xt1 xt2 -- )*  "defer store"  
 Store *xt1* into the Deferred Word represented by *xt2*.  `defer!` is a compile-only word.
-
-`rawcode` *( "name" -- )*  "raw code"  
-Create an assembly subroutine.  Works just like `code`, except `rawcode` does not place a *code field* into the program ROM.  As a result, *"name"* cannot be invoked from a Forth colon definition, but only from another assembly routine using the CPU's jump or branch instructions.
 
