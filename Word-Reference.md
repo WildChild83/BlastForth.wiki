@@ -460,7 +460,7 @@ Fill the region described by *addr, u* with zeroes.
 
 # Defining Words
 
-These are words that create new words.  Certain words in this section parse the next token from the input buffer and create a new word with that token as its name.  This is annotated with *"name"* in the Defining Word's stack comment.
+A *Defining Word* is a word that creates new words.  Certain words in this section parse the next token from the input buffer and either create a new word with that token as its name, or expect the parsed name to already be defined.  This is annotated with a *"name"* in the Defining Word's stack comment.
 
 Unless otherwise noted, these words must be used in *interpretation state* (i.e. outside of another word's definition), not in *compilation state* (i.e. inside a colon definition or assembly primitive).
 
