@@ -472,9 +472,9 @@ Fill the region described by *addr, u* with zeroes.
 
 # Defining Words
 
-A *Defining Word* is a word that creates new words.  Certain words in this section parse the next token from the input buffer and either create a new word with that token as its name, or expect the parsed name to already be defined.  This is annotated with a *"name"* in the Defining Word's stack comment.
+A *Defining Word* is a word that creates new words.  Certain words in this section parse the next token from the input buffer and either create a new word with that token as its name, or they expect the parsed name to already be defined.  This is annotated with a *"name"* in the Defining Word's stack comment.
 
-Unless otherwise noted, these words must be used in *interpretation state* (i.e. outside of another word's definition), not in *compilation state* (i.e. inside a colon definition or assembly primitive).
+Unless otherwise noted, the words in this section must be used in *interpretation state* (i.e. outside of another word's definition), not in *compilation state* (i.e. inside a colon definition or assembly primitive).
 
 `create` *( "name" -- )*  "create"  
 *Create* a new word named *"name"* and place its code field in ROM at the current position of the ROMspace pointer.  When invoked, the new word pushes its ROM address onto the Data Stack, allowing software to access whatever data is at that position in ROM.  This region of data is called the *data field* of the Created Word.  The "type" of the data depends on how the Created Word is used by other parts of the program.  All other Defining Words implicitly invoke `create`.
@@ -506,7 +506,7 @@ Create a new *assembly primitive* and make `Assembler` the current glossary.  Th
 *See [exists in the future] for more information on using the assembler.*
 
 `rawcode` *( "name" -- )*  "raw code"  
-Create an assembly subroutine.  The difference from `code` is that a `rawcode` does not have a *code field* in the program ROM.  Therefore *"name"* cannot be invoked from a Forth colon definition, but only from another assembly routine using the CPU's jump or branch instructions.  A `rawcode` will typically end with a CPU return-from-subroutine instruction, unlike `code` primitives which end with the assembler macro `next`.
+Create an assembly subroutine.  The difference from `code` is that a `rawcode` does not have a *code field* pointer in the program ROM.  Therefore *"name"* cannot be invoked from a Forth colon definition, but only from another assembly routine using the CPU's jump or branch instructions.  A `rawcode` will typically end with the CPU's return-from-subroutine instruction, unlike `code` primitives which end with the assembler macro `next`.
 
 `constant` *( n "name" -- )*  "constant"  
 Create a new *constant* and place *n* in the constant's data field.  When invoked, the new word pushes *n* onto the Data Stack.
@@ -527,7 +527,7 @@ Create a new user variable.  A `variable` is a `buffer:` with one cell (4 bytes)
 `: damage ( n -- ) hitpoints @ swap - dup hitpoints ! 0< if die endif ;`  
 
 `value` *( "name" -- )*  "value"  
-Create a new user value.  A `value` is the same as a `variable`, except whereas a `variable` pushes its address when invoked, a `value` automatically fetches the number at its address and pushes that.  To assign a number to a `value`, use `to` as explained below.  Under certain circumstances, a `value` might be more convenient than a `variable`.
+Create a new user value.  A `value` is the same as a `variable`, except whereas a `variable` pushes its address when invoked, a `value` automatically fetches the number at its address and pushes that.  To assign a number to a `value`, use `to` as explained below.  Under certain circumstances a `value` might be more convenient than a `variable`.
 
 *Example usage:*  
 `value alive`  
@@ -546,10 +546,10 @@ Allot RAM buffers of various widths.
 Store *x* at the address associated with *"name"*, which must have been previously defined as a `value`.  The number of bytes written to memory corresponds to the type of `value` that was used to define *"name"*.  If *"name"* is a `2value` then *x* is a double-cell number.  `to` is a compile-only word.
 
 `+to` *( x "name" -- )*  "plus to"  
-Similar to `to`, but this word *adds* its argument to the number at the address specified by *"name"*.  `+to` is also a compile-only word.
+Similar to `to`, but this word *adds* its argument to the `value` associated with *"name"*.  `+to` is also a compile-only word.
 
 `defer` *( "name" -- )*  "defer"  
-Create a Deferred Word.  Allot one cell (4 bytes) of RAM to hold an *execution token* ("xt") which is executed whenever *"name"* is invoked.  Deferred Words are Forth's equivalent of "function pointers" in other languages.
+Create a Deferred Word.  Allot one cell (4 bytes) of RAM to hold an *execution token* ("xt") which is executed whenever *"name"* is invoked.  Deferred Words are Forth's equivalent to "function pointers."
 
 `is` *( xt "name" -- )*  "is"  
 Store the given *xt* (execution token) at the address associated with *"name"*, which must have been previously defined with `defer`.  When *"name"* is invoked it will execute *xt*.  `is` is a compile-only word.
