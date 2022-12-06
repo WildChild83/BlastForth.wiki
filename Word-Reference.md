@@ -486,6 +486,9 @@ Store the character *c* into every byte in the region starting at address *addr*
 `erase` *( addr u -- )*  "erase"  
 Fill the region described by *addr, u* with zeroes.
 
+`blank` *( addr u -- )*  "blank"  
+Fill the region described by *addr, u* with spaces.
+
 # Defining Words
 
 A *Defining Word* is a word that creates new words.  Certain words in this section parse the next token from the input buffer and either create a new word with that token as its name, or they expect the parsed name to already be defined.  This is annotated with a *"name"* in the Defining Word's stack comment.
@@ -611,10 +614,12 @@ Return the *data field address* of *xt*.  `>body` is a state-smart word: it can 
 
 Some of the words in this section display output in a terminal environment.  Any word that uses a terminal assumes the system is configured properly, as it is at initial start-up.  Once the background planes are repurposed as graphical displays the terminal words will have undefined behavior.  Words that don't access the terminal directly are always safe to use.
 
+BlastForth does NOT use ASCII nor Unicode character codes.  It uses a custom character encoding scheme.
+
 Unless otherwise noted, the words in this and all subsequent sections are *compile-only* words, and cannot be used in interpretation state.
 
 `emit` *( c -- )*  "emit"  
-Display the character *c* on the terminal and advance the cursor.
+Display the 8-bit character *c* on the terminal and advance the cursor one unit to the right.
 
 `space` *( -- )*  "space"  
 Emit one space to the terminal.  Equivalent to `bl emit`.
@@ -641,7 +646,18 @@ Parse *"name"* from the input buffer and return the first character of *"name"*,
 Push the character code for a *blank* (i.e. space) onto the stack.  Because the text parser uses whitespace as the delimiter between tokens, this is the only way for software to get the blank character. `bl` is a state-smart word and can be used in both interpretation and compilation states.
 
 `s"` *( "text" -- addr u )*  "S quote"  
-Parse *"text"*, delimited by a double quote (") character, from the input buffer and compile the string into the current colon definition.  When executed, push the string's starting address *addr* and length *u* onto the stack.
+Parse *"text"*, delimited by a double quote (") character, from the input buffer and compile the string into the current colon definition.  When executed, push the string's starting address *addr* and length *u* onto the stack.  Note that a space must exist between the `s"` and the first character of the string.
+
+*Example usage:*  
+```
+: item-name ( n -- addr u )
+    case
+        0 of s" potion" endof
+        1 of s" key"    endof
+        2 of s" torch"  endof
+        abort" Invalid item index"
+    endcase ;
+```
 
 `."` *( "text" -- )*  "dot quote"  
 Similar to `s"`, except `."` types the string on the terminal display instead of pushing it onto the stack.  `."` is the standard way to display a message to the user.
