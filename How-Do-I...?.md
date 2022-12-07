@@ -67,7 +67,7 @@ code (do) ( lim i -- ) ( R: -- lim i ) [sp]+ -[rp] move, tos rpush, tos pull, ne
 
 First the word `(do)` is defined using `code`.  This is the *execution semantics* (aka run time behavior) of `do`, which moves the loop parameters to the Return Stack, and is otherwise identical to any other target word.  Execution semantics can be defined using `code` or `:`, whichever is preferable.
 
-Next the word `do` is defined as a *host* word, enclosed in `{..}` (curly brackets).  This definition is the *compilation semantics*, or compile time behavior, of 'do'.  It invokes `comp-only` to verify it is being used within a target colon definition, and then it invokes `(do)`, which compiles the execution semantics into the colon definition.  It then pushes the "loop system" onto the stack, to be consumed by `loop`.
+Next the word `do` is defined as a *host* word, enclosed in `{..}` (curly brackets).  This definition is the *compilation semantics*, or compile time behavior, of `do`.  It invokes `comp-only` to verify it is being used within a target colon definition, and then it invokes `(do)`, which compiles the execution semantics into the colon definition.  It then pushes the "loop system" onto the stack, to be consumed by `loop`.
 
 Using this technique it is possible to create a word with whatever semantics you can imagine.  A word can even have *multiple* execution semantics for different circumstances if you really need it.
 
