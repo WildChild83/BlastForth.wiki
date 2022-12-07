@@ -61,8 +61,8 @@ Words like `s"` and `if` have separate *compilation* and *execution* semantics. 
 
 Here is BlastForth's definition of `do`:
 ```
-code ( lim i -- ) ( R: -- lim i ) (do) [sp]+ -[rp] move, tos rpush, tos pull, next
-{ : do ( -- 0 dest ) comp-only (do) 0 romspace ; }
+code (do) ( lim i -- ) ( R: -- lim i ) [sp]+ -[rp] move, tos rpush, tos pull, next  
+{ : do ( -- 0 dest ) comp-only (do) 0 romspace ; }  
 ```
 
 First the word `(do)` is defined using `code`.  This is the *execution semantics* (aka run time behavior) of `do`, which moves the loop parameters to the Return Stack, and is otherwise identical to any other target word.  Execution semantics can be defined using `code` or `:`, whichever is preferable.
