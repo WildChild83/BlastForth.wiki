@@ -36,7 +36,9 @@ Define the word twice, once for the host machine and once for the target, and co
 host/target: half+
 ```
 
-The word `:noname` creates an anonymous definition and leaves its execution token ("xt") on the stack. The host version is enclosed in `{..}` (curly brackets).  `host/target:` expects a target xt on top of the stack and a host xt underneath it.
+The word `:noname` creates an anonymous definition and leaves its execution token ("xt") on the stack. The host version is enclosed in `{..}` (curly brackets).
+
+`host/target:` expects a target xt on top of the stack and a host xt underneath.
 
 The target definition can also be implemented in assembly using `anon`:  
 ```
