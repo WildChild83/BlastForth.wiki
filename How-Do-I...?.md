@@ -30,12 +30,20 @@ Notice that `literal` is NOT enclosed in `{..}`, indicating `2^x` is a *host* wo
 # How do I create a state-smart word?
 
 Define the word twice, once for the host machine and once for the target, and combine the two definitions with `host/target:`.  For example:  
-`{ :noname 2 + ; }    :noname 2 + ;    host/target: half+`
+```
+{ :noname 2 + ; }
+:noname 2 + ;
+host/target: half+
+```
 
 The word `:noname` creates an anonymous definition and leaves its execution token ("xt") on the stack. The host version is enclosed in `{..}` (curly brackets).  `host/target:` expects a target xt on top of the stack and a host xt underneath it.
 
 The target definition can also be implemented in assembly using `anon`:  
-`{ :noname 2 + ; }    anon 2 # tos add, next    host/target: half+`
+```
+{ :noname 2 + ; }
+anon 2 # tos add, next
+host/target: half+
+```
 
 The above is BlastForth's definition of `half+`.
 
