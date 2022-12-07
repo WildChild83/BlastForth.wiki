@@ -33,9 +33,9 @@ Notice that `literal` is NOT enclosed in `{..}`, indicating `2^x` is a *host* wo
 
 Define the word twice, once for the host machine and once for the target, and combine the two definitions with `host/target:`.  For example:  
 ```
-{ :noname 2 + ; }
-:noname 2 + ;
-host/target: half+
+{ :noname 1 swap lshift ; }
+:noname 1 swap lshift ;
+host/target: 2^x
 ```
 
 The word `:noname` creates an anonymous definition and leaves its execution token ("xt") on the stack. The host version is enclosed in `{..}` (curly brackets).
@@ -44,16 +44,24 @@ The word `:noname` creates an anonymous definition and leaves its execution toke
 
 The target definition can also be implemented in assembly using `anon`:  
 ```
-{ :noname 2 + ; }
-anon 2 # tos add, next
-host/target: half+
+{ :noname 1 swap lshift ; }
+anon 1 # d1 move, tos d1 lsl, d1 tos move, next
+host/target: 2^x
 ```
 
-The above is BlastForth's definition of `half+`.
+The above technique is how BlastForth defines several core words like `+`, `cell+`, `and`, and `or`.
 
 # How do I create my own Defining Words?
 
+# How do I create an alias?
 
+Use `synonym` or `aka`.
 
+```
+: 2^x ( u -- u' ) 1 swap lshift ;     aka 2^
 
+synonym  2^power  2^x
+```
+
+In this example, `2^` and `2^power` are both synonyms of `2^x`.  You can use `aka` multiple times to define multiple synonyms if you want to; it always references the most-recently-created word.
 
