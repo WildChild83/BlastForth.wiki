@@ -6,7 +6,7 @@ A small number of words, such as `+`, `and`, and `cells`, check whether they are
 
 The `{` and `}` (curly bracket) operators switch between the host and target versions of various words.  Any code enclosed in `{..}` uses the host machine's versions of the words within.
 
-# How do I create an immediate word?
+# How do I create an Immediate Word?
 
 Enclose the word's entire definition inside `{` and `}` (curly brackets), thereby creating a *host machine* word.  Here are some examples:
 ```
@@ -29,7 +29,7 @@ To define a host word that compiles a "literal" into a target colon definition:
 
 Notice that `literal` is NOT enclosed in `{..}`, indicating `2^x` is a *host* word that invokes the *target* version of `literal`.  This technique is the BlastForth equivalent of *"postpone"* in a native Forth.
 
-# How do I create a state-smart word?
+# How do I create a State-Smart Word?
 
 Define the word twice, once for the host machine and once for the target, and combine the two definitions with `host/target:`.  For example:  
 ```
@@ -51,9 +51,11 @@ host/target: 2^x
 
 The above technique is how BlastForth defines several core words like `+`, `cell+`, `and`, and `or`.
 
+# How do I create a State-Smart Compiling Word?
+
 # How do I create my own Defining Words?
 
-# How do I create an alias?
+# How do I create an Alias?
 
 Use `synonym` or `aka`.
 
@@ -64,4 +66,8 @@ synonym  2^power  2^x
 ```
 
 In this example, `2^` and `2^power` are both synonyms of `2^x`.  You can use `aka` multiple times to define multiple synonyms if you want to; it always references the most-recently-created word.
+
+# How do I make a Subroutine Call in Assembly?
+
+
 
