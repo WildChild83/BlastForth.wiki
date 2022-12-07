@@ -55,6 +55,22 @@ The above technique is how BlastForth defines several core words like `+`, `cell
 
 # How do I create my own Defining Words?
 
+# How do I create words with Non-Default Semantics?
+
+Words like `s"` and `if` have separate *compilation* and *execution* semantics.  That is, they perform one function at compile time in order to perform a different run time function.  This is accomplished by first defining the execution semantics as a standard target word, then defining the compilation semantics as a host word that compiles the target word.
+
+Here is BlastForth's definition of `do`:
+```
+code ( lim i -- ) ( R: -- lim i ) (do) [sp]+ -[rp] move, tos rpush, tos pull, next
+{ : do ( -- 0 dest ) comp-only (do) 0 romspace ; }
+```
+
+First the word `(do)` is defined using `code`.  This is the *execution semantics* (aka run time behavior) of `do`, which moves the loop parameters to the Return Stack, and is otherwise identical to any other target word.  Execution semantics can be defined using `code` or `:`, whichever is preferable.
+
+Next the word `do` is defined as a *host* word, enclosed in `{..}` (curly brackets).  This definition is the *compilation semantics*, or compile time behavior, of 'do'.  It invokes `comp-only` to verify it is being used within a target colon definition, and then it invokes `(do)`, which compiles the execution semantics into the colon definition.  It then pushes the "loop system" onto the stack, to be consumed by `loop`.
+
+Using this technique it is possible to create a word with whatever semantics you can imagine.  A word can even have *multiple* execution semantics for different circumstances if you really need it.
+
 # How do I create an Alias?
 
 Use `synonym` or `aka` ("also known as").
@@ -67,7 +83,7 @@ synonym  2^power  2^x
 
 In this example, `2^` and `2^power` are both synonyms of `2^x`.  You can use `aka` multiple times to define multiple synonyms if you want to; it always references the most-recently-created word.
 
-# How do I make a Subroutine Call in Assembly?
+# How do I make Subroutine Calls in Assembly?
 
-
+# How do I make my own Throw Codes?
 
