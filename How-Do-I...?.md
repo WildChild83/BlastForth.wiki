@@ -23,7 +23,9 @@ Enclose the word's entire definition inside `{` and `}` (curly brackets), thereb
 The above examples all use the host machine's versions of the words `*`, `cr`, `hex.`, `.s`, and also `:` and `;`.
 
 To define a host word that compiles a "literal" into a target colon definition:  
-`{ : 2^x ( u -- u' ) 1 swap lshift } literal { ; }`
+```
+{ : 2^x ( u -- u' ) 1 swap lshift } literal { ; }
+```
 
 Notice that `literal` is NOT enclosed in `{..}`, indicating `2^x` is a *host* word that invokes the *target* version of `literal`.  This technique is the BlastForth equivalent of *"postpone"* in a native Forth.
 
