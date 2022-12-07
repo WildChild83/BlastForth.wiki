@@ -447,6 +447,25 @@ Drop *value* and continue execution, exiting the `case..endcase` structure.
     endcase ;
 ````
 
+`[if]` *( n -- )*  "bracket if"  
+`[else]` *( -- )*  "bracket else"  
+`[then]` *( -- )*  "bracket then"  
+`[endif]` *( -- )*  "bracket end if"  
+Perform *conditional compilation.*  These words are executed immediately at compile time.  They can be used in both interpretation and compilation states.
+
+*Example usage:*  
+```
+Debug [if]
+    ... \ code to be compiled for debug version
+[else]
+    ... \ code to be compiled for release version
+[endif]
+```
+
+`[defined]` *( "name" -- flag )*  "bracket defined"  
+`[undefined]` *( "name" -- flag )*  "bracket undefined"  
+Parse the next token from the input buffer and return a flag (true or false) indicating whether the token is a defined name or not.  The returned flag is typically passed as an argument to `[if]`.  These are executed immediately at compile time, and can be used in both interpretation and compilation states.
+
 # Memory Operations
 
 `@` *( addr -- n )*  "fetch"  
