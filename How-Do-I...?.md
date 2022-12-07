@@ -20,7 +20,7 @@ Enclose the word's entire definition inside `{` and `}` (curly brackets), thereb
 { : host.s ( -- ) cr ." Host stack: " .s ; }
 ```
 
-The above examples all use the host machine's versions of the words `*`, `cr`, `hex.`, `.s`, and also `:` and `;`.
+The above examples all use the host machine's versions of the words `*`, `cr`, `."`, `hex.`, `.s`, and also `:` and `;`.
 
 To define a host word that compiles a "literal" into a target colon definition:  
 ```
