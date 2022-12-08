@@ -490,6 +490,12 @@ Fetch a half cell or char and *sign extend* it to a full 32-bit cell.
 `2+!` *( dlo dhi addr -- )*  "two plus store"  
 *Add* a stack item to the number at the given memory address, and *store* the result at the address in memory.
 
+`on` *( addr -- )*  "on"  
+Set all bits at the given address to one.
+
+`off` *( addr -- )*  "off"  
+Clear all bits at the given address to zero.
+
 `move` *( source destination u -- )*  "move"  
 Perform a *block move* operation.  Copy *u* bytes from the region starting at *source* address to the region starting at *destination* address.  If the two regions overlap, `move` will ensure the data is copied correctly.
 
