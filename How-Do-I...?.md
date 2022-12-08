@@ -85,7 +85,7 @@ In this example, `2^` and `2^power` are both synonyms of `2^x`.  You can use `ak
 
 # How do I make Subroutine Calls in Assembly?
 
-There are several different methods for assembly routines to invoke other routines.  You need to account for the type of jump you're performing, and the type of word you're jumping into.
+There are several different methods for assembly routines to invoke other routines.  You will need to account for the type of jump you're performing, and the type of word you're jumping into.
 
 For a simple one-way jump, the assembler provides the macro-instructions `primitive,` for unconditional jumps and `primitive?,` for conditional jumps.  Both instructions take the destination address as a stack argument, and they calculate displacement as necessary and assemble whatever machine instruction is most efficient.  `primitive?,` also expects a condition code above the destination address.
 
@@ -100,6 +100,8 @@ To jump to a `code` word, use `'` (tick) to get the word's execution token ("xt"
 
 `... ' some-word >body primitive, ...`  
 `... ' other-word >body z= primitive?, ...`  
+
+As always, ensure the stack and `tos` (top-of-stack) register are in a valid state before making the jump.
 
 To jump to or call a `rawcode` word, simply type the word followed by the appropriate macro-instruction:
 
@@ -118,7 +120,7 @@ Finally there is `execute,` which invokes an execution token ("xt") similarly to
 `... ' within execute, ...`  
 `... ' init-audio execute, ...`
 
-Bear in mind that `execute,` assembles a sequence of *three* machine instructions, making it slower than the other macro-instructions which only assemble one.
+Bear in mind that `execute,` generates *three* machine instructions, making it slower than the other macro-instructions which only generate one.
 
 # How do I make my own Throw Codes?
 
