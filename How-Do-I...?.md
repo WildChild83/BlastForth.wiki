@@ -57,7 +57,7 @@ The above technique is how BlastForth defines several core words like `+`, `cell
 
 # How do I create words with Non-Default Semantics?
 
-Words like `s"` and `if` have distinct *compilation* and *execution* semantics.  That is, they perform one function at compile time in order to perform a related but different function at run time.  This is accomplished by first defining the execution semantics as a standard target word, then defining the compilation semantics as a host word that compiles the target word.
+Words like `s"` and `if` have distinct *compilation* and *execution* semantics.  That is, they perform one function at compile time in order to perform a related but different function at run time.  This is accomplished by first defining the execution semantics as a normal target word, then defining the compilation semantics as a host word that compiles the target word.
 
 Here is BlastForth's definition of `do`:
 ```
@@ -65,11 +65,11 @@ code (do) ( lim i -- ) ( R: -- lim i ) [sp]+ -[rp] move, tos rpush, tos pull, ne
 { : do ( -- 0 dest ) comp-only (do) 0 romspace ; }  
 ```
 
-First the word `(do)` is defined using `code`.  This is the *execution semantics* (aka run time behavior) of `do`, which moves the loop parameters to the Return Stack, and is otherwise identical to any other target word.  Execution semantics can be defined using `code` or `:`, whichever is preferable.
+First the word `(do)` (in parentheses) is defined using `code`.  This is the *execution semantics*, or run time behavior, of `do`, which moves the loop parameters to the Return Stack. It is identical to any other target word.  Execution semantics can be defined using `code` or `:`, whichever is preferable.
 
-Next the word `do` is defined as a *host* word, enclosed in `{..}` (curly brackets).  This definition is the *compilation semantics*, or compile time behavior, of `do`.  It invokes `comp-only` to verify it is being used within a target colon definition, and then it invokes `(do)`, which compiles the execution semantics into the colon definition.  It then pushes the "loop system" onto the stack, to be consumed by `loop`.
+Next the word `do` is defined as a *host* word, enclosed in `{..}`.  This is the *compilation semantics*, or compile time behavior, of `do`.  It invokes `comp-only` to verify it is being used within a target colon definition, and then it invokes `(do)`, which appends the execution semantics to the ROM file.  Finally it pushes the "loop system" onto the stack, to be consumed by `loop`'s compilation semantics.
 
-Using this technique it is possible to create a word with whatever semantics you can imagine.  A word can even have *multiple* execution semantics for different circumstances if you really need it.
+Using this technique it is possible to create a word with whatever behavior you can imagine.  A word can even have *multiple* execution semantics for different circumstances if you really need such a thing.
 
 # How do I create an Alias?
 
