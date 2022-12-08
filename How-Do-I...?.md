@@ -87,10 +87,10 @@ In this example, `2^` and `2^power` are both synonyms of `2^x`.  You can use `ak
 
 There are several different methods for assembly routines to invoke other routines.  You need to account for the type of jump you're performing, and the type of word you're jumping into.
 
-For a simple one-way jump, the assembler provides the macro-instructions `primitive,` for unconditional jumps and `primitive?,` for conditional jumps.  Both instructions take the destination address as a stack argument, and they calculate displacement as necessary and assemble whatever machine instruction is most efficient.  `primitive?,` also expects a condition flag above the destination address.
+For a simple one-way jump, the assembler provides the macro-instructions `primitive,` for unconditional jumps and `primitive?,` for conditional jumps.  Both instructions take the destination address as a stack argument, and they calculate displacement as necessary and assemble whatever machine instruction is most efficient.  `primitive?,` also expects a condition code above the destination address.
 
 `primitive,` *( addr -- )*  
-`primitive?, *( addr cc -- )*  
+`primitive?,` *( addr cc -- )*  
 
 For a subroutine call and subsequent return, use the `subroutine,` macro-instruction with a destination address.  The 68k CPU does not have a conditional subroutine instruction, so you will have to nest the `subroutine,` inside an `if..endif` to call a routine conditionally.  The routine being called should end with a `return, end` sequence, instead of `next`, in order to return to the caller.  `return,` assembles the machine instruction, and `end` tells the interpreter to stop assembling and resume normal interpretation.
 
