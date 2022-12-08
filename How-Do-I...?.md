@@ -85,9 +85,36 @@ In this example, `2^` and `2^power` are both synonyms of `2^x`.  You can use `ak
 
 # How do I make Subroutine Calls in Assembly?
 
-There are several different ways for an assembly routine to invoke another routine.
+There are several different methods for assembly routines to invoke other routines.  You need to account for the type of jump you're performing, and the type of word you're jumping into.
 
-For a simple jump, the BlastForth assembler provides the macro-instructions `primitive,` ("primitive comma") which performs an unconditional jump, and `primitive?,` ("primitive question comma") which performs a conditional jump.  Both instructions take the destination address as a stack argument.  They calculate displacement as necessary and assemble whatever machine instruction is most efficient.
+For a simple one-way jump, the assembler provides the macro-instructions `primitive,` for unconditional jumps and `primitive?,` for conditional jumps.  Both instructions take the destination address as a stack argument, and they calculate displacement as necessary and assemble whatever machine instruction is most efficient.  `primitive?,` also expects a condition flag above the destination address.
+
+`primitive,` *( addr -- )*  
+`primitive?, *( addr cc -- )*  
+
+For a subroutine call and subsequent return, use the `subroutine,` macro-instruction with a destination address.  The 68k CPU does not have a conditional subroutine instruction, so you will have to nest the `subroutine,` inside an `if..endif` to call a routine conditionally.  The routine being called should end with a `return, end` sequence, instead of `next`, in order to return to the caller.  `return,` assembles the machine instruction, and `end` tells the interpreter to stop assembling and resume normal interpretation.
+
+`subroutine,` *( addr -- )*  
+
+To jump into a `code` word, use the `'` (tick) operator to get the destination's execution token ("xt"), followed by `>body` to get the data field address which contains the machine instructions:  
+
+`... ' some-word >body primitive, ...`  
+`... ' other-word >body z= primitive?, ...`  
+
+To jump into a word defined with `rawcode`, simply invoke the word and follow it with one of the jump macro-instructions:
+
+`... some-routine primitive, ...`  
+`... something-else gt= primitive?, ...`  
+`... another-routine subroutine, ...`  
+
+Since `code` words end with `next` instead of `return,` you should only use `subroutine,` to call a `rawcode`, never a `code`.
+
+`primitive,` and `primitive?,` should only be used with a `rawcode` if it ends with `next`.
+
+Finally there is `execute,` which invokes an execution token ("xt"), exactly like the Forth-language word of the same name.  It can only be used with a `code` word (because a `rawcode` doesn't have an xt), and you do NOT use `>body` in this case.  `execute,` can invoke both `code` words and `:` colon definitions, but once invoked, control cannot be returned to the caller.  It is a jump, not a call.
+
+`... ' within execute, ...`  
+`... ' init-audio execute, ...`
 
 # How do I make my own Throw Codes?
 
