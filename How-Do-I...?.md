@@ -107,11 +107,11 @@ To jump `rawcode` word, simply type the word followed by the appropriate macro-i
 `... something-else gt= primitive?, ...`  
 `... another-routine subroutine, ...`  
 
-Since `code` words end with `next` instead of `return,` you should only use `subroutine,` to call a `rawcode`, never a `code`.
+Since `code` words end with `next` instead of `return,` you should never use `subroutine,` to call a `code`.  You can only call a `rawcode` that contains a `return,` instruction.
 
 `primitive,` and `primitive?,` should only be used with a `rawcode` if it ends with `next`.
 
-Finally there is `execute,` which invokes an execution token ("xt") exactly like the Forth-language word of the same name.  It *cannot* be used with a `rawcode` (because a `rawcode` doesn't have an xt), and you do not use `>body` in this case.  Both `code` words and `:` colon definitions can be invoked this way, but control cannot return to the caller.  `execute,` is a jump, not a call.
+Finally there is `execute,` which invokes an execution token ("xt") similarly to the Forth-language word of the same name.  It *cannot* be used with a `rawcode` (because a `rawcode` doesn't have an xt), and you do not use `>body` in this case.  Both `code` words and `:` colon definitions can be invoked this way, but control cannot return to the caller.  `execute,` is a jump, not a call.
 
 `execute,` *( xt -- )*  
 
