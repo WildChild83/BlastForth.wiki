@@ -111,12 +111,14 @@ Since `code` words end with `next` instead of `return,` you should never use `su
 
 `primitive,` and `primitive?,` should only be used with a `rawcode` if it ends with `next`.
 
-Finally there is `execute,` which invokes an execution token ("xt") similarly to the Forth-language word of the same name.  It *cannot* be used with a `rawcode` (because a `rawcode` doesn't have an xt), and you do not use `>body` in this case.  Both `code` words and `:` colon definitions can be invoked this way, but control cannot return to the caller.  `execute,` is a jump, not a call.
+Finally there is `execute,` which invokes an execution token ("xt") similarly to the Forth-language word of the same name.  It *cannot* be used with a `rawcode`, because a `rawcode` doesn't have an xt, and you do not use `>body` in this case.  Both `code` words and `:` colon definitions can be invoked this way, but control cannot return to the caller.  `execute,` is a jump, not a call.
 
 `execute,` *( xt -- )*  
 
 `... ' within execute, ...`  
 `... ' init-audio execute, ...`
+
+Bear in mind that `execute,` assembles a sequence of *three* machine instructions, and is therefore slower than the other macro-instructions.
 
 # How do I make my own Throw Codes?
 
