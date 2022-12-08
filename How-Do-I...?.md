@@ -101,11 +101,11 @@ To jump to a `code` word, use `'` (tick) to get the word's execution token ("xt"
 `... ' some-word >body primitive, ...`  
 `... ' other-word >body z= primitive?, ...`  
 
-To jump to a `rawcode` word, simply type the word followed by the appropriate macro-instruction:
+To jump to or call a `rawcode` word, simply type the word followed by the appropriate macro-instruction:
 
 `... some-routine primitive, ...`  
 `... something-else gt= primitive?, ...`  
-`... another-routine subroutine, ...`  
+`... another-thing subroutine, ...`  
 
 Since `code` words end with `next` instead of `return,` you should never use `subroutine,` to call a `code`.  You can only call a `rawcode` that contains a `return,` instruction.
 
