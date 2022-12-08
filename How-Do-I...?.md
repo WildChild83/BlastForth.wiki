@@ -118,7 +118,7 @@ Finally there is `execute,` which invokes an execution token ("xt") similarly to
 `... ' within execute, ...`  
 `... ' init-audio execute, ...`
 
-Bear in mind that `execute,` assembles a sequence of *three* machine instructions, and is therefore slower than the other macro-instructions.
+Bear in mind that `execute,` assembles a sequence of *three* machine instructions, making it slower than the other macro-instructions which only assemble one.
 
 # How do I make my own Throw Codes?
 
