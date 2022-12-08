@@ -92,11 +92,11 @@ For a simple one-way jump, the assembler provides the macro-instructions `primit
 `primitive,` *( addr -- )*  
 `primitive?,` *( addr cc -- )*  
 
-For a subroutine call and subsequent return, use the `subroutine,` macro-instruction with a destination address.  The 68k CPU does not have a conditional subroutine instruction, so you will have to nest the `subroutine,` inside an `if..endif` to call a routine conditionally.  The routine being called should end with a `return, end` sequence, instead of `next`, in order to return to the caller.  `return,` assembles the machine instruction, and `end` tells the interpreter to stop assembling and resume "normal" interpretation.
+For a subroutine call and subsequent return, use the `subroutine,` macro-instruction with a destination address.  The 68k CPU does not have a conditional subroutine instruction, so you will have to nest the `subroutine,` inside an `if..endif` to call a routine conditionally.  The routine being called must end with a `return, end` sequence, instead of `next`, in order to return to the caller.  `return,` assembles the machine instruction, and `end` tells the interpreter to stop assembling and resume "normal" interpretation.
 
 `subroutine,` *( addr -- )*  
 
-To jump into a `code` word, use `'` (tick) to get the destination's execution token ("xt"), followed by `>body` to get the data field address which contains the machine instructions:  
+To jump to a `code` word, use `'` (tick) to get the word's execution token ("xt"), followed by `>body` to get the data field address which contains the machine instructions:  
 
 `... ' some-word >body primitive, ...`  
 `... ' other-word >body z= primitive?, ...`  
