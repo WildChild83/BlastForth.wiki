@@ -246,25 +246,25 @@ Perform an *exclusive* "or" operation.
 Perform logical (one's complement) inversion.
 
 `lshift` *( n u -- n' )*  "L shift"  
-Logically shift N to the left by U bit positions.
+Logically shift *n* to the left by *u* bit positions.
 
 `rshift` *( n u -- n' )*  "R shift"  
-Logically shift N to the right by U bit positions.
+Logically shift *n* to the right by *u* bit positions.
 
 `arshift` *( n u -- n' )*  "A R shift"  
-*Arithmetically* shift N to the right, preserving the sign of N.
+*Arithmetically* shift *n* to the right, preserving the sign of *n*.
 
 `dlshift` *( dlo dhi  u -- d'lo d'hi )*  "D L shift"  
-Left shift the double-cell number D by U bit positions.
+Left shift the double-cell number *d* by *u* bit positions.
 
 `drshift` *( dlo dhi  u -- d'lo d'hi )*  "D R shift"  
-Right shift the double-cell number D by U bit positions.
+Right shift the double-cell number *d* by *u* bit positions.
 
 `lrotate` *( n u -- n' )*  "L rotate"  
-Perform a 32-bit leftward rotation of N by U bit positions.
+Perform a 32-bit leftward rotation of *n* by *u* bit positions.
 
 `rrotate` *( n u -- n' )*  "R rotate"  
-Perform a 32-bit rightward rotation of N by U bit positions.
+Perform a 32-bit rightward rotation of *n* by *u* bit positions.
 
 `hlrotate` *( h u -- h' )*  "H L rotate"  
 16-bit (*half*-cell) leftward rotation.
@@ -279,16 +279,16 @@ Perform a 32-bit rightward rotation of N by U bit positions.
 8-bit (*char*) rightward rotation.
 
 `mux` *( n1 n2 mask -- n' )*  "mux"  
-*Multiplex* two numbers.  Logically "and" N2 with the mask, and N1 with the mask's inverse, and "or" the results together.
+*Multiplex* two numbers; logically "and" *n2* with *mask*, and *n1* with the inverse of *mask*, and "or" the results together.
 
 `demux` *( n mask -- n1 n2 )*  "demux"  
-*De-multiplex* a number.  N2 is the logical "and" of N with the mask, and N1 is the "and" of N with the mask's inverse.
+*De-multiplex* a number; *n2* is the logical "and" of *n* with *mask*, and *n1* is the "and" of *n* with the inverse of *mask*.
 
 `true` *( -- flag )*  "true"  
-Push a *true flag* onto the stack.  A true flag is a cell with all bits set.
+Push a *true* flag onto the stack.  A true flag is a cell with all bits set.
 
 `false` *( -- flag )*  "false"  
-Push a *false flag* onto the stack.  A false flag has all bits cleared.
+Push a *false* flag onto the stack.  A false flag has all bits cleared.
 
 `flag` *( n -- flag )*  "flag"  
 Convert *n* to a *well-formed flag* (all bits either set or cleared).  If *n* is non-zero convert it to a *true* flag, otherwise *false*.
