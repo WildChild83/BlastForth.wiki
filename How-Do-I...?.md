@@ -57,7 +57,7 @@ The above technique is how BlastForth defines several core words like `+`, `cell
 
 # How do I create words with Non-Default Semantics?
 
-Words like `s"` and `if` have separate *compilation* and *execution* semantics.  That is, they perform one function at compile time in order to perform a different run time function.  This is accomplished by first defining the execution semantics as a standard target word, then defining the compilation semantics as a host word that compiles the target word.
+Words like `s"` and `if` have distinct *compilation* and *execution* semantics.  That is, they perform one function at compile time in order to perform a related but different function at run time.  This is accomplished by first defining the execution semantics as a standard target word, then defining the compilation semantics as a host word that compiles the target word.
 
 Here is BlastForth's definition of `do`:
 ```
