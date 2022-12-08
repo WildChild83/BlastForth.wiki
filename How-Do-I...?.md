@@ -101,7 +101,7 @@ To jump into a `code` word, use the `'` (tick) operator to get the destination's
 `... ' some-word >body primitive, ...`  
 `... ' other-word >body z= primitive?, ...`  
 
-To jump into a word defined with `rawcode`, simply invoke the word and follow it with one of the jump macro-instructions:
+To jump into a word defined with `rawcode`, simply type the word and follow it with one of the macro-instructions:
 
 `... some-routine primitive, ...`  
 `... something-else gt= primitive?, ...`  
