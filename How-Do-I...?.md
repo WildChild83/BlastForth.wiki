@@ -85,5 +85,9 @@ In this example, `2^` and `2^power` are both synonyms of `2^x`.  You can use `ak
 
 # How do I make Subroutine Calls in Assembly?
 
+There are several different ways for an assembly routine to invoke another routine.
+
+For a simple jump, the BlastForth assembler provides the macro-instructions `primitive`, which performs an unconditional jumps and `primitive?,` ("primitive question comma"), which performs a conditional jump.  Both instructions take the destination address as a stack argument.  They calculate displacement as necessary and assemble whatever machine instruction is most efficient.
+
 # How do I make my own Throw Codes?
 
