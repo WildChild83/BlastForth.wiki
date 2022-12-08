@@ -101,7 +101,7 @@ To jump to a `code` word, use `'` (tick) to get the word's execution token ("xt"
 `... ' some-word >body primitive, ...`  
 `... ' other-word >body z= primitive?, ...`  
 
-To jump `rawcode` word, simply type the word followed by the appropriate macro-instruction:
+To jump to a `rawcode` word, simply type the word followed by the appropriate macro-instruction:
 
 `... some-routine primitive, ...`  
 `... something-else gt= primitive?, ...`  
