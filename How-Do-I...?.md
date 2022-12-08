@@ -113,6 +113,8 @@ Since `code` words end with `next` instead of `return,` you should only use `sub
 
 Finally there is `execute,` which invokes an execution token ("xt"), exactly like the Forth-language word of the same name.  It can only be used with a `code` word (because a `rawcode` doesn't have an xt), and you do NOT use `>body` in this case.  `execute,` can invoke both `code` words and `:` colon definitions, but once invoked, control cannot be returned to the caller.  It is a jump, not a call.
 
+`execute,` *( xt -- )*  
+
 `... ' within execute, ...`  
 `... ' init-audio execute, ...`
 
