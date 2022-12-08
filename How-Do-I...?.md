@@ -111,7 +111,7 @@ Since `code` words end with `next` instead of `return,` you should only use `sub
 
 `primitive,` and `primitive?,` should only be used with a `rawcode` if it ends with `next`.
 
-Finally there is `execute,` which invokes an execution token ("xt"), exactly like the Forth-language word of the same name.  It can only be used with a `code` word (because a `rawcode` doesn't have an xt), and you do NOT use `>body` in this case.  `execute,` can invoke both `code` words and `:` colon definitions, but once invoked, control cannot be returned to the caller.  It is a jump, not a call.
+Finally there is `execute,` which invokes an execution token ("xt") exactly like the Forth-language word of the same name.  It *cannot* be used with a `rawcode` (because a `rawcode` doesn't have an xt), and you do not use `>body` in this case.  Both `code` words and `:` colon definitions can be invoked this way, but control cannot return to the caller.  `execute,` is a jump, not a call.
 
 `execute,` *( xt -- )*  
 
