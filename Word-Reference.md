@@ -100,6 +100,8 @@ Copy the second-to-top Return Stack item to the Data Stack.
 `rthird` *( -- n1 ) ( R: n1 n2 n3 -- n1 n2 n3)*  "R third"  
 Copy the thirdmost Return Stack item to the Data Stack.
 
+[↑ back to top ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#contents)  
+
 # Comments
 
 `(` *( -- )*  "paren"  
@@ -107,6 +109,8 @@ Begin a *block comment* that is terminated with a `)`.  Everything between `(` a
 
 `\` *( -- )*  "backslash"  
 Begin a *line comment*.  The compiler discards everything between `\` and the end of the line.  Like `(`, the `\` must be immediately followed by whitespace in order to be a comment.
+
+[↑ back to top ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#contents)  
 
 # Arithmetic Operators
 
@@ -245,6 +249,8 @@ Compute the *integer square root* of *u*.  The unsigned result is truncated towa
 
 `sqrt` is a synonym for `root2`.
 
+[↑ back to top ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#contents)  
+
 # Bitwise Operators
 
 `and` *( n1 n2 -- n' )*  "and"  
@@ -310,6 +316,8 @@ Convert *n* to a *well-formed flag* (all bits either set or cleared).  If *n* is
 `not` *( n -- flag )*  "not"  
 If *n* is zero then return *true*, otherwise *false*.
 
+[↑ back to top ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#contents)  
+
 # Comparators
 
 `0=` *( n -- flag )*  "zero equal"  
@@ -366,6 +374,8 @@ Compare double-cell numbers.
 
 `within` *( n lo hi -- flag )*  "within"  
 Return *true* if *lo<=n<hi*, otherwise *false*.
+
+[↑ back to top ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#contents)  
 
 # Flow Control
 
@@ -480,6 +490,8 @@ Debug [if]
 `[undefined]` *( "name" -- flag )*  "bracket undefined"  
 Parse the next token from the input buffer and return a flag (true or false) indicating whether the token is a defined name or not.  The returned flag is typically passed as an argument to `[if]`.  These are executed immediately at compile time, and can be used in both interpretation and compilation states.
 
+[↑ back to top ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#contents)  
+
 # Memory Operations
 
 `@` *( addr -- n )*  "fetch"  
@@ -527,6 +539,8 @@ Fill the region described by *addr, u* with zeroes.
 
 `blank` *( addr u -- )*  "blank"  
 Fill the region described by *addr, u* with spaces.
+
+[↑ back to top ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#contents)  
 
 # Defining Words
 
@@ -649,6 +663,8 @@ Parse *"name"* from the input buffer and return its execution token *xt*.  `[']`
 `>body` *( xt -- addr )*  "to body"  
 Return the *data field address* of *xt*.  `>body` is a state-smart word: it can be used in both interpretation and compilation states.
 
+[↑ back to top ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#contents)  
+
 # String Operators
 
 Some of the words in this section display output in a terminal environment.  Any word that uses a terminal assumes the system is configured properly, as it is at initial start-up.  Once the background planes are repurposed as graphical displays the terminal words will have undefined behavior.  Words that don't access the terminal directly are always safe to use.
@@ -703,5 +719,7 @@ Similar to `s"`, except `."` types the string on the terminal display instead of
 
 `.(` *( "text" -- )*  "dot paren"  
 Parse *"text"*, delimited by a *right parenthesis* character, and display the string immediately, at compile time, on the host machine's terminal.  Nothing is compiled into the ROM file.  `.(` is the standard way to display a message to the *programmer*.
+
+[↑ back to top ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#contents)  
 
 # Alphanumeric Index
