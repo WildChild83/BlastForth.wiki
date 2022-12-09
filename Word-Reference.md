@@ -74,6 +74,8 @@ Copy the *nth* item to the top of the stack.  `1 pick` is equivalent to `over` a
 `roll` *( xn..x0  n -- xn-1..x0  xn )*  
 Rotate the *nth* item to the top of the stack.  `2 roll` is equivalent to `rot`, `1 roll` to `swap`, and `0 roll` is a null operation.
 
+[↑ back to top ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#contents)  
+
 # Return Stack Manipulators
 
 `>r` *( n -- ) ( R: -- n )*  "to R"  
