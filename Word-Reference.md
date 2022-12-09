@@ -24,7 +24,7 @@ Unless otherwise noted, BlastForth's words are *"compile only"* and cannot be us
 
 # Data Stack Manipulators
 
-`swap` *( a b -- b a )*  
+###### `swap` *( a b -- b a )*  
 Exchange the top two stack items.
 
 `dup` *( a -- a a )*  
