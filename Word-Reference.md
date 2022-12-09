@@ -8,6 +8,19 @@ This reference uses a *stack effect notation* of the form *( operands -- results
 
 Unless otherwise noted, BlastForth's words are *"compile only"* and cannot be used in interpretation state.  The words in the *Defining Words* section are an exception to this rule.
 
+### Contents
+
+[Data Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#data-stack-manipulators)  
+[Return Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#return-stack-manipulators)  
+[Comments](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#comments)  
+[Arithmetic Operators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#arithmetic-operators)  
+[Bitwise Operators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#bitwise-operators)  
+[Comparators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#comparators)  
+[Flow Control](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#flow-control)  
+[Memory Operations](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#memory-operations)  
+[Defining Words](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#defining-words)  
+[String Operators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#string-operators)  
+
 # Data Stack Manipulators
 
 `swap` *( a b -- b a )*  
