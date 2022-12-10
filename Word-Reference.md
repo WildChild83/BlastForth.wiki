@@ -846,7 +846,7 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 
 ### D
 
-[`dup` *( a -- a a )*  "doop"](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#dup)  Data Stack Manipulators
+`dup` *( a -- a a )*  "doop"  [Data Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#data-stack-manipulators)  
 
 ### E
 
@@ -878,7 +878,7 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 
 ### S
 
-[`swap` *( a b -- b a)*  "swap"](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#swap)  Data Stack Manipulators
+`swap` *( a b -- b a)*  "swap"  [Data Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#data-stack-manipulators)  
 
 ### T
 
