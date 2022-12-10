@@ -106,10 +106,10 @@ Copy the thirdmost Return Stack item to the Data Stack.
 
 # Comments
 
-`(` *( -- )*  "paren"  
+<a id="paren">`(` *( -- )*  "paren"  
 Begin a *block comment* that is terminated with a `)`.  Everything between `(` and `)` is ignored by compiler.  The `(` *must* have one or more whitespace characters immediatly following it.  If it is not followed by whitespace, as in `(emit)` for instance, then the `(` is understood to be part of a name and not a comment.
 
-`\` *( -- )*  "backslash"  
+<a id="backslash">`\` *( -- )*  "backslash"  
 Begin a *line comment*.  The compiler discards everything between `\` and the end of the line.  Like `(`, the `\` must be immediately followed by whitespace in order to be a comment.
 
 [↑ Contents ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#contents)  
@@ -806,7 +806,7 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 
 <h2 id="paren">(</h2>  
 
-`(` *( -- )*  "paren"  [Comments](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#comments)  
+[`(` *( -- )*  "paren"](#paren)  Comments  
 
 [↑ Index ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#alphanumeric-index)  
 
