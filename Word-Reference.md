@@ -806,18 +806,25 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 
 <h2 id="paren">(</h2>  
 
+`(` *( -- )*  "paren"  [Comments](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#comments)  
+
 [↑ Index ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#alphanumeric-index)  
 
 <h2 id="star">*</h2>  
+
+`*` *( n1 n2 -- n' )*  "star"  [Arithmetic Operators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#arithmetic-operators)  
 
 [↑ Index ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#alphanumeric-index)  
 
 <h2 id="plus">+</h2>  
 
+`+` *( n1 n2 -- n' )*  "plus"  [Arithmetic Operators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#arithmetic-operators)  
+
 [↑ Index ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#alphanumeric-index)  
 
 <h2 id="minus">-</h2>  
 
+`-` *( n1 n2 -- n' )*  "minus"  [Arithmetic Operators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#arithmetic-operators)  
 `-2rot` *( a1 a2 b1 b2 c1 c2 -- c1 c2 a1 a2 b1 b2 )*  "minus two rote"  [Data Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#data-stack-manipulators)  
 `-rot` *( a b c -- c a b )*  "minus rote"  [Data Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#data-stack-manipulators)  
 
@@ -898,6 +905,8 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 
 <h2 id="backslash">\</h2>  
 
+`\` *( -- )*  "backslash"  [Comments](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#comments)  
+
 [↑ Index ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#alphanumeric-index)  
 
 <h2 id="right-bracket">]</h2>  
@@ -930,6 +939,9 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 
 ## D
 
+`d+` *( d1lo d1hi d2lo d2hi -- d'lo d'hi )*  "D plus"  [Arithmetic Operators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#arithmetic-operators)  
+`d-` *( d1lo d1hi d2lo d2hi -- d'lo d'hi )*  "D minus"  [Arithmetic Operators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#arithmetic-operators)  
+`dnegate` *( dlo dhi -- d'lo d'hi )*  "D negate"  [Arithmetic Operators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#arithmetic-operators)  
 `drop` *( a -- )*  "drop"  [Data Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#data-stack-manipulators)  
 `dup` *( a -- a a )*  "doop"  [Data Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#data-stack-manipulators)  
 
@@ -971,10 +983,14 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 
 ## M
 
+`m*` *( n1 n2 -- d'lo d'hi )*  "M star"  [Arithmetic Operators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#arithmetic-operators)  
+`m+` *( dlo dhi n -- d'lo d'hi )*  "M plus"  [Arithmetic Operators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#arithmetic-operators)  
+
 [↑ Index ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#alphanumeric-index)  
 
 ## N
 
+`negate` *( n -- n' )*  "negate"  [Arithmetic Operators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#arithmetic-operators)  
 `nip` *( a b -- b )*  "nip"  [Data Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#data-stack-manipulators)  
 
 [↑ Index ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#alphanumeric-index)  
@@ -1021,6 +1037,11 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 [↑ Index ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#alphanumeric-index)  
 
 ## U
+
+`um*` *( u1 u2 -- ud'lo ud'hi )*  "U M star"  [Arithmetic Operators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#arithmetic-operators)  
+`um+` *( dlo dhi u -- d'lo d'hi )*  "U M plus"  [Arithmetic Operators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#arithmetic-operators)  
+`under+` *( n1 n2 n3 -- n1' n2 )*  "under plus"  [Arithmetic Operators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#arithmetic-operators)  
+`under-` *( n1 n2 n3 -- n1' n2 )*  "under minus"  [Arithmetic Operators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#arithmetic-operators)  
 
 [↑ Index ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#alphanumeric-index)  
 
