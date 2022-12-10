@@ -24,7 +24,7 @@ Unless otherwise noted, BlastForth's words are *"compile only"* and cannot be us
 
 # Data Stack Manipulators
 
-`swap` *( a b -- b a )*  
+<a id="swap">`swap` *( a b -- b a )*  
 Exchange the top two stack items.
 
 `dup` *( a -- a a )*  
@@ -1025,6 +1025,7 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 
 ## S
 
+<a href="#swap"><code>swap</code> <em>( a b -- b a )</em>  "swap"</a>  Data Stack Manipulators
 `swap` *( a b -- b a)*  "swap"  [Data Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#data-stack-manipulators)  
 
 [↑ Index ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#alphanumeric-index)  
