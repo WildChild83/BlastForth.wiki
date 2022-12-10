@@ -749,9 +749,9 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 [**>**](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#greater-than)
 [**?**](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#question)
 [**@**](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#at)
-[**[**](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#left-bracket)
+[**\[**](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#left-bracket)
 [**\\**](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#backslash)
-[**]**](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#right-bracket)
+[**\]**](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#right-bracket)
 [**{**](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#left-curly)
 [**}**](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#right-curly)
 [**~**](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#tilde)
@@ -790,11 +790,11 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 
 <h3 id="semicolon">;</h3>  
 
-<h3 id="less-than">\<</h3>  
+<h3 id="less-than"><</h3>  
 
 <h3 id="equal">=</h3>  
 
-<h3 id="greater-than">\></h3>  
+<h3 id="greater-than">></h3>  
 
 <h3 id="question">?</h3>  
 
@@ -802,7 +802,7 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 
 <h3 id="left-bracket">[</h3>  
 
-<h3 id="backslash">\\</h3>  
+<h3 id="backslash">\</h3>  
 
 <h3 id="right-bracket">]</h3>  
 
