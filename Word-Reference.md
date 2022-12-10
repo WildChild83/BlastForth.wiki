@@ -726,9 +726,9 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 
 # Alphanumeric Index
 
-### ! {#exclamation}
+<h3 id="exclamation">!</h3>
 
-### # {#number}
+<h3 id="number">#</h3>
 
 ### $ {#dollar}
 
