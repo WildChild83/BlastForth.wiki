@@ -726,23 +726,28 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 
 # Alphanumeric Index
 
-Jump to:  
-[!](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#exclamation)
-[#](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#number)
+Jump to:
+[**!**](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#exclamation)
+[**#**](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#number)
+[**$**](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#dollar)
+[**%**](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#percent)
+[**'**](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#tick)
+[**(**](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#paren)
+[*****](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#star)
 
-<h3 id="exclamation">!</h3>
+<h3 id="exclamation">!</h3>  
 
-<h3 id="number">#</h3>
+<h3 id="number">#</h3>  
 
-### $ {#dollar}
+<h3 id="dollar">$</h3>  
 
-### % {#percent}
+<h3 id="percent">%</h3>  
 
-### ' {tick}
+<h3 id="tick">'</h3>  
 
-### ( {paren}
+<h3 id="paren">(</h3>  
 
-### * {star}
+<h3 id="star">*</h3>  
 
 ### + {plus}
 
