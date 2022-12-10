@@ -74,7 +74,7 @@ Copy the *nth* item to the top of the stack.  `1 pick` is equivalent to `over` a
 `roll` *( xn..x0  n -- xn-1..x0  xn )*  
 Rotate the *nth* item to the top of the stack.  `2 roll` is equivalent to `rot`, `1 roll` to `swap`, and `0 roll` is a null operation.
 
-[↑ back to top ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#contents)  
+[↑ Contents ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#contents)  
 
 # Return Stack Manipulators
 
@@ -102,7 +102,7 @@ Copy the second-to-top Return Stack item to the Data Stack.
 `rthird` *( -- n1 ) ( R: n1 n2 n3 -- n1 n2 n3)*  "R third"  
 Copy the thirdmost Return Stack item to the Data Stack.
 
-[↑ back to top ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#contents)  
+[↑ Contents ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#contents)  
 
 # Comments
 
@@ -112,7 +112,7 @@ Begin a *block comment* that is terminated with a `)`.  Everything between `(` a
 `\` *( -- )*  "backslash"  
 Begin a *line comment*.  The compiler discards everything between `\` and the end of the line.  Like `(`, the `\` must be immediately followed by whitespace in order to be a comment.
 
-[↑ back to top ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#contents)  
+[↑ Contents ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#contents)  
 
 # Arithmetic Operators
 
@@ -251,7 +251,7 @@ Compute the *integer square root* of *u*.  The unsigned result is truncated towa
 
 `sqrt` is a synonym for `root2`.
 
-[↑ back to top ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#contents)  
+[↑ Contents ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#contents)  
 
 # Bitwise Operators
 
@@ -318,7 +318,7 @@ Convert *n* to a *well-formed flag* (all bits either set or cleared).  If *n* is
 `not` *( n -- flag )*  "not"  
 If *n* is zero then return *true*, otherwise *false*.
 
-[↑ back to top ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#contents)  
+[↑ Contents ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#contents)  
 
 # Comparators
 
@@ -377,7 +377,7 @@ Compare double-cell numbers.
 `within` *( n lo hi -- flag )*  "within"  
 Return *true* if *lo<=n<hi*, otherwise *false*.
 
-[↑ back to top ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#contents)  
+[↑ Contents ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#contents)  
 
 # Flow Control
 
@@ -492,7 +492,7 @@ Debug [if]
 `[undefined]` *( "name" -- flag )*  "bracket undefined"  
 Parse the next token from the input buffer and return a flag (true or false) indicating whether the token is a defined name or not.  The returned flag is typically passed as an argument to `[if]`.  These are executed immediately at compile time, and can be used in both interpretation and compilation states.
 
-[↑ back to top ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#contents)  
+[↑ Contents ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#contents)  
 
 # Memory Operations
 
@@ -542,7 +542,7 @@ Fill the region described by *addr, u* with zeroes.
 `blank` *( addr u -- )*  "blank"  
 Fill the region described by *addr, u* with spaces.
 
-[↑ back to top ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#contents)  
+[↑ Contents ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#contents)  
 
 # Defining Words
 
@@ -665,7 +665,7 @@ Parse *"name"* from the input buffer and return its execution token *xt*.  `[']`
 `>body` *( xt -- addr )*  "to body"  
 Return the *data field address* of *xt*.  `>body` is a state-smart word: it can be used in both interpretation and compilation states.
 
-[↑ back to top ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#contents)  
+[↑ Contents ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#contents)  
 
 # String Operators
 
@@ -722,7 +722,7 @@ Similar to `s"`, except `."` types the string on the terminal display instead of
 `.(` *( "text" -- )*  "dot paren"  
 Parse *"text"*, delimited by a *right parenthesis* character, and display the string immediately, at compile time, on the host machine's terminal.  Nothing is compiled into the ROM file.  `.(` is the standard way to display a message to the *programmer*.
 
-[↑ back to top ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#contents)  
+[↑ Contents ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#contents)  
 
 # Alphanumeric Index
 
@@ -782,36 +782,66 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 [**Y**](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#y)
 [**Z**](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#z)
 
+[↑ Contents ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#contents)  
+
 <h3 id="exclamation">!</h3>  
+
+[↑ Index ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#alphanumeric-index)  
 
 <h3 id="number">#</h3>  
 
+[↑ Index ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#alphanumeric-index)  
+
 <h3 id="dollar">$</h3>  
+
+[↑ Index ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#alphanumeric-index)  
 
 <h3 id="percent">%</h3>  
 
+[↑ Index ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#alphanumeric-index)  
+
 <h3 id="tick">'</h3>  
+
+[↑ Index ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#alphanumeric-index)  
 
 <h3 id="paren">(</h3>  
 
+[↑ Index ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#alphanumeric-index)  
+
 <h3 id="star">*</h3>  
 
+[↑ Index ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#alphanumeric-index)  
+
 <h3 id="plus">+</h3>  
+
+[↑ Index ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#alphanumeric-index)  
 
 <h3 id="minus">-</h3>  
 
 `-2rot` *( a1 a2 b1 b2 c1 c2 -- c1 c2 a1 a2 b1 b2 )*  "minus two rote"  [Data Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#data-stack-manipulators)  
 `-rot` *( a b c -- c a b )*  "minus rote"  [Data Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#data-stack-manipulators)  
 
+[↑ Index ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#alphanumeric-index)  
+
 <h3 id="comma">,</h3>  
+
+[↑ Index ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#alphanumeric-index)  
 
 <h3 id="dot">.</h3>  
 
+[↑ Index ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#alphanumeric-index)  
+
 <h3 id="slash">/</h3>  
+
+[↑ Index ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#alphanumeric-index)  
 
 <h3 id="zero">0</h3>  
 
+[↑ Index ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#alphanumeric-index)  
+
 <h3 id="one">1</h3>  
+
+[↑ Index ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#alphanumeric-index)  
 
 <h3 id="two">2</h3>  
 
@@ -824,104 +854,184 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 `2swap` *( a1 a2 b1 b2 -- b1 b2 a1 a2 )*  "two swap"  [Data Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#data-stack-manipulators)  
 `2tuck` *( a1 a2 b1 b2 -- b1 b2 a1 a2 b1 b2 )*  "two tuck"  [Data Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#data-stack-manipulators)  
 
+[↑ Index ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#alphanumeric-index)  
+
 <h3 id="colon">:</h3>  
+
+[↑ Index ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#alphanumeric-index)  
 
 <h3 id="semicolon">;</h3>  
 
+[↑ Index ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#alphanumeric-index)  
+
 <h3 id="less-than"><</h3>  
+
+[↑ Index ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#alphanumeric-index)  
 
 <h3 id="equal">=</h3>  
 
+[↑ Index ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#alphanumeric-index)  
+
 <h3 id="greater-than">></h3>  
+
+[↑ Index ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#alphanumeric-index)  
 
 <h3 id="question">?</h3>  
 
 `?dup` *( n --  | n n )*  "question doop"  [Data Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#data-stack-manipulators)  
 
+[↑ Index ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#alphanumeric-index)  
+
 <h3 id="at">@</h3>  
+
+[↑ Index ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#alphanumeric-index)  
 
 <h3 id="left-bracket">[</h3>  
 
+[↑ Index ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#alphanumeric-index)  
+
 <h3 id="backslash">\</h3>  
+
+[↑ Index ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#alphanumeric-index)  
 
 <h3 id="right-bracket">]</h3>  
 
+[↑ Index ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#alphanumeric-index)  
+
 <h3 id="left-curly">{</h3>  
+
+[↑ Index ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#alphanumeric-index)  
 
 <h3 id="right-curly">}</h3>  
 
+[↑ Index ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#alphanumeric-index)  
+
 <h3 id="tilde">~</h3>  
+
+[↑ Index ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#alphanumeric-index)  
 
 ### A
 
+[↑ Index ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#alphanumeric-index)  
+
 ### B
 
+[↑ Index ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#alphanumeric-index)  
+
 ### C
+
+[↑ Index ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#alphanumeric-index)  
 
 ### D
 
 `drop` *( a -- )*  "drop"  [Data Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#data-stack-manipulators)  
 `dup` *( a -- a a )*  "doop"  [Data Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#data-stack-manipulators)  
 
+[↑ Index ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#alphanumeric-index)  
+
 ### E
+
+[↑ Index ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#alphanumeric-index)  
 
 ### F
 
 `fourth` *( a b c d -- a b c d a )*  "fourth"  [Data Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#data-stack-manipulators)  
 
+[↑ Index ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#alphanumeric-index)  
+
 ### G
+
+[↑ Index ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#alphanumeric-index)  
 
 ### H
 
+[↑ Index ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#alphanumeric-index)  
+
 ### I
+
+[↑ Index ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#alphanumeric-index)  
 
 ### J
 
+[↑ Index ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#alphanumeric-index)  
+
 ### K
+
+[↑ Index ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#alphanumeric-index)  
 
 ### L
 
+[↑ Index ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#alphanumeric-index)  
+
 ### M
+
+[↑ Index ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#alphanumeric-index)  
 
 ### N
 
 `nip` *( a b -- b )*  "nip"  [Data Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#data-stack-manipulators)  
 
+[↑ Index ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#alphanumeric-index)  
+
 ### O
 
 `over` *( a b -- a b a )*  "over"  [Data Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#data-stack-manipulators)  
+
+[↑ Index ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#alphanumeric-index)  
 
 ### P
 
 `pick` *( xn..x0 n -- xn..x0 xn )*  "pick"  [Data Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#data-stack-manipulators)  
 
+[↑ Index ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#alphanumeric-index)  
+
 ### Q
+
+[↑ Index ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#alphanumeric-index)  
 
 ### R
 
 `roll` *( xn..x0 n -- xn-1..x0 xn )*  "roll"  [Data Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#data-stack-manipulators)  
 `rot` *( a b c -- b c a )*  "rote"  [Data Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#data-stack-manipulators)  
 
+[↑ Index ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#alphanumeric-index)  
+
 ### S
 
 `swap` *( a b -- b a)*  "swap"  [Data Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#data-stack-manipulators)  
+
+[↑ Index ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#alphanumeric-index)  
 
 ### T
 
 `third` *( a b c -- a b c a )*  "third"  [Data Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#data-stack-manipulators)  
 `tuck` *( a b -- b a b )*  "tuck"  [Data Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#data-stack-manipulators)  
 
+[↑ Index ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#alphanumeric-index)  
+
 ### U
+
+[↑ Index ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#alphanumeric-index)  
 
 ### V
 
+[↑ Index ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#alphanumeric-index)  
+
 ### W
+
+[↑ Index ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#alphanumeric-index)  
 
 ### X
 
+[↑ Index ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#alphanumeric-index)  
+
 ### Y
 
+[↑ Index ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#alphanumeric-index)  
+
 ### Z
+
+[↑ Index ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#alphanumeric-index)  
 
 
 
