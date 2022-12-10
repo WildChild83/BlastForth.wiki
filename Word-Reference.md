@@ -726,6 +726,10 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 
 # Alphanumeric Index
 
+Jump to:  
+[!](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#exclamation)
+[#](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#number)
+
 <h3 id="exclamation">!</h3>
 
 <h3 id="number">#</h3>
