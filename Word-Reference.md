@@ -24,11 +24,11 @@ Unless otherwise noted, BlastForth's words are *"compile only"* and cannot be us
 
 # Data Stack Manipulators
 
-<h6 id="swap"><code>swap</code> <em>( a b -- b a )</em></h6><br>
-Exchange the top two stack items.
+<h6 id="swap"><code>swap</code> <em>( a b -- b a )</em><br>
+Exchange the top two stack items.</h6>
 
-<h6 id="dup"><code>dup</code> <em>( a -- a a )</em></h6>  
-*Duplicate* the topmost stack item, leaving the copy on top of the item copied.
+<h6 id="dup"><code>dup</code> <em>( a -- a a )</em><br>  
+<em>Duplicate</em> the topmost stack item, leaving the copy on top of the item copied.</h6>
 
 `drop` *( a -- )*  
 *Drop* the topmost stack item (pop it and discard the value).
@@ -846,7 +846,7 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 
 ### D
 
-`dup` *( a -- a a )*  "doop"  [Data Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#dup)  
+[`dup` *( a -- a a )*  "doop"](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#dup)  Data Stack Manipulators
 
 ### E
 
@@ -878,7 +878,7 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 
 ### S
 
-`swap` *( a b -- b a)*  "swap"  [Data Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#swap)  
+[`swap` *( a b -- b a)*  "swap"](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#swap)  Data Stack Manipulators
 
 ### T
 
