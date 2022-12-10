@@ -742,6 +742,19 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 [**0**](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#zero)
 [**1**](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#one)
 [**2**](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#two)
+[**:**](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#colon)
+[**;**](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#semicolon)
+[**<**](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#less-than)
+[**=**](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#equal)
+[**>**](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#greater-than)
+[**?**](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#question)
+[**@**](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#at)
+[**[**](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#left-bracket)
+[**\\**](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#backslash)
+[**]**](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#right-bracket)
+[**{**](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#left-curly)
+[**}**](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#right-curly)
+[**~**](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#tilde)
 
 <h3 id="exclamation">!</h3>  
 
@@ -773,31 +786,31 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 
 <h3 id="two">2</h3>  
 
-### : {colon}
+<h3 id="colon">:</h3>  
 
-### ; {semicolon}
+<h3 id="semicolon">;</h3>  
 
-### < {less-than}
+<h3 id="less-than">\<</h3>  
 
-### = {equal}
+<h3 id="equal">=</h3>  
 
-### > {greater-than}
+<h3 id="greater-than">\></h3>  
 
-### ? {question}
+<h3 id="question">?</h3>  
 
-### @ {at}
+<h3 id="at">@</h3>  
 
-### [ {bracket}
+<h3 id="left-bracket">[</h3>  
 
-### ] {right-bracket}
+<h3 id="backslash">\\</h3>  
 
-### \ {backslash}
+<h3 id="right-bracket">]</h3>  
 
-### { {curly}
+<h3 id="left-curly">{</h3>  
 
-### } {right-curly}
+<h3 id="right-curly">}</h3>  
 
-### ~ {tilde}
+<h3 id="tilde">~</h3>  
 
 ### A
 
