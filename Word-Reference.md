@@ -27,28 +27,28 @@ Unless otherwise noted, BlastForth's words are *"compile only"* and cannot be us
 <a id="swap">`swap` *( a b -- b a )*  
 Exchange the top two stack items.
 
-`dup` *( a -- a a )*  
+<a id="dup">`dup` *( a -- a a )*  
 *Duplicate* the topmost stack item, leaving the copy on top of the item copied.
 
-`drop` *( a -- )*  
+<a id="drop">`drop` *( a -- )*  
 *Drop* the topmost stack item (pop it and discard the value).
 
-`over` *( a b -- a b a )*  
+<a id="over">`over` *( a b -- a b a )*  
 Copy the second-to-top item, making the copy the new top-of-stack item.
 
-`nip` *( a b -- b )*  
+<a id="nip">`nip` *( a b -- b )*  
 Discard the second-to-top stack item.  Equivalent to `swap drop`.
 
-`tuck` *( a b -- b a b )*  
+<a id="tuck">`tuck` *( a b -- b a b )*  
 Copy the topmost item, making the copy the *third* stack item.  Equivalent to `swap over`.
 
-`rot` *( a b c -- b c a )*  "rote"  
+<a id="rot">`rot` *( a b c -- b c a )*  "rote"  
 *Rotate* the third-to-top item to the top of the stack.
 
-`-rot` *( a b c -- c a b )*  "minus rote"  
+<a id="minus-rot">`-rot` *( a b c -- c a b )*  "minus rote"  
 *Reverse rotate* the topmost stack item to the third position.
 
-`2swap` *( a1 a2 b1 b2 -- b1 b2 a1 a2 )*  "two swap"  
+<a id="2swap">`2swap` *( a1 a2 b1 b2 -- b1 b2 a1 a2 )*  "two swap"  
 `2dup` *( a1 a2 -- a1 a2 a1 a2 )*  "two doop"  
 `2drop` *( a1 a2 -- )*  "two drop"  
 `2over` *( a1 a2 b1 b2 -- a1 a2 b1 b2 a1 a2 )*  "two over"  
@@ -59,19 +59,19 @@ Copy the topmost item, making the copy the *third* stack item.  Equivalent to `s
 `2-rot` is a synonym of `-2rot`  
 Analogous to their single-cell counterparts, these words operate on double-cell (64-bit) numbers.
 
-`?dup` *( a --  0 | a a )*  "question dup"  
+<a id="question-dup">`?dup` *( a --  0 | a a )*  "question dup"  
 Duplicate the topmost stack item if and only if it is non-zero.
 
-`third` *( a b c -- a b c a )*  
+<a id="third">`third` *( a b c -- a b c a )*  
 Copy the thirdmost item to the top of the stack.
 
-`fourth` *( a b c d -- a b c d a )*  
+<a id="fourth">`fourth` *( a b c d -- a b c d a )*  
 Copy the fourthmost item to the top of the stack.
 
-`pick` *( xn..x0  n -- xn..x0  xn )*  
+<a id="pick">`pick` *( xn..x0  n -- xn..x0  xn )*  
 Copy the *nth* item to the top of the stack.  `1 pick` is equivalent to `over` and `0 pick` is equivalent to `dup`.
 
-`roll` *( xn..x0  n -- xn-1..x0  xn )*  
+<a id="roll">`roll` *( xn..x0  n -- xn-1..x0  xn )*  
 Rotate the *nth* item to the top of the stack.  `2 roll` is equivalent to `rot`, `1 roll` to `swap`, and `0 roll` is a null operation.
 
 [↑ Contents ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#contents)  
@@ -1025,15 +1025,14 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 
 ## S
 
-<a href="#swap"><code>swap</code> <em>( a b -- b a )</em>  "swap"</a>  Data Stack Manipulators
-`swap` *( a b -- b a)*  "swap"  [Data Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#data-stack-manipulators)  
+<a href="#swap"><code>swap</code> <em>( a b -- b a )</em>  "swap"</a>  Data Stack Manipulators  
 
 [↑ Index ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#alphanumeric-index)  
 
 ## T
 
-`third` *( a b c -- a b c a )*  "third"  [Data Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#data-stack-manipulators)  
-`tuck` *( a b -- b a b )*  "tuck"  [Data Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#data-stack-manipulators)  
+<a href="#third"><code>third</code> <em>( a b c -- a b c a )</em>  "third"</a>  Data Stack Manipulators  
+<a href="#tuck"><code>tuck</code> <em>( a b -- b a b )</em>  "tuck"</a>  Data Stack Manipulators  
 
 [↑ Index ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#alphanumeric-index)  
 
