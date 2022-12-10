@@ -78,28 +78,28 @@ Rotate the *nth* item to the top of the stack.  `2 roll` is equivalent to `rot`,
 
 # Return Stack Manipulators
 
-`>r` *( n -- ) ( R: -- n )*  "to R"  
+<a id="to-r">`>r` *( n -- ) ( R: -- n )*  "to R"  
 Move the topmost item on the Data Stack to the top of the Return Stack.
 
-`r>` *( -- n ) ( R: n -- )*  "R from"  
+<a id="r-from">`r>` *( -- n ) ( R: n -- )*  "R from"  
 Move the topmost item on the Return Stack back to the Data Stack.
 
-`r@` *( -- n ) ( R: n -- n )*  "R fetch"  
+<a id="r-fetch">`r@` *( -- n ) ( R: n -- n )*  "R fetch"  
 *Copy* the topmost Return Stack item, leaving the Return Stack unmodified.
 
-`rdrop` *( R: n -- )*  "R drop"  
+<a id="rdrop">`rdrop` *( R: n -- )*  "R drop"  
 Discard the topmost Return Stack item.
 
-`2>r` *( a1 a2 -- ) ( R: -- a1 a2 )*  "two to R"  
+<a id="2to-r">`2>r` *( a1 a2 -- ) ( R: -- a1 a2 )*  "two to R"  
 `2r>` *( -- a1 a2 ) ( R: a1 a2 -- )*  "two R from"  
 `2r@` *( -- a1 a2 ) ( R: a1 a2 -- a1 a2 )*  "two R fetch"  
 `2rdrop` *( R: a1 a2 -- )*  "two R drop"  
 Move double-cell numbers to and from the Return Stack.
 
-`rsecond` *( -- n1 ) ( R: n1 n2 -- n1 n2 )*  "R second"  
+<a id="rsecond">`rsecond` *( -- n1 ) ( R: n1 n2 -- n1 n2 )*  "R second"  
 Copy the second-to-top Return Stack item to the Data Stack.
 
-`rthird` *( -- n1 ) ( R: n1 n2 n3 -- n1 n2 n3)*  "R third"  
+<a id="rthird">`rthird` *( -- n1 ) ( R: n1 n2 n3 -- n1 n2 n3)*  "R third"  
 Copy the thirdmost Return Stack item to the Data Stack.
 
 [↑ Contents ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#contents)  
@@ -853,14 +853,14 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 <h2 id="two">2</h2>  
 
 <a href="#2swap"><code>2-rot</code> <em>( a1 a2 b1 b2 c1 c2 -- c1 c2 a1 a2 b1 b2 )</em>  "two minus rote"</a>  Data Stack Manipulators  
-`2>r` *( dlo dhi -- ) ( R: -- dlo dhi )*  "two to R"  [Return Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#return-stack-manipulators)  
+<a href="#2to-r"><code>2>r</code> <em>( dlo dhi -- ) ( R: -- dlo dhi )</em>  "two to R"</a>  Return Stack Manipulators  
 <a href="#2swap"><code>2drop</code> <em>( a1 a2 -- )</em>  "two drop"</a>  Data Stack Manipulators  
 <a href="#2swap"><code>2dup</code> <em>( a1 a2 -- a1 a2 a1 a2 )</em>  "two doop"</a>  Data Stack Manipulators  
 <a href="#2swap"><code>2nip</code> <em>( a1 a2 b1 b2 -- b1 b2 )</em>  "two nip"</a>  Data Stack Manipulators  
 <a href="#2swap"><code>2over</code> <em>( a1 a2 b1 b2 -- a1 a2 b1 b2 a1 a2 )</em>  "two over"</a>  Data Stack Manipulators  
-`2r>` *( -- dlo dhi ) ( R: dlo dhi -- )*  "two R from"  [Return Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#return-stack-manipulators)  
-`2r@` *( -- dlo dhi ) ( R: dlo dhi -- dlo dhi )*  "two R fetch"  [Return Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#return-stack-manipulators)  
-`2rdrop` *( R: dlo dhi -- )*  "two R drop"  [Return Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#return-stack-manipulators)  
+<a href="#2to-r"><code>2r\></code> <em>( -- dlo dhi ) ( R: dlo dhi -- )</em>  "two R from"</a>  Return Stack Manipulators  
+<a href="#2to-r"><code>2r@</code> <em>( -- dlo dhi ) ( R: dlo dhi -- dlo dhi )</em>  "two R fetch"</a>  Return Stack Manipulators  
+<a href="#2to-r"><code>2rdrop</code> <em>( R: dlo dhi -- )</em>  "two R drop"</a>  Return Stack Manipulators  
 <a href="#2swap"><code>2rot</code> <em>( a1 a2 b1 b2 c1 c2 -- b1 b2 c1 c2 a1 a2 )</em>  "two rote"</a>  Data Stack Manipulators  
 <a href="#2swap"><code>2swap</code> <em>( a1 a2 b1 b2 -- b1 b2 a1 a2 )</em>  "two swap"</a>  Data Stack Manipulators  
 <a href="#2swap"><code>2tuck</code> <em>( a1 a2 b1 b2 -- b1 b2 a1 a2 b1 b2 )</em>  "two tuck"</a>  Data Stack Manipulators  
@@ -885,7 +885,7 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 
 <h2 id="greater-than">></h2>  
 
-`>r` *( n -- ) ( R: -- n )*  "to R"  [Return Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#return-stack-manipulators)  
+<a href="#to-r"><code>\>r</code> <em>( n -- ) ( R: -- n )</em>  "to R"</a>  Return Stack Manipulators  
 
 [↑ Index ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#alphanumeric-index)  
 
@@ -1013,13 +1013,14 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 
 ## R
 
-`r>` *( -- n ) ( R: -- )*  "R from"  [Return Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#return-stack-manipulators)  
-`r@` *( -- n ) ( R: -- n )*  "R fetch"  [Return Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#return-stack-manipulators)  
-`rdrop` *( R: -- n )*  "R drop"  [Return Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#return-stack-manipulators)  
+<a href="#r-from"><code>r\></code> <em>( -- n ) ( R: -- )</em>  "R from"</a>  Return Stack Manipulators  
+<a href="#r-fetch"><code>r@</code> <em>( -- n ) ( R: -- n )</em>  "R fetch"</a>  Return Stack Manipulators  
+<a href="#rdrop"><code>rdrop</code> <em>( R: -- n )</em>  "R drop"</a>  Return Stack Manipulators  
 <a href="#roll"><code>roll</code> <em>( xn..x0 n -- xn-1..x0 xn )</em>  "roll"</a>  Data Stack Manipulators  
 <a href="#rot"><code>rot</code> <em>( a b c -- b c a )</em>  "rote"</a>  Data Stack Manipulators  
-`rsecond` *( -- n1 ) ( R: n1 n2 -- n1 n2 )*  "R second"  [Return Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#return-stack-manipulators)  
-`rthird` *( -- n1 ) ( R: n1 n2 n3 -- n1 n2 n3 )*  "R third"  [Return Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#return-stack-manipulators)  
+<a href="#rsecond"><code>rsecond</code> <em>( -- n1 ) ( R: n1 n2 -- n1 n2 )</em>  "R second"</a>  Return Stack Manipulators 
+ 
+<a href="#rthird"><code>rthird</code> <em>( -- n1 ) ( R: n1 n2 n3 -- n1 n2 n3 )</em>  "R third"</a>  Return Stack Manipulators  
 
 [↑ Index ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#alphanumeric-index)  
 
