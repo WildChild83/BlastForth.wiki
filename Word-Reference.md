@@ -57,7 +57,7 @@ Copy the topmost item, making the copy the *third* stack item.  Equivalent to `s
 `2rot` *( a1 a2 b1 b2 c1 c2 -- b1 b2 c1 c2 a1 a2 )*  "two rote"  
 `-2rot` *( a1 a2 b1 b2 c1 c2 -- c1 c2 a1 a2 b1 b2 )*  "minus two rote"  
 `2-rot` is a synonym of `-2rot`  
-Analogous to their single-cell counterparts, these words operate on double-cell (64-bit) numbers.
+Analogous to their single-cell counterparts defined above, these words operate on double-cell (64-bit) numbers.
 
 <a id="question-dup">`?dup` *( a --  0 | a a )*  "question dup"  
 Duplicate the topmost stack item if and only if it is non-zero.
@@ -116,90 +116,90 @@ Begin a *line comment*.  The compiler discards everything between `\` and the en
 
 # Arithmetic Operators
 
-`+` *( n1 n2 -- n' )*  "plus"  
+<a id="plus-op">`+` *( n1 n2 -- n' )*  "plus"  
 Add the top two stack items together, leaving their sum on the stack.
 
-`-` *( n1 n2 -- n' )*  "minus"  
+<a id="minus-op">`-` *( n1 n2 -- n' )*  "minus"  
 Subtract the top item from the second-to-top item (*n'*=*n1*-*n2*).
 
-`negate` *( n -- n' )*  "negate"  
+<a id="negate">`negate` *( n -- n' )*  "negate"  
 Perform arithmetic (two's complement) inversion on the top stack item.
 
-`d+` *( d1lo d1hi  d2lo  d2hi -- d'lo d'hi )*  "D plus"  
+<a id="d-plus">`d+` *( d1lo d1hi  d2lo  d2hi -- d'lo d'hi )*  "D plus"  
 *Double-cell* addition: add two double-cell (64-bit) numbers and return the double-cell result.
 
-`d-` *( d1lo d1hi  d2lo  d2hi -- d'lo d'hi )*  "D minus"  
+<a id="d-minus">`d-` *( d1lo d1hi  d2lo  d2hi -- d'lo d'hi )*  "D minus"  
 *Double-cell* subtraction: subtract *d2* from *d1* and return the double-cell result.
 
-`dnegate` *( dlo dhi -- d'lo d'hi )*  "D negate"  
+<a id="dnegate">`dnegate` *( dlo dhi -- d'lo d'hi )*  "D negate"  
 *Double-cell* negation: *d'* is the arithmetic inverse of *d*.
 
-`m+` *( dlo dhi  n -- d'lo d'hi )*  "M plus"  
+<a id="m-plus">`m+` *( dlo dhi  n -- d'lo d'hi )*  "M plus"  
 *Mixed* addition: add a *signed* number to a double-cell (64-bit) number.
 
-`um+` *( dlo dhi  u -- d'lo 'dhi )*  "U M plus"  
+<a id="um-plus">`um+` *( dlo dhi  u -- d'lo 'dhi )*  "U M plus"  
 *Unsigned mixed* addition: add an unsigned number to a double-cell number.
 
-`under+` *( n1 n2 n3 -- n' n2 )*  "under plus"  
+<a id="under-plus">`under+` *( n1 n2 n3 -- n' n2 )*  "under plus"  
 Add the top-of-stack to the thirdmost item, making the secondmost item the new top-of-stack.
 
-`under-` *( n1 n2 n3 -- n' n2 )*  "under minus"  
+<a id="under-minus">`under-` *( n1 n2 n3 -- n' n2 )*  "under minus"  
 Subtract the top-of-stack from the thirdmost item, making the secondmost item the new top-of-stack.
 
-`*` *( n1 n2 -- n' )*  "star"  
+<a id="star-op">`*` *( n1 n2 -- n' )*  "star"  
 Multiply two single-cell (32-bit) numbers, producing a single-cell result.  Works on both signed and unsigned numbers.
 
-`m*` *( n1 n2 -- dlo dhi )*  "M star"  
+<a id="m-star">`m*` *( n1 n2 -- dlo dhi )*  "M star"  
 *Mixed* multiplication: multiply two signed single-cell numbers, producing a signed double-cell result.
 
-`um*` *( u1 u2 -- udlo udhi )*  "U M star"  
+<a id="um-star">`um*` *( u1 u2 -- udlo udhi )*  "U M star"  
 *Unsigned mixed* muliplication: multiply two unsigned single-cell numbers, producing an unsigned double-cell result.
 
-`um/mod` *( udlo udhi u -- umod uquot )*  "U M slash mod"  
+<a id="um-mod">`um/mod` *( udlo udhi u -- umod uquot )*  "U M slash mod"  
 Perform 64/32-bit *unsigned* division.  Divide double-cell number *ud* by *u*, returning the quotient and modulus.
 
-`fm/mod` *( dlo dhi n -- mod quot )*  "F M slash mod"  
+<a id="fm-mod">`fm/mod` *( dlo dhi n -- mod quot )*  "F M slash mod"  
 Perform 64/32-bit *signed floored* division.  The quotient is always rounded toward negative infinity and the *modulus* takes the sign of the divisor.
 
-`sm/rem` *( dlo dhi n -- rem quot )*  "S M slash rem"  
+<a id="sm-rem">`sm/rem` *( dlo dhi n -- rem quot )*  "S M slash rem"  
 Perform 64/32-bit *signed symmetric* division.  The quotient is rounded toward zero and the *remainder* takes the sign of the dividend.
 
-`u/` *( u1 u2 -- quot )*  "U slash"  
+<a id="uslash">`u/` *( u1 u2 -- quot )*  "U slash"  
 `/f` *( n1 n2 -- quot )*  "slash F"  
 `/s` *( n1 n2 -- quot )*  "slash S"  
 Perform 32-bit *unsigned, floored,* or *symmetric* division and return the quotient.
 
-`umod` *( u1 u2 -- umod )*  "U mod"  
+<a id="umod">`umod` *( u1 u2 -- umod )*  "U mod"  
 `mod` *( n1 n2 -- mod )*  "mod"  
 `rem` *( n1 n2 -- rem )*  "rem"  
 Perform 32-bit *unsigned, floored,* or *symmetric* division and return the modulus/remainder.
 
-`u/mod` *( u1 u2 -- umod uquot )*  "U slash mod"  
+<a id="uslashmod">`u/mod` *( u1 u2 -- umod uquot )*  "U slash mod"  
 `/mod` *( n1 n2 -- mod quot )*  "slash mod"  
 `/rem` *( n1 n2 -- rem quot )*  "slash rem"  
 Perform 32-bit *unsigned, floored,* or *symmetric* division and return both the quotient and the modulus/remainder.
 
-`u*/` *( u1 u2 u3 -- uquot )*  "U star slash"  
+<a id="ustarslash">`u*/` *( u1 u2 u3 -- uquot )*  "U star slash"  
 `*/f` *( n1 n2 n3 -- quot )*  "star slash F"  
 `*/s` *( n1 n2 n3 -- quot )*  "star slash S"  
 Multiply *u1/n1* by *u2/n2* producing a double-cell intermediate result, then divide it by *u3/n3* producing a single-cell final result.  These words allows fractions to be implemented with integers only, without risk of overflow.
 
-`u*/mod` *( u1 u2 u3 -- umod uquot )*  "U star slash mod"  
+<a id="ustarslashmod">`u*/mod` *( u1 u2 u3 -- umod uquot )*  "U star slash mod"  
 `*/mod` *( n1 n2 n3 -- mod quot )*  "star slash mod"  
 `*/rem` *( n1 n2 n3 -- rem quot )*  "star slash rem"  
 Like `*/` but these also return the modulus/remainder of the division operation.
 
-`/` *( n1 n2 -- quot )*  "slash"  
+<a id="slash-op">`/` *( n1 n2 -- quot )*  "slash"  
 `*/` *( n1 n2 n3 -- n' )*  "star slash"  
 Depending on your Project Settings, these will either be aliases for `/s` and `*/s` (the default), or for `/f` and `*/f` if `FlooredDivision` is true.
 
-`s>d` *( n -- dlo dhi )*  "S to D"  
+<a id="s-to-d">`s>d` *( n -- dlo dhi )*  "S to D"  
 Convert a signed *single*-cell number to a *double*-cell number.
 
-`d>s` *( dlo dhi -- n )*  "D to S"  
+<a id="d-to-s">`d>s` *( dlo dhi -- n )*  "D to S"  
 Convert a *double*-cell number to a *single*-cell number.  Equivalent to `drop`.
 
-`1+` *( n -- n' )*  "one plus"  
+<a id="one-plus">`1+` *( n -- n' )*  "one plus"  
 `2+` *( n -- n' )*  "two plus"  
 `4+` *( n -- n' )*  "four plus"  
 `8+` *( n -- n' )*  "eight plus"  
@@ -209,12 +209,12 @@ Convert a *double*-cell number to a *single*-cell number.  Equivalent to `drop`.
 `8-` *( n -- n' )*  "eight minus"  
 Increment or decrement by a small power of 2.  These are faster than `+` and `-`.
 
-`char+` and `byte+` are synonyms for `1+`.  
+<a id="char-plus">`char+` and `byte+` are synonyms for `1+`.  
 `char-` and `byte-` are synonyms for `1-`.  
 `half+` and `half-` are synonyms for `2+` and `2-` respectively.  
 `cell+` and `cell-` are synonyms for `4+` and `4-` respectively.  
 
-`2*` *( n -- n' )*  "two star"  
+<a id="two-star">`2*` *( n -- n' )*  "two star"  
 `4*` *( n -- n' )*  "four star"  
 `8*` *( n -- n' )*  "eight star"  
 `2/` *( n -- n' )*  "two slash"  
@@ -222,31 +222,31 @@ Increment or decrement by a small power of 2.  These are faster than `+` and `-`
 `8/` *( n -- n' )*  "eight slash"  
 Multiply or divide by a small power of 2.  These are faster than `lshift` and `rshift`.
 
-`halves` and `half/` are synonyms for `2*` and `2/` respectively.  
+<a id="halves">`halves` and `half/` are synonyms for `2*` and `2/` respectively.  
 `cells` and `cell/` are synonyms for `4*` and `4/` respectively.  
 `bytes`, `byte/`, `chars`, and `char/` are defined as null operations.  
 
-`byte` *( -- 1 )*  "byte"  
+<a id="byte">`byte` *( -- 1 )*  "byte"  
 `half` *( -- 2 )*  "half"  
 `cell` *( -- 4 )*  "cell"  
 Push a literal 1, 2, or 4 onto the stack.  Note that the word `char` is NOT a synonym for `byte`, as it is already has a defined behavior.  See the *String Operators* section for the definition of `char`.
 
-`d1+` *( dlo dhi -- d'lo d'hi )*  "D one plus"  
+<a id="d-one-plus">`d1+` *( dlo dhi -- d'lo d'hi )*  "D one plus"  
 `d1-` *( dlo dhi -- d'lo d'hi )*  "D one minus"  
 `d2*` *( dlo dhi -- d'lo d'hi )*  "D two star"  
 `d2/` *( dlo dhi -- d'lo d'hi )*  "D two slash"  
 Modify a double-cell number by a small amount.
 
-`log2` *( u -- u' )*  "log two"  
+<a id="log2">`log2` *( u -- u' )*  "log two"  
 Return the *base-2* logarithm of an unsigned integer, truncated toward zero.
 
-`log10` *( u -- u' )*  "log ten"  
+<a id="log10">`log10` *( u -- u' )*  "log ten"  
 Return the *base-10* logarithm of an unsigned integer, truncated toward zero.
 
-`power2` *( u -- u' )*  "power two"  
+<a id="power2">`power2` *( u -- u' )*  "power two"  
 Increase *u* to the nearest power-of-two.  If *u* is already a power-of-two then it is not changed.
 
-`root2` *( u -- u' )*  "root two"  
+<a id="root2">`root2` *( u -- u' )*  "root two"  
 Compute the *integer square root* of *u*.  The unsigned result is truncated toward zero.
 
 `sqrt` is a synonym for `root2`.
