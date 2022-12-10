@@ -800,6 +800,9 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 
 <h3 id="minus">-</h3>  
 
+`-2rot` *( a1 a2 b1 b2 c1 c2 -- c1 c2 a1 a2 b1 b2 )*  "minus two rote"  [Data Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#data-stack-manipulators)  
+`-rot` *( a b c -- c a b )*  "minus rote"  [Data Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#data-stack-manipulators)  
+
 <h3 id="comma">,</h3>  
 
 <h3 id="dot">.</h3>  
@@ -812,6 +815,15 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 
 <h3 id="two">2</h3>  
 
+`2-rot` *( a1 a2 b1 b2 c1 c2 -- c1 c2 a1 a2 b1 b2 )*  "two minus rote"  [Data Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#data-stack-manipulators)  
+`2drop` *( a1 a2 -- )*  "two drop"  [Data Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#data-stack-manipulators)  
+`2dup` *( a1 a2 -- a1 a2 a1 a2 )*  "two doop"  [Data Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#data-stack-manipulators)  
+`2nip` *( a1 a2 b1 b2 -- b1 b2 )*  "two nip"  [Data Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#data-stack-manipulators)  
+`2over` *( a1 a2 b1 b2 -- a1 a2 b1 b2 a1 a2 )*  "two over"  [Data Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#data-stack-manipulators)  
+`2rot` *( a1 a2 b1 b2 c1 c2 -- b1 b2 c1 c2 a1 a2 )*  "two rote"  [Data Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#data-stack-manipulators)  
+`2swap` *( a1 a2 b1 b2 -- b1 b2 a1 a2 )*  "two swap"  [Data Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#data-stack-manipulators)  
+`2tuck` *( a1 a2 b1 b2 -- b1 b2 a1 a2 b1 b2 )*  "two tuck"  [Data Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#data-stack-manipulators)  
+
 <h3 id="colon">:</h3>  
 
 <h3 id="semicolon">;</h3>  
@@ -823,6 +835,8 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 <h3 id="greater-than">></h3>  
 
 <h3 id="question">?</h3>  
+
+`?dup` *( n --  | n n )*  "question doop"  [Data Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#data-stack-manipulators)  
 
 <h3 id="at">@</h3>  
 
@@ -846,11 +860,14 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 
 ### D
 
+`drop` *( a -- )*  "drop"  [Data Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#data-stack-manipulators)  
 `dup` *( a -- a a )*  "doop"  [Data Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#data-stack-manipulators)  
 
 ### E
 
 ### F
+
+`fourth` *( a b c d -- a b c d a )*  "fourth"  [Data Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#data-stack-manipulators)  
 
 ### G
 
@@ -868,19 +885,31 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 
 ### N
 
+`nip` *( a b -- b )*  "nip"  [Data Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#data-stack-manipulators)  
+
 ### O
 
+`over` *( a b -- a b a )*  "over"  [Data Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#data-stack-manipulators)  
+
 ### P
+
+`pick` *( xn..x0 n -- xn..x0 xn )*  "pick"  [Data Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#data-stack-manipulators)  
 
 ### Q
 
 ### R
+
+`roll` *( xn..x0 n -- xn-1..x0 xn )*  "roll"  [Data Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#data-stack-manipulators)  
+`rot` *( a b c -- b c a )*  "rote"  [Data Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#data-stack-manipulators)  
 
 ### S
 
 `swap` *( a b -- b a)*  "swap"  [Data Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#data-stack-manipulators)  
 
 ### T
+
+`third` *( a b c -- a b c a )*  "third"  [Data Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#data-stack-manipulators)  
+`tuck` *( a b -- b a b )*  "tuck"  [Data Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#data-stack-manipulators)  
 
 ### U
 
