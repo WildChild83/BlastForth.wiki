@@ -726,9 +726,6 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 
 # Alphanumeric Index
 
-[!](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#!)   [#](https://github.com/WildChild83/BlastForth/wiki/Word-Reference##)   [$](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#$)   [%](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#%)   ['](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#')   [(](https://gforth.org/manual/Word-Index.html#Word-Index_fn_symbol-6)   [)](https://gforth.org/manual/Word-Index.html#Word-Index_fn_symbol-7)   [*](https://gforth.org/manual/Word-Index.html#Word-Index_fn_symbol-8)   [+](https://gforth.org/manual/Word-Index.html#Word-Index_fn_symbol-9)   [,](https://gforth.org/manual/Word-Index.html#Word-Index_fn_symbol-10)   [-](https://gforth.org/manual/Word-Index.html#Word-Index_fn_symbol-11)   [.](https://gforth.org/manual/Word-Index.html#Word-Index_fn_symbol-12)   [/](https://gforth.org/manual/Word-Index.html#Word-Index_fn_symbol-13)   [0](https://gforth.org/manual/Word-Index.html#Word-Index_fn_symbol-14)   [1](https://gforth.org/manual/Word-Index.html#Word-Index_fn_symbol-15)   [2](https://gforth.org/manual/Word-Index.html#Word-Index_fn_symbol-16)   [:](https://gforth.org/manual/Word-Index.html#Word-Index_fn_symbol-17)   [;](https://gforth.org/manual/Word-Index.html#Word-Index_fn_symbol-18)   [<](https://gforth.org/manual/Word-Index.html#Word-Index_fn_symbol-19)   [=](https://gforth.org/manual/Word-Index.html#Word-Index_fn_symbol-20)   [>](https://gforth.org/manual/Word-Index.html#Word-Index_fn_symbol-21)   [?](https://gforth.org/manual/Word-Index.html#Word-Index_fn_symbol-22)   [@](https://gforth.org/manual/Word-Index.html#Word-Index_fn_symbol-23)   [[](https://gforth.org/manual/Word-Index.html#Word-Index_fn_symbol-24)   [\](https://gforth.org/manual/Word-Index.html#Word-Index_fn_symbol-25)   []](https://gforth.org/manual/Word-Index.html#Word-Index_fn_symbol-26)   [{](https://gforth.org/manual/Word-Index.html#Word-Index_fn_symbol-27)   [~](https://gforth.org/manual/Word-Index.html#Word-Index_fn_symbol-28)  
-[A](https://gforth.org/manual/Word-Index.html#Word-Index_fn_letter-A)   [B](https://gforth.org/manual/Word-Index.html#Word-Index_fn_letter-B)   [C](https://gforth.org/manual/Word-Index.html#Word-Index_fn_letter-C)   [D](https://gforth.org/manual/Word-Index.html#Word-Index_fn_letter-D)   [E](https://gforth.org/manual/Word-Index.html#Word-Index_fn_letter-E)   [F](https://gforth.org/manual/Word-Index.html#Word-Index_fn_letter-F)   [G](https://gforth.org/manual/Word-Index.html#Word-Index_fn_letter-G)   [H](https://gforth.org/manual/Word-Index.html#Word-Index_fn_letter-H)   [I](https://gforth.org/manual/Word-Index.html#Word-Index_fn_letter-I)   [J](https://gforth.org/manual/Word-Index.html#Word-Index_fn_letter-J)   [K](https://gforth.org/manual/Word-Index.html#Word-Index_fn_letter-K)   [L](https://gforth.org/manual/Word-Index.html#Word-Index_fn_letter-L)   [M](https://gforth.org/manual/Word-Index.html#Word-Index_fn_letter-M)   [N](https://gforth.org/manual/Word-Index.html#Word-Index_fn_letter-N)   [O](https://gforth.org/manual/Word-Index.html#Word-Index_fn_letter-O)   [P](https://gforth.org/manual/Word-Index.html#Word-Index_fn_letter-P)   [Q](https://gforth.org/manual/Word-Index.html#Word-Index_fn_letter-Q)   [R](https://gforth.org/manual/Word-Index.html#Word-Index_fn_letter-R)   [S](https://gforth.org/manual/Word-Index.html#Word-Index_fn_letter-S)   [T](https://gforth.org/manual/Word-Index.html#Word-Index_fn_letter-T)   [U](https://gforth.org/manual/Word-Index.html#Word-Index_fn_letter-U)   [V](https://gforth.org/manual/Word-Index.html#Word-Index_fn_letter-V)   [W](https://gforth.org/manual/Word-Index.html#Word-Index_fn_letter-W)   [X](https://gforth.org/manual/Word-Index.html#Word-Index_fn_letter-X)   [Y](https://gforth.org/manual/Word-Index.html#Word-Index_fn_letter-Y)
-
 ### !
 
 ### #
@@ -738,4 +735,105 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 ### %
 
 ### '
+
+### (
+
+### )
+
+### *
+
+### +
+
+### ,
+
+### -
+
+### .
+
+### /
+
+### 0
+
+### 1
+
+### 2
+
+### :
+
+### ;
+
+### <
+
+### =
+
+### >
+
+### ?
+
+### @
+
+### [
+
+### \
+
+### ]
+
+### {
+
+### ~
+
+### A
+
+### B
+
+### C
+
+### D
+
+### E
+
+### F
+
+### G
+
+### H
+
+### I
+
+### J
+
+### K
+
+### L
+
+### M
+
+### N
+
+### O
+
+### P
+
+### Q
+
+### R
+
+### S
+
+### T
+
+### U
+
+### V
+
+### W
+
+### X
+
+### Y
+
+### Z
+
+
+
 
