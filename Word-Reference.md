@@ -825,8 +825,8 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 <h2 id="minus">-</h2>  
 
 `-` *( n1 n2 -- n' )*  "minus"  [Arithmetic Operators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#arithmetic-operators)  
-`-2rot` *( a1 a2 b1 b2 c1 c2 -- c1 c2 a1 a2 b1 b2 )*  "minus two rote"  [Data Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#data-stack-manipulators)  
-`-rot` *( a b c -- c a b )*  "minus rote"  [Data Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#data-stack-manipulators)  
+<a href="#2swap"><code>-2rot</code> <em>( a1 a2 b1 b2 c1 c2 -- c1 c2 a1 a2 b1 b2 )</em>  "minus two rote"</a>  Data Stack Manipulators  
+<a href="#minus-rot"><code>-rot</code> <em>( a b c -- c a b )</em>  "minus rote"</a>  Data Stack Manipulators  
 
 [↑ Index ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#alphanumeric-index)  
 
@@ -852,18 +852,18 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 
 <h2 id="two">2</h2>  
 
-`2-rot` *( a1 a2 b1 b2 c1 c2 -- c1 c2 a1 a2 b1 b2 )*  "two minus rote"  [Data Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#data-stack-manipulators)  
+<a href="#2swap"><code>2-rot</code> <em>( a1 a2 b1 b2 c1 c2 -- c1 c2 a1 a2 b1 b2 )</em>  "two minus rote"</a>  Data Stack Manipulators  
 `2>r` *( dlo dhi -- ) ( R: -- dlo dhi )*  "two to R"  [Return Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#return-stack-manipulators)  
-`2drop` *( a1 a2 -- )*  "two drop"  [Data Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#data-stack-manipulators)  
-`2dup` *( a1 a2 -- a1 a2 a1 a2 )*  "two doop"  [Data Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#data-stack-manipulators)  
-`2nip` *( a1 a2 b1 b2 -- b1 b2 )*  "two nip"  [Data Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#data-stack-manipulators)  
-`2over` *( a1 a2 b1 b2 -- a1 a2 b1 b2 a1 a2 )*  "two over"  [Data Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#data-stack-manipulators)  
+<a href="#2swap"><code>2drop</code> <em>( a1 a2 -- )</em>  "two drop"</a>  Data Stack Manipulators  
+<a href="#2swap"><code>2dup</code> <em>( a1 a2 -- a1 a2 a1 a2 )</em>  "two doop"</a>  Data Stack Manipulators  
+<a href="#2swap"><code>2nip</code> <em>( a1 a2 b1 b2 -- b1 b2 )</em>  "two nip"</a>  Data Stack Manipulators  
+<a href="#2swap"><code>2over</code> <em>( a1 a2 b1 b2 -- a1 a2 b1 b2 a1 a2 )</em>  "two over"</a>  Data Stack Manipulators  
 `2r>` *( -- dlo dhi ) ( R: dlo dhi -- )*  "two R from"  [Return Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#return-stack-manipulators)  
 `2r@` *( -- dlo dhi ) ( R: dlo dhi -- dlo dhi )*  "two R fetch"  [Return Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#return-stack-manipulators)  
 `2rdrop` *( R: dlo dhi -- )*  "two R drop"  [Return Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#return-stack-manipulators)  
-`2rot` *( a1 a2 b1 b2 c1 c2 -- b1 b2 c1 c2 a1 a2 )*  "two rote"  [Data Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#data-stack-manipulators)  
-`2swap` *( a1 a2 b1 b2 -- b1 b2 a1 a2 )*  "two swap"  [Data Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#data-stack-manipulators)  
-`2tuck` *( a1 a2 b1 b2 -- b1 b2 a1 a2 b1 b2 )*  "two tuck"  [Data Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#data-stack-manipulators)  
+<a href="#2swap"><code>2rot</code> <em>( a1 a2 b1 b2 c1 c2 -- b1 b2 c1 c2 a1 a2 )</em>  "two rote"</a>  Data Stack Manipulators  
+<a href="#2swap"><code>2swap</code> <em>( a1 a2 b1 b2 -- b1 b2 a1 a2 )</em>  "two swap"</a>  Data Stack Manipulators  
+<a href="#2swap"><code>2tuck</code> <em>( a1 a2 b1 b2 -- b1 b2 a1 a2 b1 b2 )</em>  "two tuck"</a>  Data Stack Manipulators  
 
 [↑ Index ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#alphanumeric-index)  
 
@@ -891,7 +891,7 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 
 <h2 id="question">?</h2>  
 
-`?dup` *( n --  | n n )*  "question doop"  [Data Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#data-stack-manipulators)  
+<a href="#question-dup"><code>?dup</code> <em>( n --  | n n )</em>  "question doop"</a>  Data Stack Manipulators  
 
 [↑ Index ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#alphanumeric-index)  
 
@@ -942,8 +942,8 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 `d+` *( d1lo d1hi d2lo d2hi -- d'lo d'hi )*  "D plus"  [Arithmetic Operators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#arithmetic-operators)  
 `d-` *( d1lo d1hi d2lo d2hi -- d'lo d'hi )*  "D minus"  [Arithmetic Operators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#arithmetic-operators)  
 `dnegate` *( dlo dhi -- d'lo d'hi )*  "D negate"  [Arithmetic Operators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#arithmetic-operators)  
-`drop` *( a -- )*  "drop"  [Data Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#data-stack-manipulators)  
-`dup` *( a -- a a )*  "doop"  [Data Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#data-stack-manipulators)  
+<a href="#drop"><code>drop</code> <em>( a -- )</em>  "drop"</a>  Data Stack Manipulators  
+<a href="#dup"><code>dup</code> <em>( a -- a a )</em>  "doop"</a>  Data Stack Manipulators  
 
 [↑ Index ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#alphanumeric-index)  
 
@@ -953,7 +953,7 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 
 ## F
 
-`fourth` *( a b c d -- a b c d a )*  "fourth"  [Data Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#data-stack-manipulators)  
+<a href="#fourth"><code>fourth</code> <em>( a b c d -- a b c d a )</em>  "fourth"</a>  Data Stack Manipulators  
 
 [↑ Index ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#alphanumeric-index)  
 
@@ -991,19 +991,19 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 ## N
 
 `negate` *( n -- n' )*  "negate"  [Arithmetic Operators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#arithmetic-operators)  
-`nip` *( a b -- b )*  "nip"  [Data Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#data-stack-manipulators)  
+<a href="#nip"><code>nip</code> <em>( a b -- b )</em>  "nip"</a>  Data Stack Manipulators  
 
 [↑ Index ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#alphanumeric-index)  
 
 ## O
 
-`over` *( a b -- a b a )*  "over"  [Data Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#data-stack-manipulators)  
+<a href="#over"><code>over</code> <em>( a b -- a b a )</em>  "over"</a>  Data Stack Manipulators  
 
 [↑ Index ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#alphanumeric-index)  
 
 ## P
 
-`pick` *( xn..x0 n -- xn..x0 xn )*  "pick"  [Data Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#data-stack-manipulators)  
+<a href="#pick"><code>pick</code> <em>( xn..x0 n -- xn..x0 xn )</em>  "pick"</a>  Data Stack Manipulators  
 
 [↑ Index ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#alphanumeric-index)  
 
@@ -1016,8 +1016,8 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 `r>` *( -- n ) ( R: -- )*  "R from"  [Return Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#return-stack-manipulators)  
 `r@` *( -- n ) ( R: -- n )*  "R fetch"  [Return Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#return-stack-manipulators)  
 `rdrop` *( R: -- n )*  "R drop"  [Return Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#return-stack-manipulators)  
-`roll` *( xn..x0 n -- xn-1..x0 xn )*  "roll"  [Data Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#data-stack-manipulators)  
-`rot` *( a b c -- b c a )*  "rote"  [Data Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#data-stack-manipulators)  
+<a href="#roll"><code>roll</code> <em>( xn..x0 n -- xn-1..x0 xn )</em>  "roll"</a>  Data Stack Manipulators  
+<a href="#rot"><code>rot</code> <em>( a b c -- b c a )</em>  "rote"</a>  Data Stack Manipulators  
 `rsecond` *( -- n1 ) ( R: n1 n2 -- n1 n2 )*  "R second"  [Return Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#return-stack-manipulators)  
 `rthird` *( -- n1 ) ( R: n1 n2 n3 -- n1 n2 n3 )*  "R third"  [Return Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#return-stack-manipulators)  
 
