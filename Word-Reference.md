@@ -726,13 +726,13 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 
 # Alphanumeric Index
 
-### ! {exclamation}
+### ! {#exclamation}
 
-### # {number}
+### # {#number}
 
-### $ {dollar}
+### $ {#dollar}
 
-### % {percent}
+### % {#percent}
 
 ### ' {tick}
 
