@@ -726,61 +726,61 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 
 # Alphanumeric Index
 
-### !
+### ! {exclamation}
 
-### #
+### # {number}
 
-### $ 
+### $ {dollar}
 
-### %
+### % {percent}
 
-### '
+### ' {tick}
 
-### (
+### ( {paren}
 
-### )
+### * {star}
 
-### *
+### + {plus}
 
-### +
+### , {comma}
 
-### ,
+### - {minus}
 
-### -
+### . {dot}
 
-### .
+### / {slash}
 
-### /
+### 0 {zero}
 
-### 0
+### 1 {one}
 
-### 1
+### 2 {two}
 
-### 2
+### : {colon}
 
-### :
+### ; {semicolon}
 
-### ;
+### < {less-than}
 
-### <
+### = {equal}
 
-### =
+### > {greater-than}
 
-### >
+### ? {question}
 
-### ?
+### @ {at}
 
-### @
+### [ {bracket}
 
-### [
+### ] {right-bracket}
 
-### \
+### \ {backslash}
 
-### ]
+### { {curly}
 
-### {
+### } {right-curly}
 
-### ~
+### ~ {tilde}
 
 ### A
 
