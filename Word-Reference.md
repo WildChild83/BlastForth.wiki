@@ -742,6 +742,8 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 [**0**](#zero)
 [**1**](#one)
 [**2**](#two)
+[**4**](#four)
+[**8**](#eight)
 [**:**](#colon)
 [**;**](#semicolon)
 [**<**](#less-than)
@@ -812,19 +814,24 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 
 <h2 id="star">*</h2>  
 
-`*` *( n1 n2 -- n' )*  "star"  [Arithmetic Operators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#arithmetic-operators)  
+[`*` *( n1 n2 -- n' )*  "star"](#star-op)  Arithmetic Operators  
+[`*/` *( n1 n2 n3 -- quot )*  "star slash"](#slash-op)  Arithmetic Operators  
+[`*/f` *( n1 n2 n3 -- quot )*  "slash F"](#ustarslash)  Arithmetic Operators  
+[`*/mod` *( n1 n2 n3 -- mod quot )*  "star slash mod"](#ustarslashmod)  Arithmetic Operators  
+[`*/rem` *( n1 n2 n3 -- rem quot )*  "star slash rem"](#ustarslashmod)  Arithmetic Operators  
+[`*/s` *( n1 n2 n3 -- quot )*  "slash S"](#ustarslash)  Arithmetic Operators  
 
 [↑ Index ↑](#alphanumeric-index)  
 
 <h2 id="plus">+</h2>  
 
-`+` *( n1 n2 -- n' )*  "plus"  [Arithmetic Operators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#arithmetic-operators)  
+[`+` *( n1 n2 -- n' )*  "plus"](#plus-op)  Arithmetic Operators  
 
 [↑ Index ↑](#alphanumeric-index)  
 
 <h2 id="minus">-</h2>  
 
-`-` *( n1 n2 -- n' )*  "minus"  [Arithmetic Operators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#arithmetic-operators)  
+[`-` *( n1 n2 -- n' )*  "minus"](#minus-op)  Arithmetic Operators  
 [`-2rot` *( a1 a2 b1 b2 c1 c2 -- c1 c2 a1 a2 b1 b2 )*  "minus two rote"](#2swap)  Data Stack Manipulators  
 [`-rot` *( a b c -- c a b )*  "minus rote"](#minus-rot)  Data Stack Manipulators  
 
@@ -840,6 +847,12 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 
 <h2 id="slash">/</h2>  
 
+[`/` *( n1 n2 -- quot )*  "slash"](#slash-op)  Arithmetic Operators  
+[`/f` *( n1 n2 -- quot )*  "slash F"](#uslash)  Arithmetic Operators  
+[`/mod` *( n1 n2 -- mod quot )*  "slash mod"](#uslashmod)  Arithmetic Operators  
+[`/rem` *( n1 n2 -- rem quot )*  "slash rem"](#uslashmod)  Arithmetic Operators  
+[`/s` *( n1 n2 -- quot )*  "slash S"](#uslash)  Arithmetic Operators  
+
 [↑ Index ↑](#alphanumeric-index)  
 
 <h2 id="zero">0</h2>  
@@ -848,10 +861,17 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 
 <h2 id="one">1</h2>  
 
+[`1+` *( n -- n' )*  "one plus"](#one-plus)  Arithmetic Operators  
+[`1-` *( n -- n' )*  "one minus"](#one-plus)  Arithmetic Operators  
+
 [↑ Index ↑](#alphanumeric-index)  
 
 <h2 id="two">2</h2>  
 
+[`2*` *( n -- n' )*  "two star"](#two-star)  Arithmetic Operators  
+[`2+` *( n -- n' )*  "two plus"](#one-plus)  Arithmetic Operators  
+[`2-` *( n -- n' )*  "two minus"](#one-plus)  Arithmetic Operators  
+[`2/` *( n -- n' )*  "two slash"](#two-star)  Arithmetic Operators  
 [`2-rot` *( a1 a2 b1 b2 c1 c2 -- c1 c2 a1 a2 b1 b2 )*  "two minus rote"](#2swap)  Data Stack Manipulators  
 [`2>r` *( dlo dhi -- ) ( R: -- dlo dhi )*  "two to R"](#2to-r)  Return Stack Manipulators  
 [`2drop` *( a1 a2 -- )*  "two drop"](#2swap)  Data Stack Manipulators  
@@ -864,6 +884,24 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 [`2rot` *( a1 a2 b1 b2 c1 c2 -- b1 b2 c1 c2 a1 a2 )*  "two rote"](#2swap)  Data Stack Manipulators  
 [`2swap` *( a1 a2 b1 b2 -- b1 b2 a1 a2 )*  "two swap"](#2swap)  Data Stack Manipulators  
 [`2tuck` *( a1 a2 b1 b2 -- b1 b2 a1 a2 b1 b2 )*  "two tuck"](#2swap)  Data Stack Manipulators  
+
+[↑ Index ↑](#alphanumeric-index)  
+
+<h2 id="four">4</h2>  
+
+[`4*` *( n -- n' )*  "four star"](#two-star)  Arithmetic Operators  
+[`4+` *( n -- n' )*  "four plus"](#one-plus)  Arithmetic Operators  
+[`4-` *( n -- n' )*  "four minus](#one-plus)  Arithmetic Operators  
+[`4/` *( n -- n' )*  "four slash"](#two-star)  Arithmetic Operators  
+
+[↑ Index ↑](#alphanumeric-index)  
+
+<h2 id="eight">8</h2>  
+
+[`8*` *( n -- n' )*  "eight star"](#two-star)  Arithmetic Operators  
+[`8+` *( n -- n' )*  "eight plus"](#one-plus)  Arithmetic Operators  
+[`8-` *( n -- n' )*  "eight minus"](#one-plus)  Arithmetic Operators  
+[`8/` *( n -- n' )*  "eight slash"](#two-star)  Arithmetic Operators  
 
 [↑ Index ↑](#alphanumeric-index)  
 
@@ -931,17 +969,26 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 
 ## B
 
+[`byte+` *( n -- n' )*  "byte plus"](#char-plus)  Arithmetic Operators  
+[`byte-` *( n -- n' )*  "byte minus"](#char-plus)  Arithmetic Operators  
+
 [↑ Index ↑](#alphanumeric-index)  
 
 ## C
+
+[`cell+` *( n -- n' )*  "cell plus"](#char-plus)  Arithmetic Operators  
+[`cell-` *( n -- n' )*  "cell minus"](#char-plus)  Arithmetic Operators  
+[`char+` *( n -- n' )*  "char plus"](#char-plus)  Arithmetic Operators  
+[`char-` *( n -- n' )*  "char minus"](#char-plus)  Arithmetic Operators  
 
 [↑ Index ↑](#alphanumeric-index)  
 
 ## D
 
-`d+` *( d1lo d1hi d2lo d2hi -- d'lo d'hi )*  "D plus"  [Arithmetic Operators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#arithmetic-operators)  
-`d-` *( d1lo d1hi d2lo d2hi -- d'lo d'hi )*  "D minus"  [Arithmetic Operators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#arithmetic-operators)  
-`dnegate` *( dlo dhi -- d'lo d'hi )*  "D negate"  [Arithmetic Operators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#arithmetic-operators)  
+[`d+` *( d1lo d1hi d2lo d2hi -- d'lo d'hi )*  "D plus"](#d-plus)  Arithmetic Operators  
+[`d-` *( d1lo d1hi d2lo d2hi -- d'lo d'hi )*  "D minus"](#d-minus)  Arithmetic Operators  
+[`d>s` *( dlo dhi -- n )*  "D to S"](#d-to-s)  Arithmetic Operators  
+[`dnegate` *( dlo dhi -- d'lo d'hi )*  "D negate"](#dnegate)  Arithmetic Operators  
 [`drop` *( a -- )*  "drop"](#drop)  Data Stack Manipulators  
 [`dup` *( a -- a a )*  "doop"](#dup)  Data Stack Manipulators  
 
@@ -953,6 +1000,7 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 
 ## F
 
+[`fm/mod` *( dlo dhi n -- mod quot )*  "F M slash mod"](#fm-mod)  Arithmetic Operators  
 [`fourth` *( a b c d -- a b c d a )*  "fourth"](#fourth)  Data Stack Manipulators  
 
 [↑ Index ↑](#alphanumeric-index)  
@@ -962,6 +1010,9 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 [↑ Index ↑](#alphanumeric-index)  
 
 ## H
+
+[`half+` *( n -- n' )*  "half plus"](#char-plus)  Arithmetic Operators  
+[`half-` *( n -- n' )*  "half minus"](#char-plus)  Arithmetic Operators  
 
 [↑ Index ↑](#alphanumeric-index)  
 
@@ -983,14 +1034,15 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 
 ## M
 
-`m*` *( n1 n2 -- d'lo d'hi )*  "M star"  [Arithmetic Operators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#arithmetic-operators)  
-`m+` *( dlo dhi n -- d'lo d'hi )*  "M plus"  [Arithmetic Operators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#arithmetic-operators)  
+[`m*` *( n1 n2 -- d'lo d'hi )*  "M star"](#m-star)  Arithmetic Operators  
+[`m+` *( dlo dhi n -- d'lo d'hi )*  "M plus"](#m-plus)  Arithmetic Operators  
+[`mod` *( n1 n2 -- mod )*  "mod"](#umod)  Arithmetic Operators  
 
 [↑ Index ↑](#alphanumeric-index)  
 
 ## N
 
-`negate` *( n -- n' )*  "negate"  [Arithmetic Operators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#arithmetic-operators)  
+[`negate` *( n -- n' )*  "negate"](#negate)  Arithmetic Operators  
 [`nip` *( a b -- b )*  "nip"](#nip)  Data Stack Manipulators  
 
 [↑ Index ↑](#alphanumeric-index)  
@@ -1016,6 +1068,7 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 [`r>` *( -- n ) ( R: -- )*  "R from"](#r-from)  Return Stack Manipulators  
 [`r@` *( -- n ) ( R: -- n )*  "R fetch"](#r-fetch)  Return Stack Manipulators  
 [`rdrop` *( R: -- n )*  "R drop"](#rdrop)  Return Stack Manipulators  
+[`rem` *( n1 n2 -- rem )*  "rem"](#umod)  Arithmetic Operators  
 [`roll` *( xn..x0 n -- xn-1..x0 xn )*  "roll"](#roll)  Data Stack Manipulators  
 [`rot` *( a b c -- b c a )*  "rote"](#rot)  Data Stack Manipulators  
 [`rsecond` *( -- n1 ) ( R: n1 n2 -- n1 n2 )*  "R second"](#rsecond)  Return Stack Manipulators  
@@ -1025,6 +1078,8 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 
 ## S
 
+[`s>d` *( n -- dlo dhi )*  "S to D"](#s-to-d)  Arithmetic Operators  
+[`sm/rem` *( dlo dhi n -- rem quot )*  "S M slash rem"](#sm-rem)  Arithmetic Operators  
 [`swap` *( a b -- b a )*  "swap"](#swap)  Data Stack Manipulators  
 
 [↑ Index ↑](#alphanumeric-index)  
@@ -1038,10 +1093,16 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 
 ## U
 
-`um*` *( u1 u2 -- ud'lo ud'hi )*  "U M star"  [Arithmetic Operators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#arithmetic-operators)  
-`um+` *( dlo dhi u -- d'lo d'hi )*  "U M plus"  [Arithmetic Operators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#arithmetic-operators)  
-`under+` *( n1 n2 n3 -- n1' n2 )*  "under plus"  [Arithmetic Operators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#arithmetic-operators)  
-`under-` *( n1 n2 n3 -- n1' n2 )*  "under minus"  [Arithmetic Operators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#arithmetic-operators)  
+[`u*/` *( u1 u2 u3 -- uquot )*  "U star slash"](#ustarslash)  Arithmetic Operators  
+[`u*/mod` *( u1 u2 u3 -- umod uquot )*  "U star slash mod](#ustarslashmod)  Arithmetic Operators  
+[`u/` *( u1 u2 -- uquot )*  "U slash"](#uslash)  Arithmetic Operators  
+[`u/mod` *( u1 u2 -- umod uquot )*  "U slash mod"](#uslashmod)  Arithmetic Operators  
+[`um*` *( u1 u2 -- ud'lo ud'hi )*  "U M star"](#um-star)  Arithmetic Operators  
+[`um+` *( dlo dhi u -- d'lo d'hi )*  "U M plus"](#um-plus)  Arithmetic Operators  
+[`um/mod` *( udlo udhi u -- umod uquot )*  "U M slash mod"](#um-mod)  Arithmetic Operators  
+[`umod` *( u1 u2 -- umod )*  "U mod"](#umod)  Arithmetic Operators  
+[`under+` *( n1 n2 n3 -- n1' n2 )*  "under plus"](#under-plus)  Arithmetic Operators  
+[`under-` *( n1 n2 n3 -- n1' n2 )*  "under minus"](#under-minus)  Arithmetic Operators  
 
 [↑ Index ↑](#alphanumeric-index)  
 
