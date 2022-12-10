@@ -754,8 +754,7 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 [**\]**](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#right-bracket)
 [**{**](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#left-curly)
 [**}**](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#right-curly)
-[**~**](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#tilde)
-
+[**~**](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#tilde)  
 [**A**](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#a)
 [**B**](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#b)
 [**C**](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#c)
