@@ -24,11 +24,11 @@ Unless otherwise noted, BlastForth's words are *"compile only"* and cannot be us
 
 # Data Stack Manipulators
 
-<h6 id="swap"><code>swap</code> <em>( a b -- b a )</em><br>
-Exchange the top two stack items.</h6>
+`swap` *( a b -- b a )*  
+Exchange the top two stack items.
 
-<h6 id="dup"><code>dup</code> <em>( a -- a a )</em><br>  
-<em>Duplicate</em> the topmost stack item, leaving the copy on top of the item copied.</h6>
+`dup` *( a -- a a )*  
+*Duplicate* the topmost stack item, leaving the copy on top of the item copied.
 
 `drop` *( a -- )*  
 *Drop* the topmost stack item (pop it and discard the value).
