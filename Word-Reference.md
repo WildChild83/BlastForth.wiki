@@ -74,7 +74,7 @@ Copy the *nth* item to the top of the stack.  `1 pick` is equivalent to `over` a
 <a id="roll">`roll` *( xn..x0  n -- xn-1..x0  xn )*  
 Rotate the *nth* item to the top of the stack.  `2 roll` is equivalent to `rot`, `1 roll` to `swap`, and `0 roll` is a null operation.
 
-[↑ Contents ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#contents)  
+[↑ Contents ↑](#contents)  
 
 # Return Stack Manipulators
 
@@ -102,7 +102,7 @@ Copy the second-to-top Return Stack item to the Data Stack.
 <a id="rthird">`rthird` *( -- n1 ) ( R: n1 n2 n3 -- n1 n2 n3)*  "R third"  
 Copy the thirdmost Return Stack item to the Data Stack.
 
-[↑ Contents ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#contents)  
+[↑ Contents ↑](#contents)  
 
 # Comments
 
@@ -112,7 +112,7 @@ Begin a *block comment* that is terminated with a `)`.  Everything between `(` a
 <a id="backslash-comment">`\` *( -- )*  "backslash"  
 Begin a *line comment*.  The compiler discards everything between `\` and the end of the line.  Like `(`, the `\` must be immediately followed by whitespace in order to be a comment.
 
-[↑ Contents ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#contents)  
+[↑ Contents ↑](#contents)  
 
 # Arithmetic Operators
 
@@ -251,7 +251,7 @@ Compute the *integer square root* of *u*.  The unsigned result is truncated towa
 
 `sqrt` is a synonym for `root2`.
 
-[↑ Contents ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#contents)  
+[↑ Contents ↑](#contents)  
 
 # Bitwise Operators
 
@@ -806,7 +806,7 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 
 <h2 id="paren">(</h2>  
 
-[`(` *( -- )*  "paren-comment"](#paren)  Comments  
+[`(` *( -- )*  "paren"](#paren-comment)  Comments  
 
 [↑ Index ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#alphanumeric-index)  
 
