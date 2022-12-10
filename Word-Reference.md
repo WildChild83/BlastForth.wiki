@@ -726,14 +726,22 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 
 # Alphanumeric Index
 
-Jump to:
+**Jump to:**
 [**!**](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#exclamation)
 [**#**](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#number)
 [**$**](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#dollar)
 [**%**](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#percent)
 [**'**](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#tick)
 [**(**](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#paren)
-[*****](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#star)
+[**\***](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#star)
+[**+**](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#plus)
+[**-**](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#minus)
+[**,**](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#comma)
+[**.**](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#dot)
+[**/**](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#slash)
+[**0**](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#zero)
+[**1**](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#one)
+[**2**](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#two)
 
 <h3 id="exclamation">!</h3>  
 
@@ -749,21 +757,21 @@ Jump to:
 
 <h3 id="star">*</h3>  
 
-### + {plus}
+<h3 id="plus">+</h3>  
 
-### , {comma}
+<h3 id="minus">-</h3>  
 
-### - {minus}
+<h3 id="comma">,</h3>  
 
-### . {dot}
+<h3 id="dot">.</h3>  
 
-### / {slash}
+<h3 id="slash">/</h3>  
 
-### 0 {zero}
+<h3 id="zero">0</h3>  
 
-### 1 {one}
+<h3 id="one">1</h3>  
 
-### 2 {two}
+<h3 id="two">2</h3>  
 
 ### : {colon}
 
