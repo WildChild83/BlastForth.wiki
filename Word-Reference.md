@@ -1002,8 +1002,8 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 `rdrop` *( R: -- n )*  "R drop"  [Return Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#return-stack-manipulators)  
 `roll` *( xn..x0 n -- xn-1..x0 xn )*  "roll"  [Data Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#data-stack-manipulators)  
 `rot` *( a b c -- b c a )*  "rote"  [Data Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#data-stack-manipulators)  
-`rsecond` *( -- n1 ) ( R: -- n1 n2 )*  "R second"  [Return Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#return-stack-manipulators)  
-`rthird` *( -- n1 ) ( R: -- n1 n2 n3 )*  "R third"  [Return Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#return-stack-manipulators)  
+`rsecond` *( -- n1 ) ( R: n1 n2 -- n1 n2 )*  "R second"  [Return Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#return-stack-manipulators)  
+`rthird` *( -- n1 ) ( R: n1 n2 n3 -- n1 n2 n3 )*  "R third"  [Return Stack Manipulators](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#return-stack-manipulators)  
 
 [↑ Index ↑](https://github.com/WildChild83/BlastForth/wiki/Word-Reference#alphanumeric-index)  
 
