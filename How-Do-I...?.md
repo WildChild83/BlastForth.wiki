@@ -41,6 +41,8 @@ To define a host word that compiles a "literal" into a target colon definition:
 
 Notice that `literal` is NOT enclosed in `{..}`, indicating `2^x` is a *host* word that invokes the *target* version of `literal`.  This technique is the BlastForth equivalent of *"postpone"* in a native Forth.
 
+[↑ Contents ↑](#contents)  
+
 # How do I create a State-Smart Word?
 
 Define the word twice, once for the host machine and once for the target, and combine the two definitions with `host/target:`.  For example:  
@@ -63,9 +65,15 @@ host/target: 2^x
 
 The above technique is how BlastForth defines several core words like `+`, `cell+`, `and`, and `or`.
 
+[↑ Contents ↑](#contents)  
+
 # How do I create a Compiling Word?
 
+[↑ Contents ↑](#contents)  
+
 # How do I create my own Defining Words?
+
+[↑ Contents ↑](#contents)  
 
 # How do I create words with Non-Default Semantics?
 
@@ -83,6 +91,8 @@ Next the word `do` is defined as a *host* word, enclosed in `{..}`.  This is the
 
 Using this technique it is possible to create a word with whatever behavior you can imagine.  A word can even have *multiple* execution semantics for different circumstances if you really need such a thing.
 
+[↑ Contents ↑](#contents)  
+
 # How do I create an Alias?
 
 Use `synonym` or `aka` ("also known as").
@@ -94,6 +104,8 @@ synonym  2^power  2^x
 ```
 
 In this example, `2^` and `2^power` are both synonyms of `2^x`.  You can use `aka` multiple times to define multiple synonyms if you want to; it always references the most-recently-created word.
+
+[↑ Contents ↑](#contents)  
 
 # How do I make Subroutine Calls in Assembly?
 
@@ -134,7 +146,13 @@ Finally there is `execute,` which invokes an execution token ("xt") similarly to
 
 Bear in mind that `execute,` generates *three* machine instructions, making it slower than the other macro-instructions which only generate one.
 
+[↑ Contents ↑](#contents)  
+
 # How do I Jump into the Middle of an Assembly Routine?
 
+[↑ Contents ↑](#contents)  
+
 # How do I make my own Throw Codes?
+
+[↑ Contents ↑](#contents)  
 
