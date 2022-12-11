@@ -17,6 +17,7 @@ A small number of words, such as `+`, `and`, and `cells`, check whether they are
 [How do I make Subroutine Calls in Assembly?](#how-do-i-make-subroutine-calls-in-assembly)  
 [How do I Jump into the Middle of an Assembly Routine?](#how-do-i-jump-into-the-middle-of-an-assembly-routine)  
 [How do I make my own Throw Codes?](#how-do-i-make-my-own-throw-codes)  
+[How do I use my own Custom Memory Allocator?](#how-do-i-use-my-own-custom-memory-allocator)
 
 # How do I create an Immediate Word?
 
@@ -167,6 +168,17 @@ You can define `some-word` as a `rawcode` and/or replace the `next` with a `retu
 [↑ Contents ↑](#contents)  
 
 # How do I make my own Throw Codes?
+
+[↑ Contents ↑](#contents)  
+
+# How do I use my own Custom Memory Allocator?
+
+Copy the file *system/allocate.fs* to somewhere in your Project folder, rename it if you wish, and then find the line in the *system.fs* file that says `include system/allocate.fs` and edit it to point to your new file.  You can now make whatever changes you wish to the default memory allocator.  It is better to make gradual changes to the existing allocator, rather than develop a new one from scratch, because you won't be able to compile and test your program without a working allocator.
+
+At a minimum, a memory allocator must define the following words:  
+`allocate` `free` `resize` `allocation` `free-memory` `pad` `pad-size`
+
+The word `init-memory` is called during system start-up, so you should define it as well and give it whatever start-up code you need.  If your allocator somehow *doesn't* need initialization, then either give `init-memory` an empty definition, or remove the `init-memory` call from the start-up routine in the *system/finalize.fs* file.
 
 [↑ Contents ↑](#contents)  
 
