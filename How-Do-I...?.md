@@ -141,14 +141,28 @@ Finally there is `execute,` which invokes an execution token ("xt") similarly to
 
 `execute,` *( xt -- )*  
 
-`... ' within execute, ...`  
+`... ' fm/mod execute, ...`  
 `... ' init-audio execute, ...`
 
-Bear in mind that `execute,` generates *three* machine instructions, making it slower than the other macro-instructions which only generate one.
+Bear in mind that `execute,` generates *three* machine instructions, making it slower than the other macro-instructions which only generate one.  As such it is only useful for invoking `:` colon definitions.  For `code` words it is better to use the `' ... >body` method described above.
 
 [↑ Contents ↑](#contents)  
 
 # How do I Jump into the Middle of an Assembly Routine?
+
+Use `end` followed immediately by a `rawcode` definition at the intended destination:  
+```
+code some-word ( -- )
+    tos push,   an-address [#] tos move,   end
+rawcode alt-some-word ( n -- )
+    tos  another-address [#] move,   tos pull,   next
+```
+
+In this example, `some-word` performs a couple machine instructions and then *falls through* into `alt-some-word`, which completes the operation and invokes `next`.  Another assembly routine can jump right into `alt-some-word` and perform only the second half of the operation using `primitive,` or `primitive?,`, as described in the previous answer.  `some-word` and `alt-some-word` are technically two different word definitions (hence the use of `end`), but they behave as a single word with an "alternate entry" point for assembly routines.  A `:` colon definition can invoke `some-word` just like any other word, but not `alt-some-word`, because colon definitions cannot invoke `rawcode` words.
+
+Note that `alt-some-word` *must* be defined with `rawcode` and not with `code`, because `code` would insert a *code field pointer* into the middle of an assembly routine.  Since code field pointers are not machine instructions, you cannot "fall through" into a `code` word; only a `rawcode` word.
+
+You can define `some-word` as a `rawcode`, and replace the `next` with a `return, end` sequence, if such is the desired behavior.
 
 [↑ Contents ↑](#contents)  
 
