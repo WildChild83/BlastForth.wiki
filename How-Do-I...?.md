@@ -145,7 +145,7 @@ Finally there is `execute,` which invokes an execution token ("xt") similarly to
 `... ' fm/mod execute, ...`  
 `... ' init-audio execute, ...`
 
-Bear in mind that `execute,` generates *three* machine instructions, making it slower than the other macro-instructions which only generate one.  As such it is only useful for invoking `:` colon definitions.  For `code` words it is better to use the `' ... >body` method described above.
+Bear in mind that `execute,` generates *three* machine instructions, making it slower than the other macro-instructions which only generate *one*.  Therefore `execute,` is only useful for invoking `:` colon definitions.  For `code` words it is better to use the `' ... >body` method described above.
 
 [↑ Contents ↑](#contents)  
 
