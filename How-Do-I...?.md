@@ -6,6 +6,18 @@ Many of the core Forth words have two different definitions: a target version wh
 
 A small number of words, such as `+`, `and`, and `cells`, check whether they are inside a target colon definition or not, and automatically invoke the appropriate version of themselves.  These are called *state-smart* words.  Any word defined with `constant`, `variable`, `value`, or `defer` is automatically state-smart.
 
+# Contents
+
+[How do I create an Immediate Word?](#how-do-i-create-an-immediate-word)  
+[How do I create a State-Smart Word?](#how-do-i-create-a-state-smart-word)  
+[How do I create a Compiling Word?](#how-do-i-create-a-compiling-word)  
+[How do I create my own Defining Words?](#how-do-i-create-my-own-defining-words)  
+[How do I create words with Non-Default Semantics?](#how-do-i-create-words-with-non-default-semantics)  
+[How do I create an Alias?](#how-do-i-create-an-alias)  
+[How do I make Subroutine Calls in Assembly?](#how-do-i-make-subroutine-calls-in-assembly)  
+[How do I Jump into the Middle of an Assembly Routine?](#how-do-i-jump-into-the-middle-of-an-assembly-routine)  
+[How do I make my own Throw Codes?](#how-do-i-make-my-own-throw-codes)  
+
 # How do I create an Immediate Word?
 
 Enclose the word's entire definition inside `{` and `}` (curly brackets), thereby creating a *host machine* word.  Here are some examples:
@@ -51,7 +63,7 @@ host/target: 2^x
 
 The above technique is how BlastForth defines several core words like `+`, `cell+`, `and`, and `or`.
 
-# How do I create a State-Smart Compiling Word?
+# How do I create a Compiling Word?
 
 # How do I create my own Defining Words?
 
@@ -121,6 +133,8 @@ Finally there is `execute,` which invokes an execution token ("xt") similarly to
 `... ' init-audio execute, ...`
 
 Bear in mind that `execute,` generates *three* machine instructions, making it slower than the other macro-instructions which only generate one.
+
+# How do I Jump into the Middle of an Assembly Routine?
 
 # How do I make my own Throw Codes?
 
