@@ -160,9 +160,9 @@ rawcode alt-some-word ( n -- )
 
 In this example, `some-word` performs a couple machine instructions and then *falls through* into `alt-some-word`, which completes the operation and invokes `next`.  Another assembly routine can jump right into `alt-some-word` and perform only the second half of the operation using `primitive,` or `primitive?,`, as described in the previous answer.  `some-word` and `alt-some-word` are technically two different word definitions (hence the use of `end`), but they behave as a single word with an "alternate entry" point for assembly routines.  A `:` colon definition can invoke `some-word` just like any other word, but not `alt-some-word`, because colon definitions cannot invoke `rawcode` words.
 
-Note that `alt-some-word` *must* be defined with `rawcode` and not with `code`, because `code` would insert a *code field pointer* into the middle of an assembly routine.  Since code field pointers are not machine instructions, you cannot "fall through" into a `code` word; only a `rawcode` word.
+Note that `alt-some-word` *must* be defined with `rawcode` and not with `code`, because `code` would insert a *code field pointer* into the middle of an assembly routine.  Since code field pointers are not machine instructions, you cannot "fall through" into a `code` word; only into a `rawcode` word.
 
-You can define `some-word` as a `rawcode`, and replace the `next` with a `return, end` sequence, if such is the desired behavior.
+You can define `some-word` as a `rawcode` and/or replace the `next` with a `return, end` sequence if such is the desired behavior.
 
 [↑ Contents ↑](#contents)  
 
