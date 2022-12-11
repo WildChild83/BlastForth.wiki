@@ -969,17 +969,25 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 
 ## B
 
+[`byte` *( -- n )*  "byte"](#byte)  Arithmetic Operators  
 [`byte+` *( n -- n' )*  "byte plus"](#char-plus)  Arithmetic Operators  
 [`byte-` *( n -- n' )*  "byte minus"](#char-plus)  Arithmetic Operators  
+[`byte/` *( n -- n' )*  "byte slash"](#halves)  Arithmetic Operators  
+[`bytes` *( n -- n' )*  "bytes"](#halves)  Arithmetic Operators  
 
 [↑ Index ↑](#alphanumeric-index)  
 
 ## C
 
+[`cell` *( -- n )*  "cell"](#byte)  Arithmetic Operators  
 [`cell+` *( n -- n' )*  "cell plus"](#char-plus)  Arithmetic Operators  
 [`cell-` *( n -- n' )*  "cell minus"](#char-plus)  Arithmetic Operators  
+[`cell/` *( n -- n' )*  "cell slash"](#halves)  Arithmetic Operators  
+[`cells` *( n -- n' )*  "cells"](#halves)  Arithmetic Operators  
 [`char+` *( n -- n' )*  "char plus"](#char-plus)  Arithmetic Operators  
 [`char-` *( n -- n' )*  "char minus"](#char-plus)  Arithmetic Operators  
+[`char/` *( n -- n' )*  "char slash"](#halves)  Arithmetic Operators  
+[`chars` *( n -- n' )*  "chars"](#halves)  Arithmetic Operators  
 
 [↑ Index ↑](#alphanumeric-index)  
 
@@ -987,6 +995,10 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 
 [`d+` *( d1lo d1hi d2lo d2hi -- d'lo d'hi )*  "D plus"](#d-plus)  Arithmetic Operators  
 [`d-` *( d1lo d1hi d2lo d2hi -- d'lo d'hi )*  "D minus"](#d-minus)  Arithmetic Operators  
+[`d1+` *( d1lo d1hi -- d'lo d'hi )*  "D one plus"](#d-one-plus)  Arithmetic Operators  
+[`d1-` *( d1lo d1hi -- d'lo d'hi )*  "D one minus"](#d-one-plus)  Arithmetic Operators  
+[`d2*` *( d1lo d1hi -- d'lo d'hi )*  "D two star"](#d-one-plus)  Arithmetic Operators  
+[`d2/` *( d1lo d1hi -- d'lo d'hi )*  "D two slash"](#d-one-plus)  Arithmetic Operators  
 [`d>s` *( dlo dhi -- n )*  "D to S"](#d-to-s)  Arithmetic Operators  
 [`dnegate` *( dlo dhi -- d'lo d'hi )*  "D negate"](#dnegate)  Arithmetic Operators  
 [`drop` *( a -- )*  "drop"](#drop)  Data Stack Manipulators  
@@ -1011,8 +1023,11 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 
 ## H
 
+[`half` *( -- n )*  "half"](#byte)  Arithmetic Operators  
 [`half+` *( n -- n' )*  "half plus"](#char-plus)  Arithmetic Operators  
 [`half-` *( n -- n' )*  "half minus"](#char-plus)  Arithmetic Operators  
+[`half/` *( n -- n' )*  "half slash"](#halves)  Arithmetic Operators  
+[`halves` *( n -- n' )*  "halves"](#halves)  Arithmetic Operators  
 
 [↑ Index ↑](#alphanumeric-index)  
 
@@ -1029,6 +1044,9 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 [↑ Index ↑](#alphanumeric-index)  
 
 ## L
+
+[`log2` *( u -- u' )*  "log two"](#log2)  Arithmetic Operators  
+[`log10` *( u -- u' )*  "log ten"](#log10)  Arithmetic Operators  
 
 [↑ Index ↑](#alphanumeric-index)  
 
@@ -1056,6 +1074,7 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 ## P
 
 [`pick` *( xn..x0 n -- xn..x0 xn )*  "pick"](#pick)  Data Stack Manipulators  
+[`power2` *( u -- u' )*  "power two"](#power2)  Arithmetic Operators  
 
 [↑ Index ↑](#alphanumeric-index)  
 
@@ -1070,6 +1089,7 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 [`rdrop` *( R: -- n )*  "R drop"](#rdrop)  Return Stack Manipulators  
 [`rem` *( n1 n2 -- rem )*  "rem"](#umod)  Arithmetic Operators  
 [`roll` *( xn..x0 n -- xn-1..x0 xn )*  "roll"](#roll)  Data Stack Manipulators  
+[`root2` *( u -- u' )*  "root two"](#root2)  Arithmetic Operators  
 [`rot` *( a b c -- b c a )*  "rote"](#rot)  Data Stack Manipulators  
 [`rsecond` *( -- n1 ) ( R: n1 n2 -- n1 n2 )*  "R second"](#rsecond)  Return Stack Manipulators  
 [`rthird` *( -- n1 ) ( R: n1 n2 n3 -- n1 n2 n3 )*  "R third"](#rthird)  Return Stack Manipulators  
@@ -1080,6 +1100,7 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 
 [`s>d` *( n -- dlo dhi )*  "S to D"](#s-to-d)  Arithmetic Operators  
 [`sm/rem` *( dlo dhi n -- rem quot )*  "S M slash rem"](#sm-rem)  Arithmetic Operators  
+[`sqrt` *( u -- u' )*  "square root"](#root2)  Arithmetic Operators  
 [`swap` *( a b -- b a )*  "swap"](#swap)  Data Stack Manipulators  
 
 [↑ Index ↑](#alphanumeric-index)  
