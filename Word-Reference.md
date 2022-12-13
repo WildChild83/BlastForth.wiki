@@ -1077,7 +1077,7 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 
 [`else` *( -- )*  "else"](#else)  Flow Control  
 [`endcase` *( value -- )*  "end case"](#endcase)  Flow Control  
-[`endif` *( -- )*  "end if"](#then)  Flow Control  
+[`endif` *( -- )*  "end if"](#endif)  Flow Control  
 [`endof` *( -- )*  "end of"](#endof)  Flow Control  
 [`exit` *( -- )*  "exit"](#exit)  Flow Control  
 
