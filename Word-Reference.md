@@ -868,12 +868,12 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 
 <h2 id="zero">0</h2>  
 
-['0<' *( n -- flag )*  "zero less than"](#zero-less-than)  Comparators  
-['0<=' *( n -- flag )*  "zero less or equal"](#zero-less-than)  Comparators  
-['0<>' *( n -- flag )*  "zero not equal"](#zero-not-equal)  Comparators  
-['0=' *( n -- flag )*  "zero equal"](#zero-equal)  Comparators  
-['0>' *( n -- flag )*  "zero greater"](#zero-less-than)  Comparators  
-['0>=' *( n -- flag )*  "zero greater or equal"](#zero-less-than)  Comparators  
+[`0<` *( n -- flag )*  "zero less than"](#zero-less-than)  Comparators  
+[`0<=` *( n -- flag )*  "zero less or equal"](#zero-less-than)  Comparators  
+[`0<>` *( n -- flag )*  "zero not equal"](#zero-not-equal)  Comparators  
+[`0=` *( n -- flag )*  "zero equal"](#zero-equal)  Comparators  
+[`0>` *( n -- flag )*  "zero greater"](#zero-less-than)  Comparators  
+[`0>=` *( n -- flag )*  "zero greater or equal"](#zero-less-than)  Comparators  
 
 [↑ Index ↑](#alphanumeric-index)  
 
@@ -933,22 +933,22 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 
 <h2 id="less-than"><</h2>  
 
-['<' *( n1 n2 -- flag )*  "less than"](#less-than-op)  Comparators  
-['<=' *( n1 n2 -- flag )*  "less or equal"](#less-or-equal)  Comparators  
-['<>' *( n1 n2 -- flag )*  "not equal"](#not-equal)  Comparators  
+[`<` *( n1 n2 -- flag )*  "less than"](#less-than-op)  Comparators  
+[`<=` *( n1 n2 -- flag )*  "less or equal"](#less-or-equal)  Comparators  
+[`<>` *( n1 n2 -- flag )*  "not equal"](#not-equal)  Comparators  
 
 [↑ Index ↑](#alphanumeric-index)  
 
 <h2 id="equal">=</h2>  
 
-['=' *( n1 n2 -- flag )*  "equal"](#equal-op)  Comparators  
+[`=` *( n1 n2 -- flag )*  "equal"](#equal-op)  Comparators  
 
 [↑ Index ↑](#alphanumeric-index)  
 
 <h2 id="greater-than">></h2>  
 
-['>' *( n1 n2 -- flag )*  "greater than"](#less-or-equal)  Comparators  
-['>=' *( n1 n2 -- flag )*  "greater or equal"](#less-or-equal)  Comparators  
+[`>` *( n1 n2 -- flag )*  "greater than"](#less-or-equal)  Comparators  
+[`>=` *( n1 n2 -- flag )*  "greater or equal"](#less-or-equal)  Comparators  
 [`>r` *( n -- ) ( R: -- n )*  "to R"](#to-r)  Return Stack Manipulators  
 
 [↑ Index ↑](#alphanumeric-index)  
@@ -1027,22 +1027,22 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 
 [`d+` *( d1lo d1hi d2lo d2hi -- d'lo d'hi )*  "D plus"](#d-plus)  Arithmetic Operators  
 [`d-` *( d1lo d1hi d2lo d2hi -- d'lo d'hi )*  "D minus"](#d-minus)  Arithmetic Operators  
-['d0<' *( d1lo d1hi d2lo d2hi -- flag )*  "D zero less"](#d-zero-equal)  Comparators  
-['d0<=' *( d1lo d1hi d2lo d2hi -- flag )*  "D zero less or equal"](#d-zero-equal)  Comparators  
-['d0<>' *( d1lo d1hi d2lo d2hi -- flag )*  "D zero not equal"](#d-zero-equal)  Comparators  
-['d0=' *( d1lo d1hi d2lo d2hi -- flag )*  "D zero equal"](#d-zero-equal)  Comparators  
-['d0>' *( d1lo d1hi d2lo d2hi -- flag )*  "D zero greater"](#d-zero-equal)  Comparators  
-['d0>=' *( d1lo d1hi d2lo d2hi -- flag )*  "D zero greater or equal"](#d-zero-equal)  Comparators  
+[`d0<` *( d1lo d1hi d2lo d2hi -- flag )*  "D zero less"](#d-zero-equal)  Comparators  
+[`d0<=` *( d1lo d1hi d2lo d2hi -- flag )*  "D zero less or equal"](#d-zero-equal)  Comparators  
+[`d0<>` *( d1lo d1hi d2lo d2hi -- flag )*  "D zero not equal"](#d-zero-equal)  Comparators  
+[`d0=` *( d1lo d1hi d2lo d2hi -- flag )*  "D zero equal"](#d-zero-equal)  Comparators  
+[`d0>` *( d1lo d1hi d2lo d2hi -- flag )*  "D zero greater"](#d-zero-equal)  Comparators  
+[`d0>=` *( d1lo d1hi d2lo d2hi -- flag )*  "D zero greater or equal"](#d-zero-equal)  Comparators  
 [`d1+` *( d1lo d1hi -- d'lo d'hi )*  "D one plus"](#d-one-plus)  Arithmetic Operators  
 [`d1-` *( d1lo d1hi -- d'lo d'hi )*  "D one minus"](#d-one-plus)  Arithmetic Operators  
 [`d2*` *( d1lo d1hi -- d'lo d'hi )*  "D two star"](#d-one-plus)  Arithmetic Operators  
 [`d2/` *( d1lo d1hi -- d'lo d'hi )*  "D two slash"](#d-one-plus)  Arithmetic Operators  
-['d<' *( d1lo d1hi d2lo d2hi -- flag )*  "D less"](#d-equal)  Comparators  
-['d<=' *( d1lo d1hi d2lo d2hi -- flag )*  "D less or equal"](#d-equal)  Comparators  
-['d<>' *( d1lo d1hi d2lo d2hi -- flag )*  "D not equal"](#d-equal)  Comparators  
-['d=' *( d1lo d1hi d2lo d2hi -- flag )*  "D equal"](#d-equal)  Comparators  
-['d>' *( d1lo d1hi d2lo d2hi -- flag )*  "D greater"](#d-equal)  Comparators  
-['d>=' *( d1lo d1hi d2lo d2hi -- flag )*  "D greater or equal"](#d-equal)  Comparators  
+[`d<` *( d1lo d1hi d2lo d2hi -- flag )*  "D less"](#d-equal)  Comparators  
+[`d<=` *( d1lo d1hi d2lo d2hi -- flag )*  "D less or equal"](#d-equal)  Comparators  
+[`d<>` *( d1lo d1hi d2lo d2hi -- flag )*  "D not equal"](#d-equal)  Comparators  
+[`d=` *( d1lo d1hi d2lo d2hi -- flag )*  "D equal"](#d-equal)  Comparators  
+[`d>` *( d1lo d1hi d2lo d2hi -- flag )*  "D greater"](#d-equal)  Comparators  
+[`d>=` *( d1lo d1hi d2lo d2hi -- flag )*  "D greater or equal"](#d-equal)  Comparators  
 [`d>s` *( dlo dhi -- n )*  "D to S"](#d-to-s)  Arithmetic Operators  
 [`demux` *( n mask -- n1 n2 )*  "demux"](#demux)  Bitwise Operators  
 [`dlshift` *( udlo udhi u -- ud'lo ud'hi )*  "D L shift"](#dlshift)  Bitwise Operators  
