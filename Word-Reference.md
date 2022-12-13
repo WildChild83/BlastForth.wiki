@@ -384,67 +384,67 @@ Return *true* if *lo<=n<hi*, otherwise *false*.
 
 # Flow Control
 
-`if` *( n -- )*  
+<a id="if">`if` *( n -- )*  
 If *n* is non-zero, continue normal execution.  If *n* is zero, branch forward to a corresponding `else`, `then`, or `endif`.
 
-`else` *( -- )*  
+<a id="else">`else` *( -- )*  
 Branch forward to a corresponding `then` or `endif`.
 
-`then` *( -- )*  
+<a id="then">`then` *( -- )*  
 Resolve a forward branch and mark the end of a control structure.
 
-`endif` is a synonym for `then`  
+<a id="endif">`endif` is a synonym for `then`  
 Some programmers find `if..else..endif` to be more natural than `if..else..then`.
 
-`exit` *( -- )*  
+<a id="exit">`exit` *( -- )*  
 Terminate execution of the current word and return to the calling word.  The address to return to is at the top of the Return Stack.  Usually placed inside an `if..then` structure to perform a conditional exit.
 
-`ahead` *( -- )*  
+<a id="ahead">`ahead` *( -- )*  
 Branch forward to a corresponding `then`.  This word exists because it is compiled by `else`, but programmers rarely ever use it directly.
 
-`begin` *( -- )*  
+<a id="begin">`begin` *( -- )*  
 Mark the origin of a `begin..again`, `begin..until`, or `begin..while..repeat` structure.
 
-`again` *( -- )*  
+<a id="again">`again` *( -- )*  
 Branch backward to the corresponding `begin`.  A `begin..again` structure is an infinite loop.
 
-`until` *( n -- )*  
+<a id="until">`until` *( n -- )*  
 If *n* is non-zero, leave the control structure and continue normal execution.  If *n* is zero, branch backward to the corresponding `begin`.
 
-`while` *( n -- )*  
+<a id="while">`while` *( n -- )*  
 If *n* is non-zero, continue normal execution.  If *n* is zero, branch forward to a corresponding `repeat` and leave the control structure.
 
-`repeat` *( -- )*  
+<a id="repeat">`repeat` *( -- )*  
 Branch backward to the corresponding `begin`, skipping past the intermediate `while`.
 
-`do` *( limit index -- ) ( R: -- limit index )*  
+<a id="do">`do` *( limit index -- ) ( R: -- limit index )*  
 Move the loop parameters *limit* and *index* to the Return Stack, and mark the origin of a `do..loop` structure.
 
-`loop` *( R: limit index -- limit index' |  )*  
+<a id="loop">`loop` *( R: limit index -- limit index' |  )*  
 Increment *index* by 1.  If *index* equals *limit*, drop the loop parameters from the Return Stack and continue normal execution.  If *index* hasn't reached *limit* yet, branch backward to the corresponding `do` or `?do`.
 
-`?do` *( limit index -- ) ( R: --  | limit index )*  "question do"  
+<a id="question-do">`?do` *( limit index -- ) ( R: --  | limit index )*  "question do"  
 Check *index* against *limit*.  If they are equal, drop them both and branch forward to a corresponding `loop`, `+loop`, or `-loop`, skipping past the loop entirely.  Otherwise perform the function of `do`.  
 
-`+loop` *( n -- ) ( R: limit index -- limit index' |  )*  "plus loop"  
+<a id="plus-loop">`+loop` *( n -- ) ( R: limit index -- limit index' |  )*  "plus loop"  
 `-loop` *( n -- ) ( R: limit index -- limit index' |  )*  "minus loop"  
 Similar to `loop` except the step value *n* is added to or subtracted from *index* instead of incrementing *index* by 1.  `+loop` adds *n* to *index* and `-loop` subtracts *n* from *index*.  `+loop` terminates the loop when *index* crosses the boundary between *limit minus 1* and *limit*, and `-loop` terminates when *index* crosses the boundary between *limit plus 1* and *limit*.  The use of negative step values is permitted but not recommended because it tends to make the program difficult to follow.
 
-`i` *( -- index ) ( R: limit index -- limit index )*  "I"  
+<a id="i-op">`i` *( -- index ) ( R: limit index -- limit index )*  "I"  
 `j` *( -- in2 ) ( R: lim2 in2 lim1 in1 -- lim2 in2 lim1 in1 )*  "J"  
 `k` *( -- in3 ) ( R: lim3 in3 lim2 in2 lim1 in1 -- lim3 in3 lim2 in2 lim1 in1 )*  "K"  
 Push the current *loop index* onto the Data Stack.  `i` returns the index of the current loop, or the innermost loop when used inside a nested `do..loop`.  `j` returns the index of the next `do..loop` outside the current one, and `k` the index of the thirdmost `do..loop`.  These words can only be used inside a `do..loop`.  `i` is equivalent to `r@` and `j` to `rthird`.
 
-`i'` *( -- limit ) ( R: limit index -- limit index )*  "I prime"  
+<a id="i-prime">`i'` *( -- limit ) ( R: limit index -- limit index )*  "I prime"  
 Push the current *loop limit* onto the Data Stack.  `i'` should only be used inside a `do..loop`.  Equivalent to `rsecond`.
 
-`unloop` *( R: limit index -- )*  
+<a id="unloop">`unloop` *( R: limit index -- )*  
 Discard the loop parameters from the Return Stack.  You must always remember to `unloop` before `exit`ing a word from inside a `do..loop`.  If you forget then the machine will interpret the *index* parameter as a return address and behave badly!
 
-`leave` *( -- ) ( R: limit index -- )*  
+<a id="leave">`leave` *( -- ) ( R: limit index -- )*  
 Discard the loop parameters and branch forward to a corresponding `loop`, `+loop`, or `-loop`, terminating the loop prematurely.  This is equivalent to factoring the `do..loop` into its own word definition and performing `unloop exit`.
 
- `culminate` *( R: limit index -- limit index' )*  "culminate"  
+<a id="culminate">`culminate` *( R: limit index -- limit index' )*  "culminate"  
 `+culminate` *( R: limit index -- limit index' )*  "plus culminate"  
 `-culminate` *( R: limit index -- limit index' )*  "minus culminate"  
 `/culminate` *( R: limit index -- limit index' )*  "slash culminate"  
@@ -454,22 +454,22 @@ Similar to `leave` except these adjust the loop parameters so that the loop term
 - If the step value is *positive*, use `+culminate` with `+loop` and `-culminate` with `-loop`.  
 - If the step value is *negative*, use `/culminate`.  
 
-`bounds` *( addr u -- limit index )*  "bounds"  
+<a id="bounds">`bounds` *( addr u -- limit index )*  "bounds"  
 Convert the memory range starting at address *addr* with length *u* bytes into a *limit* and *index* suitable as arguments to `do` or `?do`.  Equivalent to `over + swap`.
 
-`case` *( value -- value )*  "case"  
+<a id="case">`case` *( value -- value )*  "case"  
 Mark the beginning of a `case..endcase` structure.
 
-`of` *( value test --  | value )*  "of"  
+<a id="of">`of` *( value test --  | value )*  "of"  
 Compare *value* to *test*.  If they are equal, drop them both and continue execution.  If not equal, leave *value* on the stack and branch to a corresponding `endof`.
 
-`of?` *( value condition --  | value )*  "of question"  
+<a id="of-question">`of?` *( value condition --  | value )*  "of question"  
 If *condition* is *true*, drop both arguments and continue execution.  If *false*, leave *value* on the stack and branch to a corresponding `endof`.
 
-`endof` *( -- )*  "end of"  
+<a id="endof">`endof` *( -- )*  "end of"  
 Branch to the corresponding `endcase`.
 
-`endcase` *( value -- )*  "end case"  
+<a id="endcase">`endcase` *( value -- )*  "end case"  
 Drop *value* and continue execution, exiting the `case..endcase` structure.
 
 *Example usage:*  
@@ -484,7 +484,7 @@ Drop *value* and continue execution, exiting the `case..endcase` structure.
     endcase ;
 ````
 
-`[if]` *( n -- )*  "bracket if"  
+<a id="bracket-if">`[if]` *( n -- )*  "bracket if"  
 `[else]` *( -- )*  "bracket else"  
 `[then]` *( -- )*  "bracket then"  
 `[endif]` *( -- )*  "bracket end if"  
@@ -499,7 +499,7 @@ Debug [if]
 [endif]
 ```
 
-`[defined]` *( "name" -- flag )*  "bracket defined"  
+<a id="bracket-defined">`[defined]` *( "name" -- flag )*  "bracket defined"  
 `[undefined]` *( "name" -- flag )*  "bracket undefined"  
 Parse the next token from the input buffer and return a flag (true or false) indicating whether the token is a defined name or not.  The returned flag is typically passed as an argument to `[if]`.  These are executed immediately at compile time, and can be used in both interpretation and compilation states.
 
@@ -837,6 +837,8 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 <h2 id="plus">+</h2>  
 
 [`+` *( n1 n2 -- n' )*  "plus"](#plus-op)  Arithmetic Operators  
+[`+culminate` *( R: limit index -- limit index' )*  "plus culminate"](#culminate)  Flow Control  
+[`+loop` *( n -- ) ( R: limit index -- limit index' | )*  "plus loop"](#plus-loop)  Flow Control  
 
 [↑ Index ↑](#alphanumeric-index)  
 
@@ -844,6 +846,8 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 
 [`-` *( n1 n2 -- n' )*  "minus"](#minus-op)  Arithmetic Operators  
 [`-2rot` *( a1 a2 b1 b2 c1 c2 -- c1 c2 a1 a2 b1 b2 )*  "minus two rote"](#2swap)  Data Stack Manipulators  
+[`-culminate` *( R: limit index -- limit index' )*  "minus culminate"](#culminate)  Flow Control  
+[`-loop` *( n -- ) ( R: limit index -- limit index' | )*  "minus loop"](#plus-loop)  Flow Control  
 [`-rot` *( a b c -- c a b )*  "minus rote"](#minus-rot)  Data Stack Manipulators  
 
 [↑ Index ↑](#alphanumeric-index)  
@@ -859,6 +863,7 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 <h2 id="slash">/</h2>  
 
 [`/` *( n1 n2 -- quot )*  "slash"](#slash-op)  Arithmetic Operators  
+[`/culminate` *( R: limit index -- limit index' )*  "slash culminate"](#culminate)  Flow Control  
 [`/f` *( n1 n2 -- quot )*  "slash F"](#uslash)  Arithmetic Operators  
 [`/mod` *( n1 n2 -- mod quot )*  "slash mod"](#uslashmod)  Arithmetic Operators  
 [`/rem` *( n1 n2 -- rem quot )*  "slash rem"](#uslashmod)  Arithmetic Operators  
@@ -955,6 +960,7 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 
 <h2 id="question">?</h2>  
 
+[`?do` *( limit index -- ) ( R: -- limit index | )*  "?do"](#question-do)  Flow Control  
 [`?dup` *( n --  | n n )*  "question doop"](#question-dup)  Data Stack Manipulators  
 
 [↑ Index ↑](#alphanumeric-index)  
@@ -964,6 +970,13 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 [↑ Index ↑](#alphanumeric-index)  
 
 <h2 id="left-bracket">[</h2>  
+
+[`[defined]` *( "name" -- flag )*  "bracket defined"](#bracket-defined)  Flow Control  
+[`[else]` *( -- )*  "bracket else"](#bracket-if)  Flow Control  
+[`[endif]` *( -- )*  "bracket end if"](#bracket-if)  Flow Control  
+[`[if]` *( n -- )*  "bracket if"](#bracket-if)  Flow Control  
+[`[then]` *( -- )*  "bracket then"](#bracket-if)  Flow Control  
+[`[undefined]` *( "name" -- flag )*  "bracket undefined"](#bracket-defined)  Flow Control  
 
 [↑ Index ↑](#alphanumeric-index)  
 
@@ -991,6 +1004,8 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 
 ## A
 
+[`again` *( -- )*  "again"](#again)  Flow Control  
+[`ahead` *( -- )*  "ahead"](#ahead)  Flow Control  
 [`alshift` *( n1 n2 -- n' )*  "A L shift"](#alshift)  Bitwise Operators  
 [`and` *( n1 n2 -- n' )*  "and"](#and)  Bitwise Operators  
 [`arshift` *( n1 n2 -- n' )*  "A R shift"](#arshift)  Bitwise Operators  
@@ -999,6 +1014,8 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 
 ## B
 
+[`begin` *( n -- )*  "begin"](#begin)  Flow Control  
+[`bounds` *( addr u -- limit index' )*  "bounds"](#bounds)  Flow Control  
 [`byte` *( -- n )*  "byte"](#byte)  Arithmetic Operators  
 [`byte+` *( n -- n' )*  "byte plus"](#char-plus)  Arithmetic Operators  
 [`byte-` *( n -- n' )*  "byte minus"](#char-plus)  Arithmetic Operators  
@@ -1009,6 +1026,7 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 
 ## C
 
+[`case` *( value -- value )*  "case"](#case)  Flow Control  
 [`cell` *( -- n )*  "cell"](#byte)  Arithmetic Operators  
 [`cell+` *( n -- n' )*  "cell plus"](#char-plus)  Arithmetic Operators  
 [`cell-` *( n -- n' )*  "cell minus"](#char-plus)  Arithmetic Operators  
@@ -1020,6 +1038,7 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 [`chars` *( n -- n' )*  "chars"](#halves)  Arithmetic Operators  
 [`clrotate` *( c u -- c' )*  "C L rotate"](#clrotate)  Bitwise Operators  
 [`crrotate` *( c u -- c' )*  "C R rotate"](#crrotate)  Bitwise Operators  
+[`culminate` *( R: limit index -- limit index' )*  "culminate"](#culminate)  Flow Control  
 
 [↑ Index ↑](#alphanumeric-index)  
 
@@ -1047,6 +1066,7 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 [`demux` *( n mask -- n1 n2 )*  "demux"](#demux)  Bitwise Operators  
 [`dlshift` *( udlo udhi u -- ud'lo ud'hi )*  "D L shift"](#dlshift)  Bitwise Operators  
 [`dnegate` *( dlo dhi -- d'lo d'hi )*  "D negate"](#dnegate)  Arithmetic Operators  
+[`do` *( limit index -- ) ( R: -- limit index )*  "do"](#do)  Flow Control  
 [`drop` *( a -- )*  "drop"](#drop)  Data Stack Manipulators  
 [`drshift` *( udlo udhi u -- ud'lo ud'hi )*  "D R shift"](#drshift)  Bitwise Operators  
 [`dup` *( a -- a a )*  "doop"](#dup)  Data Stack Manipulators  
@@ -1054,6 +1074,12 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 [↑ Index ↑](#alphanumeric-index)  
 
 ## E
+
+[`else` *( -- )*  "else"](#else)  Flow Control  
+[`endcase` *( value -- )*  "end case"](#endcase)  Flow Control  
+[`endif` *( -- )*  "end if"](#then)  Flow Control  
+[`endof` *( -- )*  "end of"](#endof)  Flow Control  
+[`exit` *( -- )*  "exit"](#exit)  Flow Control  
 
 [↑ Index ↑](#alphanumeric-index)  
 
@@ -1084,22 +1110,29 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 
 ## I
 
+[`i` *( -- index ) ( R: limit index -- limit index )*  "I"](#i-op)  Flow Control  
+[`i'` *( -- limit ) ( R: limit index -- limit index )*  "I prime"](#i-prime)  Flow Control  
+[`if` *( n -- )*  "if"](#if)  Flow Control  
 [`invert` *( n -- n' )*  "invert"](#invert)  Bitwise Operators  
 
 [↑ Index ↑](#alphanumeric-index)  
 
 ## J
 
+[`j` *( -- in2 ) ( R: lim2 in2 lim1 in1 -- lim2 in2 lim1 in1 )*  "J"](#i-op)  Flow Control  
 [↑ Index ↑](#alphanumeric-index)  
 
 ## K
 
+[`k` *( -- in3 ) ( R: lim3 in3 lim2 in2 lim1 in1 -- lim3 in3 lim2 in2 lim1 in1 )*  "K"](#i-op)  Flow Control  
 [↑ Index ↑](#alphanumeric-index)  
 
 ## L
 
+[`leave` *( R: limit index -- )*  "leave"](#leave)  Flow Control  
 [`log2` *( u -- u' )*  "log two"](#log2)  Arithmetic Operators  
 [`log10` *( u -- u' )*  "log ten"](#log10)  Arithmetic Operators  
+[`loop` *( R: limit index -- limit index' | )*  "loop"](#loop)  Flow Control  
 [`lrotate` *( u1 u2 -- u' )*  "L rotate"](#lrotate)  Bitwise Operators  
 [`lshift` *( u1 u2 -- u' )*  "L shift"](#lshift)  Bitwise Operators  
 
@@ -1124,6 +1157,8 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 
 ## O
 
+[`of` *( value test -- value | )*  "of"](#of)  Flow Control  
+[`of?` *( value condition -- value | )*  "of question"](#of-question)  Flow Control  
 [`or` *( n1 n2 -- n' )*  "or"](#or)  Bitwise Operators  
 [`over` *( a b -- a b a )*  "over"](#over)  Data Stack Manipulators  
 
@@ -1146,6 +1181,7 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 [`r@` *( -- n ) ( R: -- n )*  "R fetch"](#r-fetch)  Return Stack Manipulators  
 [`rdrop` *( R: -- n )*  "R drop"](#rdrop)  Return Stack Manipulators  
 [`rem` *( n1 n2 -- rem )*  "rem"](#umod)  Arithmetic Operators  
+[`repeat` *( -- )*  "repeat"](#repeat)  Flow Control  
 [`roll` *( xn..x0 n -- xn-1..x0 xn )*  "roll"](#roll)  Data Stack Manipulators  
 [`root2` *( u -- u' )*  "root two"](#root2)  Arithmetic Operators  
 [`rot` *( a b c -- b c a )*  "rote"](#rot)  Data Stack Manipulators  
@@ -1167,6 +1203,7 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 
 ## T
 
+[`then` *( -- )*  "then"](#then)  Flow Control  
 [`third` *( a b c -- a b c a )*  "third"](#third)  Data Stack Manipulators  
 [`true` *( -- flag )*  "true"](#true)  Bitwise Operators  
 [`tuck` *( a b -- b a b )*  "tuck"](#tuck)  Data Stack Manipulators  
@@ -1193,6 +1230,8 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 [`umod` *( u1 u2 -- umod )*  "U mod"](#umod)  Arithmetic Operators  
 [`under+` *( n1 n2 n3 -- n1' n2 )*  "under plus"](#under-plus)  Arithmetic Operators  
 [`under-` *( n1 n2 n3 -- n1' n2 )*  "under minus"](#under-minus)  Arithmetic Operators  
+[`unloop` *( R: limit index -- )*  "unloop"](#unloop)  Flow Control  
+[`until` *( n -- )*  "until"](#until)  Flow Control  
 
 [↑ Index ↑](#alphanumeric-index)  
 
@@ -1202,6 +1241,7 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 
 ## W
 
+[`while` *( n -- )*  "while"](#while)  Flow Control  
 [`within` *( n lo hi -- flag )*  "within"](#within)  Comparators  
 
 [↑ Index ↑](#alphanumeric-index)  
