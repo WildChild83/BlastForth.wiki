@@ -430,6 +430,14 @@ Check *index* against *limit*.  If they are equal, drop them both and branch for
 `-loop` *( n -- ) ( R: limit index -- limit index' |  )*  "minus loop"  
 Similar to `loop` except the step value *n* is added to or subtracted from *index* instead of incrementing *index* by 1.  `+loop` adds *n* to *index* and `-loop` subtracts *n* from *index*.  `+loop` terminates the loop when *index* crosses the boundary between *limit minus 1* and *limit*, and `-loop` terminates when *index* crosses the boundary between *limit plus 1* and *limit*.  The use of negative step values is permitted but not recommended because it tends to make the program difficult to follow.
 
+`i` *( -- index ) ( R: limit index -- )*  "I"  
+`j` *( -- index2 ) ( R: limit2 index2 limit1 index1 )*  "J"  
+`k` *( -- index3 ) ( R: limit3 index3 limit2 index2 limit1 index1 )*  "K"  
+Push the current *loop index* onto the Data Stack.  `i` returns the index of the current loop, or the innermost loop when used inside a nested `do..loop`.  `j` returns the index of the next `do..loop` outside the current one, and `k` the index of the thirdmost `do..loop`.  These words can only be used inside a `do..loop`.  `i` is equivalent to `r@` and `j` to `rthird`.
+
+`i'` *( -- limit ) ( R: limit index -- )*  "I prime"  
+Push the current *loop limit* onto the Data Stack.  `i'` should only be used inside a `do..loop`.  Equivalent to `rsecond`.
+
 `unloop` *( R: limit index -- )*  
 Discard the loop parameters from the Return Stack.  You must always remember to `unloop` before `exit`ing a word from inside a `do..loop`.  If you forget then the machine will interpret the *index* parameter as a return address and behave badly!
 
