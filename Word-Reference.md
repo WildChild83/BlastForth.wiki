@@ -968,9 +968,9 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 
 ## A
 
-[`alshift` *( n1 n2 -- n' )*  "alshift"](#alshift)  Bitwise Operators  
+[`alshift` *( n1 n2 -- n' )*  "A L shift"](#alshift)  Bitwise Operators  
 [`and` *( n1 n2 -- n' )*  "and"](#and)  Bitwise Operators  
-[`arshift` *( n1 n2 -- n' )*  "arshift"](#arshift)  Bitwise Operators  
+[`arshift` *( n1 n2 -- n' )*  "A R shift"](#arshift)  Bitwise Operators  
 
 [↑ Index ↑](#alphanumeric-index)  
 
@@ -995,8 +995,8 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 [`char-` *( n -- n' )*  "char minus"](#char-plus)  Arithmetic Operators  
 [`char/` *( n -- n' )*  "char slash"](#halves)  Arithmetic Operators  
 [`chars` *( n -- n' )*  "chars"](#halves)  Arithmetic Operators  
-[`clrotate` *( c u -- c' )*  "clrotate"](#clrotate)  Bitwise Operators  
-[`crrotate` *( c u -- c' )*  "crrotate"](#crrotate)  Bitwise Operators  
+[`clrotate` *( c u -- c' )*  "C L rotate"](#clrotate)  Bitwise Operators  
+[`crrotate` *( c u -- c' )*  "C R rotate"](#crrotate)  Bitwise Operators  
 
 [↑ Index ↑](#alphanumeric-index)  
 
@@ -1010,10 +1010,10 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 [`d2/` *( d1lo d1hi -- d'lo d'hi )*  "D two slash"](#d-one-plus)  Arithmetic Operators  
 [`d>s` *( dlo dhi -- n )*  "D to S"](#d-to-s)  Arithmetic Operators  
 [`demux` *( n mask -- n1 n2 )*  "demux"](#demux)  Bitwise Operators  
-[`dlshift` *( udlo udhi u -- ud'lo ud'hi )*  "dlshift"](#dlshift)  Bitwise Operators  
+[`dlshift` *( udlo udhi u -- ud'lo ud'hi )*  "D L shift"](#dlshift)  Bitwise Operators  
 [`dnegate` *( dlo dhi -- d'lo d'hi )*  "D negate"](#dnegate)  Arithmetic Operators  
 [`drop` *( a -- )*  "drop"](#drop)  Data Stack Manipulators  
-[`drshift` *( udlo udhi u -- ud'lo ud'hi )*  "drshift"](#drshift)  Bitwise Operators  
+[`drshift` *( udlo udhi u -- ud'lo ud'hi )*  "D R shift"](#drshift)  Bitwise Operators  
 [`dup` *( a -- a a )*  "doop"](#dup)  Data Stack Manipulators  
 
 [↑ Index ↑](#alphanumeric-index)  
@@ -1042,8 +1042,8 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 [`half-` *( n -- n' )*  "half minus"](#char-plus)  Arithmetic Operators  
 [`half/` *( n -- n' )*  "half slash"](#halves)  Arithmetic Operators  
 [`halves` *( n -- n' )*  "halves"](#halves)  Arithmetic Operators  
-[`hlrotate` *( h u -- h' )*  "hlrotate"](#hlrotate)  Bitwise Operators  
-[`hrrotate` *( h u -- h' )*  "hrrotate"](#hrrotate)  Bitwise Operators  
+[`hlrotate` *( h u -- h' )*  "H L rotate"](#hlrotate)  Bitwise Operators  
+[`hrrotate` *( h u -- h' )*  "H R rotate"](#hrrotate)  Bitwise Operators  
 
 [↑ Index ↑](#alphanumeric-index)  
 
@@ -1065,8 +1065,8 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 
 [`log2` *( u -- u' )*  "log two"](#log2)  Arithmetic Operators  
 [`log10` *( u -- u' )*  "log ten"](#log10)  Arithmetic Operators  
-[`lrotate` *( u1 u2 -- u' )*  "lrotate"](#lrotate)  Bitwise Operators  
-[`lshift` *( u1 u2 -- u' )*  "lshift"](#lshift)  Bitwise Operators  
+[`lrotate` *( u1 u2 -- u' )*  "L rotate"](#lrotate)  Bitwise Operators  
+[`lshift` *( u1 u2 -- u' )*  "L shift"](#lshift)  Bitwise Operators  
 
 [↑ Index ↑](#alphanumeric-index)  
 
@@ -1114,9 +1114,9 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 [`roll` *( xn..x0 n -- xn-1..x0 xn )*  "roll"](#roll)  Data Stack Manipulators  
 [`root2` *( u -- u' )*  "root two"](#root2)  Arithmetic Operators  
 [`rot` *( a b c -- b c a )*  "rote"](#rot)  Data Stack Manipulators  
-[`rrotate` *( u1 u2 -- u' )*  "rrotate"](#rrotate)  Bitwise Operators  
+[`rrotate` *( u1 u2 -- u' )*  "R rotate"](#rrotate)  Bitwise Operators  
 [`rsecond` *( -- n1 ) ( R: n1 n2 -- n1 n2 )*  "R second"](#rsecond)  Return Stack Manipulators  
-[`rshift` *( u1 u2 -- u' )*  "rshift"](#rshift)  Bitwise Operators  
+[`rshift` *( u1 u2 -- u' )*  "R shift"](#rshift)  Bitwise Operators  
 [`rthird` *( -- n1 ) ( R: n1 n2 n3 -- n1 n2 n3 )*  "R third"](#rthird)  Return Stack Manipulators  
 
 [↑ Index ↑](#alphanumeric-index)  
@@ -1163,7 +1163,7 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 
 ## X
 
-[`xor` *( n1 n2 -- n' )*  "xor"](#xor)  Bitwise Operators  
+[`xor` *( n1 n2 -- n' )*  "X or"](#xor)  Bitwise Operators  
 
 [↑ Index ↑](#alphanumeric-index)  
 
