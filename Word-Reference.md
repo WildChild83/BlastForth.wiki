@@ -255,67 +255,70 @@ Compute the *integer square root* of *u*.  The unsigned result is truncated towa
 
 # Bitwise Operators
 
-`and` *( n1 n2 -- n' )*  "and"  
+<a id="and">`and` *( n1 n2 -- n' )*  "and"  
 Logically "and" the arguments together and return the result.
 
-`or` *( n1 n2 -- n' )*  "or"  
+<a id="or">`or` *( n1 n2 -- n' )*  "or"  
 Perform an *inclusive* "or" operation.
 
-`xor` *( n1 n2 -- n' )*  "xor"  
+<a id="xor">`xor` *( n1 n2 -- n' )*  "xor"  
 Perform an *exclusive* "or" operation.
 
-`invert` *( n -- n' )*  "invert"  
+<a id="invert">`invert` *( n -- n' )*  "invert"  
 Perform logical (one's complement) inversion.
 
-`lshift` *( n u -- n' )*  "L shift"  
-Logically shift *n* to the left by *u* bit positions.
-
-`rshift` *( n u -- n' )*  "R shift"  
+<a id="rshift">`rshift` *( n u -- n' )*  "R shift"  
 Logically shift *n* to the right by *u* bit positions.
 
-`arshift` *( n u -- n' )*  "A R shift"  
+<a id="lshift">`lshift` *( n u -- n' )*  "L shift"  
+Logically shift *n* to the left by *u* bit positions.
+
+<a id="arshift">`arshift` *( n u -- n' )*  "A R shift"  
 *Arithmetically* shift *n* to the right, preserving the sign of *n*.
 
-`dlshift` *( dlo dhi  u -- d'lo d'hi )*  "D L shift"  
-Left shift the double-cell number *d* by *u* bit positions.
+<a id="alshift">`alshift` *( n u -- n' )*  "A R shift"  
+*Arithmetically* shift *n* to the left, preserving the sign of *n*.
 
-`drshift` *( dlo dhi  u -- d'lo d'hi )*  "D R shift"  
-Right shift the double-cell number *d* by *u* bit positions.
+<a id="dlshift">`dlshift` *( dlo dhi  u -- d'lo d'hi )*  "D L shift"  
+Logically left shift the double-cell number *d* by *u* bit positions.
 
-`lrotate` *( n u -- n' )*  "L rotate"  
+<a id="drshift">`drshift` *( dlo dhi  u -- d'lo d'hi )*  "D R shift"  
+Logically right shift the double-cell number *d* by *u* bit positions.
+
+<a id="lrotate">`lrotate` *( n u -- n' )*  "L rotate"  
 Perform a 32-bit leftward rotation of *n* by *u* bit positions.
 
-`rrotate` *( n u -- n' )*  "R rotate"  
+<a id="rrotate">`rrotate` *( n u -- n' )*  "R rotate"  
 Perform a 32-bit rightward rotation of *n* by *u* bit positions.
 
-`hlrotate` *( h u -- h' )*  "H L rotate"  
+<a id="hlrotate">`hlrotate` *( h u -- h' )*  "H L rotate"  
 16-bit (*half*-cell) leftward rotation.
 
-`hrrotate` *( h u -- h' )*  "H R rotate"  
+<a id="hrrotate">`hrrotate` *( h u -- h' )*  "H R rotate"  
 16-bit (*half*-cell) rightward rotation.
 
-`clrotate` *( c u -- c' )*  "C L rotate"  
+<a id="clrotate">`clrotate` *( c u -- c' )*  "C L rotate"  
 8-bit (*char*) leftward rotation.
 
-`crrotate` *( c u -- c' )*  "C R rotate"  
+<a id="crrotate">`crrotate` *( c u -- c' )*  "C R rotate"  
 8-bit (*char*) rightward rotation.
 
-`mux` *( n1 n2 mask -- n' )*  "mux"  
+<a id="mux">`mux` *( n1 n2 mask -- n' )*  "mux"  
 *Multiplex* two numbers; logically "and" *n2* with *mask*, and *n1* with the inverse of *mask*, and "or" the results together.
 
-`demux` *( n mask -- n1 n2 )*  "demux"  
+<a id="demux">`demux` *( n mask -- n1 n2 )*  "demux"  
 *De-multiplex* a number; *n2* is the logical "and" of *n* with *mask*, and *n1* is the "and" of *n* with the inverse of *mask*.
 
-`true` *( -- flag )*  "true"  
+<a id="true">`true` *( -- flag )*  "true"  
 Push a *true* flag onto the stack.  A true flag is a cell with all bits set.
 
-`false` *( -- flag )*  "false"  
+<a id="false">`false` *( -- flag )*  "false"  
 Push a *false* flag onto the stack.  A false flag has all bits cleared.
 
-`flag` *( n -- flag )*  "flag"  
+<a id="flag">`flag` *( n -- flag )*  "flag"  
 Convert *n* to a *well-formed flag* (all bits either set or cleared).  If *n* is non-zero convert it to a *true* flag, otherwise *false*.
 
-`not` *( n -- flag )*  "not"  
+<a id="not">`not` *( n -- flag )*  "not"  
 If *n* is zero then return *true*, otherwise *false*.
 
 [↑ Contents ↑](#contents)  
@@ -965,6 +968,10 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 
 ## A
 
+[`alshift` *( n1 n2 -- n' )*  "alshift"](#alshift)  Bitwise Operators  
+[`and` *( n1 n2 -- n' )*  "and"](#and)  Bitwise Operators  
+[`arshift` *( n1 n2 -- n' )*  "arshift"](#arshift)  Bitwise Operators  
+
 [↑ Index ↑](#alphanumeric-index)  
 
 ## B
@@ -988,6 +995,8 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 [`char-` *( n -- n' )*  "char minus"](#char-plus)  Arithmetic Operators  
 [`char/` *( n -- n' )*  "char slash"](#halves)  Arithmetic Operators  
 [`chars` *( n -- n' )*  "chars"](#halves)  Arithmetic Operators  
+[`clrotate` *( c u -- c' )*  "clrotate"](#clrotate)  Bitwise Operators  
+[`crrotate` *( c u -- c' )*  "crrotate"](#crrotate)  Bitwise Operators  
 
 [↑ Index ↑](#alphanumeric-index)  
 
@@ -1000,8 +1009,11 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 [`d2*` *( d1lo d1hi -- d'lo d'hi )*  "D two star"](#d-one-plus)  Arithmetic Operators  
 [`d2/` *( d1lo d1hi -- d'lo d'hi )*  "D two slash"](#d-one-plus)  Arithmetic Operators  
 [`d>s` *( dlo dhi -- n )*  "D to S"](#d-to-s)  Arithmetic Operators  
+[`demux` *( n mask -- n1 n2 )*  "demux"](#demux)  Bitwise Operators  
+[`dlshift` *( udlo udhi u -- ud'lo ud'hi )*  "dlshift"](#dlshift)  Bitwise Operators  
 [`dnegate` *( dlo dhi -- d'lo d'hi )*  "D negate"](#dnegate)  Arithmetic Operators  
 [`drop` *( a -- )*  "drop"](#drop)  Data Stack Manipulators  
+[`drshift` *( udlo udhi u -- ud'lo ud'hi )*  "drshift"](#drshift)  Bitwise Operators  
 [`dup` *( a -- a a )*  "doop"](#dup)  Data Stack Manipulators  
 
 [↑ Index ↑](#alphanumeric-index)  
@@ -1012,6 +1024,8 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 
 ## F
 
+[`false` *( -- flag )*  "false"](#false)  Bitwise Operators  
+[`flag` *( n -- flag )*  "flag"](#flag)  Bitwise Operators  
 [`fm/mod` *( dlo dhi n -- mod quot )*  "F M slash mod"](#fm-mod)  Arithmetic Operators  
 [`fourth` *( a b c d -- a b c d a )*  "fourth"](#fourth)  Data Stack Manipulators  
 
@@ -1028,10 +1042,14 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 [`half-` *( n -- n' )*  "half minus"](#char-plus)  Arithmetic Operators  
 [`half/` *( n -- n' )*  "half slash"](#halves)  Arithmetic Operators  
 [`halves` *( n -- n' )*  "halves"](#halves)  Arithmetic Operators  
+[`hlrotate` *( h u -- h' )*  "hlrotate"](#hlrotate)  Bitwise Operators  
+[`hrrotate` *( h u -- h' )*  "hrrotate"](#hrrotate)  Bitwise Operators  
 
 [↑ Index ↑](#alphanumeric-index)  
 
 ## I
+
+[`invert` *( n -- n' )*  "invert"](#invert)  Bitwise Operators  
 
 [↑ Index ↑](#alphanumeric-index)  
 
@@ -1047,6 +1065,8 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 
 [`log2` *( u -- u' )*  "log two"](#log2)  Arithmetic Operators  
 [`log10` *( u -- u' )*  "log ten"](#log10)  Arithmetic Operators  
+[`lrotate` *( u1 u2 -- u' )*  "lrotate"](#lrotate)  Bitwise Operators  
+[`lshift` *( u1 u2 -- u' )*  "lshift"](#lshift)  Bitwise Operators  
 
 [↑ Index ↑](#alphanumeric-index)  
 
@@ -1055,6 +1075,7 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 [`m*` *( n1 n2 -- d'lo d'hi )*  "M star"](#m-star)  Arithmetic Operators  
 [`m+` *( dlo dhi n -- d'lo d'hi )*  "M plus"](#m-plus)  Arithmetic Operators  
 [`mod` *( n1 n2 -- mod )*  "mod"](#umod)  Arithmetic Operators  
+[`mux` *( n1 n2 mask -- n' )*  "mux"](#mux)  Bitwise Operators  
 
 [↑ Index ↑](#alphanumeric-index)  
 
@@ -1062,11 +1083,13 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 
 [`negate` *( n -- n' )*  "negate"](#negate)  Arithmetic Operators  
 [`nip` *( a b -- b )*  "nip"](#nip)  Data Stack Manipulators  
+[`not` *( n -- flag )*  "not"](#not)  Bitwise Operators  
 
 [↑ Index ↑](#alphanumeric-index)  
 
 ## O
 
+[`or` *( n1 n2 -- n' )*  "or"](#or)  Bitwise Operators  
 [`over` *( a b -- a b a )*  "over"](#over)  Data Stack Manipulators  
 
 [↑ Index ↑](#alphanumeric-index)  
@@ -1091,7 +1114,9 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 [`roll` *( xn..x0 n -- xn-1..x0 xn )*  "roll"](#roll)  Data Stack Manipulators  
 [`root2` *( u -- u' )*  "root two"](#root2)  Arithmetic Operators  
 [`rot` *( a b c -- b c a )*  "rote"](#rot)  Data Stack Manipulators  
+[`rrotate` *( u1 u2 -- u' )*  "rrotate"](#rrotate)  Bitwise Operators  
 [`rsecond` *( -- n1 ) ( R: n1 n2 -- n1 n2 )*  "R second"](#rsecond)  Return Stack Manipulators  
+[`rshift` *( u1 u2 -- u' )*  "rshift"](#rshift)  Bitwise Operators  
 [`rthird` *( -- n1 ) ( R: n1 n2 n3 -- n1 n2 n3 )*  "R third"](#rthird)  Return Stack Manipulators  
 
 [↑ Index ↑](#alphanumeric-index)  
@@ -1108,6 +1133,7 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 ## T
 
 [`third` *( a b c -- a b c a )*  "third"](#third)  Data Stack Manipulators  
+[`true` *( -- flag )*  "true"](#true)  Bitwise Operators  
 [`tuck` *( a b -- b a b )*  "tuck"](#tuck)  Data Stack Manipulators  
 
 [↑ Index ↑](#alphanumeric-index)  
@@ -1136,6 +1162,8 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 [↑ Index ↑](#alphanumeric-index)  
 
 ## X
+
+[`xor` *( n1 n2 -- n' )*  "xor"](#xor)  Bitwise Operators  
 
 [↑ Index ↑](#alphanumeric-index)  
 
