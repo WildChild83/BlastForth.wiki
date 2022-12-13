@@ -209,11 +209,6 @@ Convert a *double*-cell number to a *single*-cell number.  Equivalent to `drop`.
 `8-` *( n -- n' )*  "eight minus"  
 Increment or decrement by a small power of 2.  These are faster than `+` and `-`.
 
-<a id="char-plus">`char+` and `byte+` are synonyms for `1+`.  
-`char-` and `byte-` are synonyms for `1-`.  
-`half+` and `half-` are synonyms for `2+` and `2-` respectively.  
-`cell+` and `cell-` are synonyms for `4+` and `4-` respectively.  
-
 <a id="two-star">`2*` *( n -- n' )*  "two star"  
 `4*` *( n -- n' )*  "four star"  
 `8*` *( n -- n' )*  "eight star"  
@@ -221,15 +216,6 @@ Increment or decrement by a small power of 2.  These are faster than `+` and `-`
 `4/` *( n -- n' )*  "four slash"  
 `8/` *( n -- n' )*  "eight slash"  
 Multiply or divide by a small power of 2.  These are faster than `lshift` and `rshift`.
-
-<a id="halves">`halves` and `half/` are synonyms for `2*` and `2/` respectively.  
-`cells` and `cell/` are synonyms for `4*` and `4/` respectively.  
-`bytes`, `byte/`, `chars`, and `char/` are defined as null operations.  
-
-<a id="byte">`byte` *( -- 1 )*  "byte"  
-`half` *( -- 2 )*  "half"  
-`cell` *( -- 4 )*  "cell"  
-Push a literal 1, 2, or 4 onto the stack.  Note that the word `char` is NOT a synonym for `byte`, as it is already has a defined behavior.  See the *String Operators* section for the definition of `char`.
 
 <a id="d-one-plus">`d1+` *( dlo dhi -- d'lo d'hi )*  "D one plus"  
 `d1-` *( dlo dhi -- d'lo d'hi )*  "D one minus"  
@@ -510,51 +496,65 @@ Parse the next token from the input buffer and return a flag (true or false) ind
 
 # Memory Operations
 
-`@` *( addr -- n )*  "fetch"  
+<a id="fetch">`@` *( addr -- n )*  "fetch"  
 `h@` *( addr -- h )*  "H fetch"  
 `c@` *( addr -- c )*  "C fetch"  
 `2@` *( addr -- dlo dhi )*  "two fetch"  
 *Fetch* an item from memory address *addr*.  The fetched item becomes the new top-of-stack item, replacing the address.  Different versions exist for fetching 32-bit *cells* (`@`), 16-bit *half cells* (`h@`), 8-bit *chars* (`c@`), and 64-bit *double cells* (`2@`).
 
-`!` *( n addr -- )*  "store"  
+<a id="store">`!` *( n addr -- )*  "store"  
 `h!` *( h addr -- )*  "H store"  
 `c!` *( c addr -- )*  "C store"  
 `2!` *( dlo dhi addr -- )*  "two store"  
 *Store* a stack item into memory at the given address.  The number of bytes written to memory depends on which version of store is used.
 
-`sh@` *( addr -- n )*  "S H fetch"  
+<a id="s-fetch">`sh@` *( addr -- n )*  "S H fetch"  
 `sc@` *( addr -- n )*  "S C fetch"  
 Fetch a half cell or char and *sign extend* it to a full 32-bit cell.
 
-`+!` *( n addr -- )*  "plus store"  
+<a id="plus-store">`+!` *( n addr -- )*  "plus store"  
 `h+!` *( h addr -- )*  "H plus store"  
 `c+!` *( c addr -- )*  "C plus store"  
 `2+!` *( dlo dhi addr -- )*  "two plus store"  
 *Add* a stack item to the number at the given memory address, and *store* the result at the address in memory.
 
-`on` *( addr -- )*  "on"  
-Set all bits at the given address to one.
+<a id="on">`on` *( addr -- )*  "on"  
+Set all bits of the cell at the given address to one.
 
-`off` *( addr -- )*  "off"  
-Clear all bits at the given address to zero.
+<a id="off">`off` *( addr -- )*  "off"  
+Clear all bits of the cell at the given address to zero.
 
-`move` *( source destination u -- )*  "move"  
+<a id="move">`move` *( source destination u -- )*  "move"  
 Perform a *block move* operation.  Copy *u* bytes from the region starting at *source* address to the region starting at *destination* address.  If the two regions overlap, `move` will ensure the data is copied correctly.
 
-`cmove` *( source destination u -- )*  "C move"  
+<a id="cmove">`cmove` *( source destination u -- )*  "C move"  
 *Move characters* from *source* address to *destination* address.  `cmove` starts at low memory and works upward without checking for overlap, making it faster than `move` when copying small regions (less than 30 bytes or so).
 
-`cmove>` *( source destination u -- )*  "C move up"  
+<a id="cmove-up">`cmove>` *( source destination u -- )*  "C move up"  
 *Move characters up* from *source* address to *destination* address.  `cmove>` starts at high memory and works downward, making it suitable for moving data upward in memory (i.e. when *destination* is greater than *source*).
 
-`fill` *( addr u c -- )*  "fill"  
+<a id="fill">`fill` *( addr u c -- )*  "fill"  
 Store the character *c* into every byte in the region starting at address *addr* with length *u* bytes.
 
-`erase` *( addr u -- )*  "erase"  
+<a id="erase">`erase` *( addr u -- )*  "erase"  
 Fill the region described by *addr, u* with zeroes.
 
-`blank` *( addr u -- )*  "blank"  
+<a id="blank">`blank` *( addr u -- )*  "blank"  
 Fill the region described by *addr, u* with spaces.
+
+<a id="char-plus">`char+` and `byte+` are synonyms for `1+`.  
+`char-` and `byte-` are synonyms for `1-`.  
+`half+` and `half-` are synonyms for `2+` and `2-` respectively.  
+`cell+` and `cell-` are synonyms for `4+` and `4-` respectively.  
+
+<a id="halves">`halves` and `half/` are synonyms for `2*` and `2/` respectively.  
+`cells` and `cell/` are synonyms for `4*` and `4/` respectively.  
+`bytes`, `byte/`, `chars`, and `char/` are defined as null operations.  
+
+<a id="byte">`byte` *( -- 1 )*  "byte"  
+`half` *( -- 2 )*  "half"  
+`cell` *( -- 4 )*  "cell"  
+Push a literal 1, 2, or 4 onto the stack.  Note that the word `char` is NOT a synonym for `byte`, as it is already has a defined behavior.  See the *String Operators* section for the definition of `char`.
 
 [↑ Contents ↑](#contents)  
 
@@ -1020,26 +1020,26 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 
 [`begin` *( n -- )*  "begin"](#begin)  Flow Control  
 [`bounds` *( addr u -- limit index' )*  "bounds"](#bounds)  Flow Control  
-[`byte` *( -- n )*  "byte"](#byte)  Arithmetic Operators  
-[`byte+` *( n -- n' )*  "byte plus"](#char-plus)  Arithmetic Operators  
-[`byte-` *( n -- n' )*  "byte minus"](#char-plus)  Arithmetic Operators  
-[`byte/` *( n -- n' )*  "byte slash"](#halves)  Arithmetic Operators  
-[`bytes` *( n -- n' )*  "bytes"](#halves)  Arithmetic Operators  
+[`byte` *( -- n )*  "byte"](#byte)  Memory Operations  
+[`byte+` *( n -- n' )*  "byte plus"](#char-plus)  Memory Operations  
+[`byte-` *( n -- n' )*  "byte minus"](#char-plus)  Memory Operations  
+[`byte/` *( n -- n' )*  "byte slash"](#halves)  Memory Operations  
+[`bytes` *( n -- n' )*  "bytes"](#halves)  Memory Operations  
 
 [↑ Index ↑](#alphanumeric-index)  
 
 ## C
 
 [`case` *( value -- value )*  "case"](#case)  Flow Control  
-[`cell` *( -- n )*  "cell"](#byte)  Arithmetic Operators  
-[`cell+` *( n -- n' )*  "cell plus"](#char-plus)  Arithmetic Operators  
-[`cell-` *( n -- n' )*  "cell minus"](#char-plus)  Arithmetic Operators  
-[`cell/` *( n -- n' )*  "cell slash"](#halves)  Arithmetic Operators  
-[`cells` *( n -- n' )*  "cells"](#halves)  Arithmetic Operators  
-[`char+` *( n -- n' )*  "char plus"](#char-plus)  Arithmetic Operators  
-[`char-` *( n -- n' )*  "char minus"](#char-plus)  Arithmetic Operators  
-[`char/` *( n -- n' )*  "char slash"](#halves)  Arithmetic Operators  
-[`chars` *( n -- n' )*  "chars"](#halves)  Arithmetic Operators  
+[`cell` *( -- n )*  "cell"](#byte)  Memory Operations  
+[`cell+` *( n -- n' )*  "cell plus"](#char-plus)  Memory Operations  
+[`cell-` *( n -- n' )*  "cell minus"](#char-plus)  Memory Operations  
+[`cell/` *( n -- n' )*  "cell slash"](#halves)  Memory Operations  
+[`cells` *( n -- n' )*  "cells"](#halves)  Memory Operations  
+[`char+` *( n -- n' )*  "char plus"](#char-plus)  Memory Operations  
+[`char-` *( n -- n' )*  "char minus"](#char-plus)  Memory Operations  
+[`char/` *( n -- n' )*  "char slash"](#halves)  Memory Operations  
+[`chars` *( n -- n' )*  "chars"](#halves)  Memory Operations  
 [`clrotate` *( c u -- c' )*  "C L rotate"](#clrotate)  Bitwise Operators  
 [`crrotate` *( c u -- c' )*  "C R rotate"](#crrotate)  Bitwise Operators  
 [`culminate` *( R: limit index -- limit index' )*  "culminate"](#culminate)  Flow Control  
@@ -1102,11 +1102,11 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 
 ## H
 
-[`half` *( -- n )*  "half"](#byte)  Arithmetic Operators  
-[`half+` *( n -- n' )*  "half plus"](#char-plus)  Arithmetic Operators  
-[`half-` *( n -- n' )*  "half minus"](#char-plus)  Arithmetic Operators  
-[`half/` *( n -- n' )*  "half slash"](#halves)  Arithmetic Operators  
-[`halves` *( n -- n' )*  "halves"](#halves)  Arithmetic Operators  
+[`half` *( -- n )*  "half"](#byte)  Memory Operations  
+[`half+` *( n -- n' )*  "half plus"](#char-plus)  Memory Operations  
+[`half-` *( n -- n' )*  "half minus"](#char-plus)  Memory Operations  
+[`half/` *( n -- n' )*  "half slash"](#halves)  Memory Operations  
+[`halves` *( n -- n' )*  "halves"](#halves)  Memory Operations  
 [`hlrotate` *( h u -- h' )*  "H L rotate"](#hlrotate)  Bitwise Operators  
 [`hrrotate` *( h u -- h' )*  "H R rotate"](#hrrotate)  Bitwise Operators  
 
