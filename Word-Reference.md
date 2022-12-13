@@ -1027,12 +1027,12 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 
 [`d+` *( d1lo d1hi d2lo d2hi -- d'lo d'hi )*  "D plus"](#d-plus)  Arithmetic Operators  
 [`d-` *( d1lo d1hi d2lo d2hi -- d'lo d'hi )*  "D minus"](#d-minus)  Arithmetic Operators  
-[`d0<` *( d1lo d1hi d2lo d2hi -- flag )*  "D zero less"](#d-zero-equal)  Comparators  
-[`d0<=` *( d1lo d1hi d2lo d2hi -- flag )*  "D zero less or equal"](#d-zero-equal)  Comparators  
-[`d0<>` *( d1lo d1hi d2lo d2hi -- flag )*  "D zero not equal"](#d-zero-equal)  Comparators  
-[`d0=` *( d1lo d1hi d2lo d2hi -- flag )*  "D zero equal"](#d-zero-equal)  Comparators  
-[`d0>` *( d1lo d1hi d2lo d2hi -- flag )*  "D zero greater"](#d-zero-equal)  Comparators  
-[`d0>=` *( d1lo d1hi d2lo d2hi -- flag )*  "D zero greater or equal"](#d-zero-equal)  Comparators  
+[`d0<` *( dlo dhi -- flag )*  "D zero less"](#d-zero-equal)  Comparators  
+[`d0<=` *( dlo dhi -- flag )*  "D zero less or equal"](#d-zero-equal)  Comparators  
+[`d0<>` *( dlo dhi -- flag )*  "D zero not equal"](#d-zero-equal)  Comparators  
+[`d0=` *( dlo dhi -- flag )*  "D zero equal"](#d-zero-equal)  Comparators  
+[`d0>` *( dlo dhi -- flag )*  "D zero greater"](#d-zero-equal)  Comparators  
+[`d0>=` *( dlo dhi -- flag )*  "D zero greater or equal"](#d-zero-equal)  Comparators  
 [`d1+` *( d1lo d1hi -- d'lo d'hi )*  "D one plus"](#d-one-plus)  Arithmetic Operators  
 [`d1-` *( d1lo d1hi -- d'lo d'hi )*  "D one minus"](#d-one-plus)  Arithmetic Operators  
 [`d2*` *( d1lo d1hi -- d'lo d'hi )*  "D two star"](#d-one-plus)  Arithmetic Operators  
