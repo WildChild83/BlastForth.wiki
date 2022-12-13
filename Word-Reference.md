@@ -345,13 +345,13 @@ Return *true* if *n* meets the specified condition, otherwise *false*.
 `d0>=` *( dlo dhi -- flag )*  "D zero greater or equal"  
 Compare a double-cell number to zero.
 
-<a id="equal">`=` *( n1 n2 -- flag )*  "equal"  
+<a id="equal-op">`=` *( n1 n2 -- flag )*  "equal"  
 Return *true* if *n1* equals *n2*, otherwise *false.*
 
 <a id="not-equal">`<>` *( n1 n2 -- flag )*  "not equal"  
 Return *true* if *n1* does not equal *n2*, otherwise *false.*
 
-<a id="less-than">`<` *( n1 n2 -- flag )*  "less"  
+<a id="less-than-op">`<` *( n1 n2 -- flag )*  "less"  
 Return *true* if *n1* is less than *n2*, otherwise *false*, comparing *signed* numbers.
 
 <a id="less-or-equal">`<=` *( n1 n2 -- flag )*  "less or equal"  
@@ -933,7 +933,7 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 
 <h2 id="less-than"><</h2>  
 
-['<' *( n1 n2 -- flag )*  "less than"](#less-than)  Comparators  
+['<' *( n1 n2 -- flag )*  "less than"](#less-than-op)  Comparators  
 ['<=' *( n1 n2 -- flag )*  "less or equal"](#less-or-equal)  Comparators  
 ['<>' *( n1 n2 -- flag )*  "not equal"](#not-equal)  Comparators  
 
@@ -941,7 +941,7 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 
 <h2 id="equal">=</h2>  
 
-['=' *( n1 n2 -- flag )*  "equal"](#equal)  Comparators  
+['=' *( n1 n2 -- flag )*  "equal"](#equal-op)  Comparators  
 
 [↑ Index ↑](#alphanumeric-index)  
 
