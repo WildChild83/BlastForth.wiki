@@ -396,6 +396,9 @@ Resolve a forward branch and mark the end of a control structure.
 <a id="endif">`endif` is a synonym for `then`  
 Some programmers find `if..else..endif` to be more natural than `if..else..then`.
 
+<a id="question-if">`?if` *( n -- n | )*  "question if"  
+Perform a conditional forward branch, but leave *n* on the stack if it is non-zero.  Equivalent to `?dup if`.
+
 <a id="exit">`exit` *( -- )*  
 Terminate execution of the current word and return to the calling word.  The address to return to is at the top of the Return Stack.  Usually placed inside an `if..then` structure to perform a conditional exit.
 
@@ -960,8 +963,9 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 
 <h2 id="question">?</h2>  
 
-[`?do` *( limit index -- ) ( R: -- limit index | )*  "?do"](#question-do)  Flow Control  
+[`?do` *( limit index -- ) ( R: -- limit index | )*  "question do"](#question-do)  Flow Control  
 [`?dup` *( n --  | n n )*  "question doop"](#question-dup)  Data Stack Manipulators  
+[`?if` *( n -- n | )*  "question if"](#question-if)  Flow Control  
 
 [↑ Index ↑](#alphanumeric-index)  
 
