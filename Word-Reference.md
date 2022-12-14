@@ -598,6 +598,23 @@ Create a new *colon definition* and switch the environment to *compilation state
 <a id="semicolon-op">`;` *( -- )*  "semicolon"  
 Finalize the currently-compiling colon definition, and switch the environment back to *interpretation state*.  `;` is a *compile-only word*, which means it can only occur in *compilation state*.
 
+<a id="literal">`literal` *( n -- )*  "literal"  
+Compile *n* into the current colon definition.  When executed, *n* will be pushed onto the stack. `literal` is a compile-only word.
+
+<a id="two-literal">`2literal` *( dlo dhi -- )*  "two literal"  
+Compile the double-cell number *d* into the current colon definition.  When executed, *d* will be pushed onto the stack. `2literal` is a compile-only word.
+
+<a id="bracket-op">`[` *( -- )*  "bracket"  
+Switch from *compilation* to *interpretation* state.  This is typically done to perform compile-time computations. `[` is a compile-only word.
+
+*Example usage:*  
+`: boosted-amount ( -- n ) [ stat  boost-amount  + ] literal ;`
+
+<a id="right-bracket-op">`]` *( -- )*  "right bracket"  
+Switch from *interpretation* to *compilation* state. `]` should only be used after `[` in a colon definition.
+
+<a id="bracket-l">`]L` and `]2L` are shorthand for `] literal` and `] 2literal` respectively.
+
 <a id="code">`code` *( "name" -- )*  "code"  
 Create a new *assembly primitive* and make `Assembler` the active glossary.  The body of an assembly primitive is constructed using the built-in assembler instead of the Forth compiler, but otherwise a primitive is invoked by other words exactly like a colon definition.
 
@@ -920,6 +937,7 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 [`2@` *( addr -- dlo dhi )*  "two fetch"](#fetch)  Memory Operations  
 [`2drop` *( a1 a2 -- )*  "two drop"](#2swap)  Data Stack Manipulators  
 [`2dup` *( a1 a2 -- a1 a2 a1 a2 )*  "two doop"](#2swap)  Data Stack Manipulators  
+[`2literal` *( dlo dhi -- )*  "two literal"](#two-literal)  Defining Words  
 [`2nip` *( a1 a2 b1 b2 -- b1 b2 )*  "two nip"](#2swap)  Data Stack Manipulators  
 [`2over` *( a1 a2 b1 b2 -- a1 a2 b1 b2 a1 a2 )*  "two over"](#2swap)  Data Stack Manipulators  
 [`2r>` *( -- dlo dhi ) ( R: dlo dhi -- )*  "two R from"](#2to-r)  Return Stack Manipulators  
@@ -1003,6 +1021,7 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 
 <h2 id="left-bracket">[</h2>  
 
+[`[` *( -- )*  "bracket"](#bracket-op)  Defining Words  
 [`[']` *( "name" -- xt )*  "bracket-tick"](#bracket-tick)  Defining Words  
 [`[defined]` *( "name" -- flag )*  "bracket defined"](#bracket-defined)  Flow Control  
 [`[else]` *( -- )*  "bracket else"](#bracket-if)  Flow Control  
@@ -1020,6 +1039,10 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 [↑ Index ↑](#alphanumeric-index)  
 
 <h2 id="right-bracket">]</h2>  
+
+[`]` *( -- )*  "right bracket"](#right-bracket-op)  Defining Words  
+[`]2L` *( dlo dhi -- )*  "right bracket two L"](#bracket-l)  Defining Words  
+[`]L` *( n -- )*  "right bracket L"](#bracket-l)  Defining Words  
 
 [↑ Index ↑](#alphanumeric-index)  
 
@@ -1194,6 +1217,7 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 ## L
 
 [`leave` *( R: limit index -- )*  "leave"](#leave)  Flow Control  
+[`literal` *( n -- )*  "literal"](#literal)  Defining Words  
 [`log2` *( u -- u' )*  "log two"](#log2)  Arithmetic Operators  
 [`log10` *( u -- u' )*  "log ten"](#log10)  Arithmetic Operators  
 [`loop` *( R: limit index -- limit index' | )*  "loop"](#loop)  Flow Control  
