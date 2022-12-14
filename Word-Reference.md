@@ -564,22 +564,22 @@ A *Defining Word* is a word that creates new words.  Certain words in this secti
 
 Unless otherwise noted, the words in this section must be used in *interpretation state* (i.e. outside of another word's definition), not in *compilation state* (i.e. inside a colon definition or assembly primitive).
 
-`create` *( "name" -- )*  "create"  
+<a id="create">`create` *( "name" -- )*  "create"  
 *Create* a new word named *"name"* and place its code field in ROM at the current position of the ROMspace pointer.  When invoked, the new word pushes its ROM address onto the Data Stack, allowing software to access whatever data is at that position in ROM.  This region of data is called the *data field* of the Created Word.  The "type" of the data depends on how the Created Word is used by other parts of the program.  All other Defining Words implicitly invoke `create`.
 
 *Example usage:*  
 `create base-stats  25 ,  50 ,  40 ,  10 ,`
 
-`,` *( n -- )*  "comma"  
+<a id="comma-op">`,` *( n -- )*  "comma"  
 `h,` *( h -- )*  "H comma"  
 `c,` *( c -- )*  "C comma"  
 `2,` *( dlo dhi -- )*  "two comma"  
 *Compile* the top-of-stack item into the *data field* in ROM of the most recent Created Word.  Different versions exist for compiling 32-bit *cells* (`,`), 16-bit *half cells* (`h,`), 8-bit *chars* (`c,`), and 64-bit *double cells* (`2,`).
 
-`zeroes,` *( u -- )*  "zeroes comma"  
+<a id="zeroes">`zeroes,` *( u -- )*  "zeroes comma"  
 Append *u* bytes, all with a value of zero, to the data field of the most recent Created Word.
 
-`chars[` *( "..]" -- )*  "chars bracket"  
+<a id="chars-bracket">`chars[` *( "..]" -- )*  "chars bracket"  
 `halves[` *( "..]" -- )*  "halves bracket"  
 `cells[` *( "..]" -- )*  "cells bracket"  
 Parse and compile a number from the input buffer, and repeat until a right bracket "]" token is encountered.  The compiler aborts with an error if a number is beyond the range of the specified data size, or if it encounters a token that isn't a valid number.
@@ -589,37 +589,43 @@ Parse and compile a number from the input buffer, and repeat until a right brack
 
 `bytes[` is a synonym of `chars[`
 
-`:` *( "name" -- )*  "colon"  
+<a id="colon-op">`:` *( "name" -- )*  "colon"  
 Create a new *colon definition* and switch the environment to *compilation state*.  Compile each subsequent word's address into the *data field* of the new colon definition (using `,`), until a `;` (semicolon) is encountered.  Once compiled, the new word can be invoked by other words like a "subroutine call."
 
 *Example usage:*  
 `: checkpoint ( n -- ) start-location !   rings @ 50 >= if bonus-stage endif ;`
 
-`;` *( -- )*  "semicolon"  
+<a id="semicolon-op">`;` *( -- )*  "semicolon"  
 Finalize the currently-compiling colon definition, and switch the environment back to *interpretation state*.  `;` is a *compile-only word*, which means it can only occur in *compilation state*.
 
-`code` *( "name" -- )*  "code"  
-Create a new *assembly primitive* and make `Assembler` the current glossary.  The body of an assembly primitive is constructed using the built-in assembler instead of the Forth compiler, but otherwise a primitive is invoked by other words exactly like a colon definition.
+<a id="code">`code` *( "name" -- )*  "code"  
+Create a new *assembly primitive* and make `Assembler` the active glossary.  The body of an assembly primitive is constructed using the built-in assembler instead of the Forth compiler, but otherwise a primitive is invoked by other words exactly like a colon definition.
 
 *Example usage:*  
 `code #object ( index -- addr ) 4 # tos lsl, objects # tos add, next`  
 
 *See [exists in the future] for information on using the assembler.*
 
-`rawcode` *( "name" -- )*  "raw code"  
+<a id="rawcode">`rawcode` *( "name" -- )*  "raw code"  
 Create an new assembly subroutine.  The difference from `code` is that a `rawcode` does not have a *code field* pointer in the program ROM.  Therefore *"name"* cannot be invoked from a Forth colon definition, but only from another assembly routine using the CPU's jump or branch instructions.  A `rawcode` will typically end with the CPU's return-from-subroutine instruction, unlike `code` primitives which end with the assembler macro `next`.
 
-`constant` *( n "name" -- )*  "constant"  
+<a id="noname">`:noname` *( -- xt )*  "colon no name"  
+Begin a new colon definition and place the interpreter in *compilation* state.  Leave the *execution token* (*xt*) of the new definition on the stack.  The definition does not have a name, but can only be referenced via *xt*.  `:noname` can be used to place anonymous definitions in a vector table.
+
+<a id="anon">`anon` *( -- xt )*  "anon"  
+Begin a new assembly primitive and make `Assembler` the active glossary.  Leave the *execution token* (*xt*) of the new primitive on the stack.  `anon` is like `:noname` for assembly primitives.
+
+<a id="constant">`constant` *( n "name" -- )*  "constant"  
 Create a new *constant* and place *n* in the constant's data field.  When invoked, the new word pushes *n* onto the Data Stack.
 
 *Example usage:*  
 `7 constant max-speed`  
 `... speed @ max-speed > if max-speed  speed ! endif ...`  
 
-`buffer:` *( u "name" -- )*  "buffer colon"  
+<a id="buffer-colon">`buffer:` *( u "name" -- )*  "buffer colon"  
 Create a new *RAM buffer*.  Place the current value of the RAMspace pointer into the buffer's *data field* and advance the pointer by *n* bytes.  When invoked, the buffer will push it's RAM address onto the stack for software to access, i.e. with `@` (fetch) or `!` (store).  All Defining Words that allot space in RAM implicitly invoke `buffer:`.
 
-`variable` *( "name" -- )*  "variable"  
+<a id="variable">`variable` *( "name" -- )*  "variable"  
 Create a new user variable.  A `variable` is a `buffer:` with one cell (4 bytes) allotted to it.
 
 *Example usage:*  
@@ -627,7 +633,7 @@ Create a new user variable.  A `variable` is a `buffer:` with one cell (4 bytes)
 `: heal ( n -- ) hitpoints +! ;`  
 `: damage ( n -- ) hitpoints @ swap - dup hitpoints ! 0< if die endif ;`  
 
-`value` *( "name" -- )*  "value"  
+<a id="value">`value` *( "name" -- )*  "value"  
 Create a new user value.  A `value` is the same as a `variable`, except whereas a `variable` pushes its address when invoked, a `value` automatically fetches the number at its address and pushes that.  To assign a number to a `value`, use `to` as explained below.  Under certain circumstances a `value` might be more convenient than a `variable`.
 
 *Example usage:*  
@@ -635,7 +641,7 @@ Create a new user value.  A `value` is the same as a `variable`, except whereas 
 `: die ( -- ) false to alive ;`  
 `: mainloop ( -- ) begin alive while ... repeat ;`  
 
-`hvariable` *( "name" -- )*  "H variable"  
+<a id="h-variable">`hvariable` *( "name" -- )*  "H variable"  
 `cvariable` *( "name" -- )*  "C variable"  
 `2variable` *( "name" -- )*  "two variable"  
 `hvalue` *( "name" -- )*  "H value"  
@@ -643,16 +649,16 @@ Create a new user value.  A `value` is the same as a `variable`, except whereas 
 `2value` *( "name" -- )*  "two value"  
 Allot RAM buffers of various widths.
 
-`to` *( x "name" -- )*  "to"  
+<a id="to">`to` *( x "name" -- )*  "to"  
 Store *x* at the address associated with *"name"*, which must have been previously defined as a `value`.  The number of bytes written to memory corresponds to the type of `value` that was used to define *"name"*.  If *"name"* is a `2value` then *x* is a double-cell number.  `to` is a compile-only word.
 
-`+to` *( x "name" -- )*  "plus to"  
+<a id="plus-to">`+to` *( x "name" -- )*  "plus to"  
 Similar to `to`, but this word *adds* its argument to the `value` associated with *"name"*.  `+to` is also a compile-only word.
 
-`defer` *( "name" -- )*  "defer"  
+<a id="defer">`defer` *( "name" -- )*  "defer"  
 Create a Deferred Word.  Allot one cell (4 bytes) of RAM to hold an *execution token* ("xt") which is executed whenever *"name"* is invoked.  Deferred Words are Forth's equivalent to "function pointers."
 
-`is` *( xt "name" -- )*  "is"  
+<a id="is">`is` *( xt "name" -- )*  "is"  
 Store the given *xt* (execution token) at the address associated with *"name"*, which must have been previously defined with `defer`.  When *"name"* is invoked it will execute *xt*.  `is` is a compile-only word.
 
 *Example usage:*  
@@ -661,22 +667,22 @@ Store the given *xt* (execution token) at the address associated with *"name"*, 
 `: hard-ai ( -- ) ... ;`  
 `: set-difficulty ( flag -- ) if ['] hard-ai else ['] easy-ai endif is cpu-player ;`  
 
-`action-of` *( "name" -- xt )*  "action of"  
+<a id="action-of">`action-of` *( "name" -- xt )*  "action of"  
 Return the *xt* that *"name"* is set to execute.  *"name"* must be a Deferred Word.  `action-of` is a compile-only word.
 
-`defer@` *( xt1 -- xt2 )*  "defer fetch"  
+<a id="defer-fetch">`defer@` *( xt1 -- xt2 )*  "defer fetch"  
 Like `action-of`, but `defer@` takes its argument from the stack instead of parsing it from the input buffer.  *xt1* must be the execution token for a Deferred Word.  `defer@` is a compile-only word.
 
-`defer!` *( xt1 xt2 -- )*  "defer store"  
+<a id="defer-store">`defer!` *( xt1 xt2 -- )*  "defer store"  
 Store *xt1* into the Deferred Word represented by *xt2*.  `defer!` is a compile-only word.
 
-`'` *( "name" -- xt )*  "tick"  
+<a id="tick-op">`'` *( "name" -- xt )*  "tick"  
 Parse *"name"* from the input buffer and return its execution token *xt*.  `'` can only be used in interpretation state (i.e. outside of a colon definition).
 
-`[']` *( "name" -- xt )*  "bracket tick"  
+<a id="bracket-tick">`[']` *( "name" -- xt )*  "bracket tick"  
 Parse *"name"* from the input buffer and return its execution token *xt*.  `[']` is a compile-only word.  Use `[']` when compiling and `'` when interpreting.
 
-`>body` *( xt -- addr )*  "to body"  
+<a id="to-body">`>body` *( xt -- addr )*  "to body"  
 Return the *data field address* of *xt*.  `>body` is a state-smart word: it can be used in both interpretation and compilation states.
 
 [↑ Contents ↑](#contents)  
@@ -820,6 +826,8 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 
 <h2 id="tick">'</h2>  
 
+[`'` *( "name" -- xt )*  "tick"](#tick-op)  Defining Words  
+
 [↑ Index ↑](#alphanumeric-index)  
 
 <h2 id="paren">(</h2>  
@@ -845,6 +853,7 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 [`+!` *( n addr -- )*  "plus store"](#plus-store)  Memory Operations  
 [`+culminate` *( R: limit index -- limit index' )*  "plus culminate"](#culminate)  Flow Control  
 [`+loop` *( n -- ) ( R: limit index -- limit index' | )*  "plus loop"](#plus-loop)  Flow Control  
+[`+to` *( x "name" -- )*  "plus to"](#plus-to)  Defining Words  
 
 [↑ Index ↑](#alphanumeric-index)  
 
@@ -859,6 +868,8 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 [↑ Index ↑](#alphanumeric-index)  
 
 <h2 id="comma">,</h2>  
+
+[`,` *( n -- )*  "comma"](#comma-op)  Defining Words  
 
 [↑ Index ↑](#alphanumeric-index)  
 
@@ -903,6 +914,7 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 [`2+!` *( dlo dhi addr -- )*  "two plus store"](#plus-store)  Memory Operations  
 [`2-` *( dlo dhi -- d'lo d'hi )*  "two minus"](#one-plus)  Arithmetic Operators  
 [`2-rot` *( a1 a2 b1 b2 c1 c2 -- c1 c2 a1 a2 b1 b2 )*  "two minus rote"](#2swap)  Data Stack Manipulators  
+[`2,` *( dlo dhi -- )*  "two comma"](#comma-op)  Defining Words  
 [`2/` *( dlo dhi -- d'lo d'hi )*  "two slash"](#two-star)  Arithmetic Operators  
 [`2>r` *( dlo dhi -- ) ( R: -- dlo dhi )*  "two to R"](#2to-r)  Return Stack Manipulators  
 [`2@` *( addr -- dlo dhi )*  "two fetch"](#fetch)  Memory Operations  
@@ -916,6 +928,8 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 [`2rot` *( a1 a2 b1 b2 c1 c2 -- b1 b2 c1 c2 a1 a2 )*  "two rote"](#2swap)  Data Stack Manipulators  
 [`2swap` *( a1 a2 b1 b2 -- b1 b2 a1 a2 )*  "two swap"](#2swap)  Data Stack Manipulators  
 [`2tuck` *( a1 a2 b1 b2 -- b1 b2 a1 a2 b1 b2 )*  "two tuck"](#2swap)  Data Stack Manipulators  
+[`2value` *( "name" -- )*  "two value"](#h-variable)  Defining Words  
+[`2variable` *( "name" -- )*  "two variable"](#h-variable)  Defining Words  
 
 [↑ Index ↑](#alphanumeric-index)  
 
@@ -939,9 +953,14 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 
 <h2 id="colon">:</h2>  
 
+[`:` *( "name" -- )*  "colon"](#colon-op)  Defining Words  
+[`:noname` *( -- xt )*  "colon no name"](#noname)  Defining Words  
+
 [↑ Index ↑](#alphanumeric-index)  
 
 <h2 id="semicolon">;</h2>  
+
+[`;` *( -- )*  "semicolon"](#semicolon-op)  Defining Words  
 
 [↑ Index ↑](#alphanumeric-index)  
 
@@ -963,6 +982,7 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 
 [`>` *( n1 n2 -- flag )*  "greater than"](#less-or-equal)  Comparators  
 [`>=` *( n1 n2 -- flag )*  "greater or equal"](#less-or-equal)  Comparators  
+[`>body` *( xt -- addr )*  "to body"](#to-body)  Defining Words  
 [`>r` *( n -- ) ( R: -- n )*  "to R"](#to-r)  Return Stack Manipulators  
 
 [↑ Index ↑](#alphanumeric-index)  
@@ -983,6 +1003,7 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 
 <h2 id="left-bracket">[</h2>  
 
+[`[']` *( "name" -- xt )*  "bracket-tick"](#bracket-tick)  Defining Words  
 [`[defined]` *( "name" -- flag )*  "bracket defined"](#bracket-defined)  Flow Control  
 [`[else]` *( -- )*  "bracket else"](#bracket-if)  Flow Control  
 [`[endif]` *( -- )*  "bracket end if"](#bracket-if)  Flow Control  
@@ -1016,10 +1037,12 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 
 ## A
 
+[`action-of` *( "name" -- xt )*  "action of"](#action-of)  Defining Words  
 [`again` *( -- )*  "again"](#again)  Flow Control  
 [`ahead` *( -- )*  "ahead"](#ahead)  Flow Control  
 [`alshift` *( n1 n2 -- n' )*  "A L shift"](#alshift)  Bitwise Operators  
 [`and` *( n1 n2 -- n' )*  "and"](#and)  Bitwise Operators  
+[`anon` *( -- xt )*  "anon"](#anon)  Defining Words  
 [`arshift` *( n1 n2 -- n' )*  "A R shift"](#arshift)  Bitwise Operators  
 
 [↑ Index ↑](#alphanumeric-index)  
@@ -1029,11 +1052,13 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 [`begin` *( n -- )*  "begin"](#begin)  Flow Control  
 [`blank` *( addr u -- )*  "blank"](#blank)  Memory Operations  
 [`bounds` *( addr u -- limit index' )*  "bounds"](#bounds)  Flow Control  
+[`buffer:` *( n "name" -- )*  "buffer colon"](#buffer-colon)  Defining Words  
 [`byte` *( -- n )*  "byte"](#byte)  Memory Operations  
 [`byte+` *( n -- n' )*  "byte plus"](#char-plus)  Memory Operations  
 [`byte-` *( n -- n' )*  "byte minus"](#char-plus)  Memory Operations  
 [`byte/` *( n -- n' )*  "byte slash"](#halves)  Memory Operations  
 [`bytes` *( n -- n' )*  "bytes"](#halves)  Memory Operations  
+[`bytes[` *( ... ] -- )*  "bytes bracket"](#chars-bracket)  Defining Words  
 
 [↑ Index ↑](#alphanumeric-index)  
 
@@ -1041,6 +1066,7 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 
 [`c!` *( c addr -- )*  "C store"](#store)  Memory Operations  
 [`c+!` *( c addr -- )*  "C plus store"](#plus-store)  Memory Operations  
+[`c,` *( c -- )*  "C comma"](#comma-op)  Defining Words  
 [`c@` *( addr -- c )*  "C fetch"](#fetch)  Memory Operations  
 [`case` *( value -- value )*  "case"](#case)  Flow Control  
 [`cell` *( -- n )*  "cell"](#byte)  Memory Operations  
@@ -1048,15 +1074,22 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 [`cell-` *( n -- n' )*  "cell minus"](#char-plus)  Memory Operations  
 [`cell/` *( n -- n' )*  "cell slash"](#halves)  Memory Operations  
 [`cells` *( n -- n' )*  "cells"](#halves)  Memory Operations  
+[`cells[` *( ... ] -- )*  "cellsbracket"](#chars-bracket)  Defining Words  
 [`char+` *( n -- n' )*  "char plus"](#char-plus)  Memory Operations  
 [`char-` *( n -- n' )*  "char minus"](#char-plus)  Memory Operations  
 [`char/` *( n -- n' )*  "char slash"](#halves)  Memory Operations  
 [`chars` *( n -- n' )*  "chars"](#halves)  Memory Operations  
+[`chars[` *( ... ] -- )*  "chars bracket"](#chars-bracket)  Defining Words  
 [`clrotate` *( c u -- c' )*  "C L rotate"](#clrotate)  Bitwise Operators  
 [`cmove` *( src dest length -- )*  "C move"](#cmove)  Memory Operations  
 [`cmove>` *( src dest length -- )*  "C move up"](#cmove-up)  Memory Operations  
+[`code` *( "name" -- )*  "code"](#code)  Defining Words  
+[`constant` *( n "name" -- )*  "constant"](#constant)  Defining Words  
+[`create` *( "name" -- )*  "create"](#create)  Defining Words  
 [`crrotate` *( c u -- c' )*  "C R rotate"](#crrotate)  Bitwise Operators  
 [`culminate` *( R: limit index -- limit index' )*  "culminate"](#culminate)  Flow Control  
+[`cvalue` *( "name" -- )*  "C value"](#h-variable)  Defining Words  
+[`cvariable` *( "name" -- )*  "C variable"](#h-variable)  Defining Words  
 
 [↑ Index ↑](#alphanumeric-index)  
 
@@ -1081,6 +1114,9 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 [`d>` *( d1lo d1hi d2lo d2hi -- flag )*  "D greater"](#d-equal)  Comparators  
 [`d>=` *( d1lo d1hi d2lo d2hi -- flag )*  "D greater or equal"](#d-equal)  Comparators  
 [`d>s` *( dlo dhi -- n )*  "D to S"](#d-to-s)  Arithmetic Operators  
+[`defer` *( "name" -- )*  "defer"](#defer)  Defining Words  
+[`defer!` *( xt1 xt2 -- )*  "defer store"](#defer-store)  Defining Words  
+[`defer@` *( xt1 -- xt2 )*  "defer fetch"](#defer-fetch)  Defining Words  
 [`demux` *( n mask -- n1 n2 )*  "demux"](#demux)  Bitwise Operators  
 [`dlshift` *( udlo udhi u -- ud'lo ud'hi )*  "D L shift"](#dlshift)  Bitwise Operators  
 [`dnegate` *( dlo dhi -- d'lo d'hi )*  "D negate"](#dnegate)  Arithmetic Operators  
@@ -1120,14 +1156,18 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 
 [`h!` *( h addr -- )*  "H store"](#store)  Memory Operations  
 [`h+!` *( h addr -- )*  "H plus store"](#plus-store)  Memory Operations  
+[`h,` *( h -- )*  "H comma"](#comma-op)  Defining Words  
 [`h@` *( addr -- h )*  "H fetch"](#fetch)  Memory Operations  
 [`half` *( -- n )*  "half"](#byte)  Memory Operations  
 [`half+` *( n -- n' )*  "half plus"](#char-plus)  Memory Operations  
 [`half-` *( n -- n' )*  "half minus"](#char-plus)  Memory Operations  
 [`half/` *( n -- n' )*  "half slash"](#halves)  Memory Operations  
 [`halves` *( n -- n' )*  "halves"](#halves)  Memory Operations  
+[`halves[` *( ... ] -- )*  "halves bracket"](#chars-bracket)  Defining Words  
 [`hlrotate` *( h u -- h' )*  "H L rotate"](#hlrotate)  Bitwise Operators  
 [`hrrotate` *( h u -- h' )*  "H R rotate"](#hrrotate)  Bitwise Operators  
+[`hvalue` *( "name" -- )*  "H value"](#h-variable)  Defining Words  
+[`hvariable` *( "name" -- )*  "H variable"](#h-variable)  Defining Words  
 
 [↑ Index ↑](#alphanumeric-index)  
 
@@ -1137,6 +1177,7 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 [`i'` *( -- limit ) ( R: limit index -- limit index )*  "I prime"](#i-prime)  Flow Control  
 [`if` *( n -- )*  "if"](#if)  Flow Control  
 [`invert` *( n -- n' )*  "invert"](#invert)  Bitwise Operators  
+[`is` *( xt "name" -- )*  "is"](#is)  Defining Words  
 
 [↑ Index ↑](#alphanumeric-index)  
 
@@ -1205,6 +1246,7 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 
 [`r>` *( -- n ) ( R: -- )*  "R from"](#r-from)  Return Stack Manipulators  
 [`r@` *( -- n ) ( R: -- n )*  "R fetch"](#r-fetch)  Return Stack Manipulators  
+[`rawcode` *( "name" -- )*  "rawcode"](#rawcode)  Defining Words  
 [`rdrop` *( R: -- n )*  "R drop"](#rdrop)  Return Stack Manipulators  
 [`rem` *( n1 n2 -- rem )*  "rem"](#umod)  Arithmetic Operators  
 [`repeat` *( -- )*  "repeat"](#repeat)  Flow Control  
@@ -1233,6 +1275,8 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 
 [`then` *( -- )*  "then"](#then)  Flow Control  
 [`third` *( a b c -- a b c a )*  "third"](#third)  Data Stack Manipulators  
+[`hvalue` *( "name" -- )*  "H value"](#h-variable)  Defining Words  
+[`to` *( x "name" -- )*  "to"](#to)  Defining Words  
 [`true` *( -- flag )*  "true"](#true)  Bitwise Operators  
 [`tuck` *( a b -- b a b )*  "tuck"](#tuck)  Data Stack Manipulators  
 
@@ -1265,6 +1309,9 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 
 ## V
 
+[`value` *( "name" -- )*  "value"](#value)  Defining Words  
+[`variable` *( "name" -- )*  "variable"](#variable)  Defining Words  
+
 [↑ Index ↑](#alphanumeric-index)  
 
 ## W
@@ -1285,6 +1332,8 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 [↑ Index ↑](#alphanumeric-index)  
 
 ## Z
+
+[`zeroes,` *( u -- )*  "zeroes comma"](#zeroes)  Defining Words  
 
 [↑ Index ↑](#alphanumeric-index)  
 
