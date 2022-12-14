@@ -1221,8 +1221,8 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 ## S
 
 [`s>d` *( n -- dlo dhi )*  "S to D"](#s-to-d)  Arithmetic Operators  
-[`sc@` *( addr -- n )*  "S C fetch"](#s-h-fetch)  Memory Operations  
-[`sh@` *( addr -- n )*  "S H fetch"](#s-h-fetch)  Memory Operations  
+[`sc@` *( addr -- n )*  "S C fetch"](#s-fetch)  Memory Operations  
+[`sh@` *( addr -- n )*  "S H fetch"](#s-fetch)  Memory Operations  
 [`sm/rem` *( dlo dhi n -- rem quot )*  "S M slash rem"](#sm-rem)  Arithmetic Operators  
 [`sqrt` *( u -- u' )*  "square root"](#root2)  Arithmetic Operators  
 [`swap` *( a b -- b a )*  "swap"](#swap)  Data Stack Manipulators  
