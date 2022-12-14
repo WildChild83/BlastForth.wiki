@@ -1058,7 +1058,7 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 [`byte-` *( n -- n' )*  "byte minus"](#char-plus)  Memory Operations  
 [`byte/` *( n -- n' )*  "byte slash"](#halves)  Memory Operations  
 [`bytes` *( n -- n' )*  "bytes"](#halves)  Memory Operations  
-[`bytes\[` *( ... ] -- )*  "bytes bracket"](#chars-bracket)  Defining Words  
+[`bytes[` *( ... \] -- )*  "bytes bracket"](#chars-bracket)  Defining Words  
 
 [↑ Index ↑](#alphanumeric-index)  
 
@@ -1074,12 +1074,12 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 [`cell-` *( n -- n' )*  "cell minus"](#char-plus)  Memory Operations  
 [`cell/` *( n -- n' )*  "cell slash"](#halves)  Memory Operations  
 [`cells` *( n -- n' )*  "cells"](#halves)  Memory Operations  
-[`cells\[` *( ... ] -- )*  "cellsbracket"](#chars-bracket)  Defining Words  
+[`cells[` *( ... \] -- )*  "cellsbracket"](#chars-bracket)  Defining Words  
 [`char+` *( n -- n' )*  "char plus"](#char-plus)  Memory Operations  
 [`char-` *( n -- n' )*  "char minus"](#char-plus)  Memory Operations  
 [`char/` *( n -- n' )*  "char slash"](#halves)  Memory Operations  
 [`chars` *( n -- n' )*  "chars"](#halves)  Memory Operations  
-[`chars\[` *( ... ] -- )*  "chars bracket"](#chars-bracket)  Defining Words  
+[`chars[` *( ... \] -- )*  "chars bracket"](#chars-bracket)  Defining Words  
 [`clrotate` *( c u -- c' )*  "C L rotate"](#clrotate)  Bitwise Operators  
 [`cmove` *( src dest length -- )*  "C move"](#cmove)  Memory Operations  
 [`cmove>` *( src dest length -- )*  "C move up"](#cmove-up)  Memory Operations  
@@ -1163,7 +1163,7 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 [`half-` *( n -- n' )*  "half minus"](#char-plus)  Memory Operations  
 [`half/` *( n -- n' )*  "half slash"](#halves)  Memory Operations  
 [`halves` *( n -- n' )*  "halves"](#halves)  Memory Operations  
-[`halves\[` *( ... ] -- )*  "halves bracket"](#chars-bracket)  Defining Words  
+[`halves[` *( ... \] -- )*  "halves bracket"](#chars-bracket)  Defining Words  
 [`hlrotate` *( h u -- h' )*  "H L rotate"](#hlrotate)  Bitwise Operators  
 [`hrrotate` *( h u -- h' )*  "H R rotate"](#hrrotate)  Bitwise Operators  
 [`hvalue` *( "name" -- )*  "H value"](#h-variable)  Defining Words  
