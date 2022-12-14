@@ -1022,7 +1022,7 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 <h2 id="left-bracket">[</h2>  
 
 [`[` *( -- )*  "bracket"](#bracket-op)  Defining Words  
-[`[']` *( "name" -- xt )*  "bracket-tick"](#bracket-tick)  Defining Words  
+[`[']` *( "name" -- xt )*  "bracket tick"](#bracket-tick)  Defining Words  
 [`[defined]` *( "name" -- flag )*  "bracket defined"](#bracket-defined)  Flow Control  
 [`[else]` *( -- )*  "bracket else"](#bracket-if)  Flow Control  
 [`[endif]` *( -- )*  "bracket end if"](#bracket-if)  Flow Control  
