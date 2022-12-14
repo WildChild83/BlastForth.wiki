@@ -1275,7 +1275,6 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 
 [`then` *( -- )*  "then"](#then)  Flow Control  
 [`third` *( a b c -- a b c a )*  "third"](#third)  Data Stack Manipulators  
-[`hvalue` *( "name" -- )*  "H value"](#h-variable)  Defining Words  
 [`to` *( x "name" -- )*  "to"](#to)  Defining Words  
 [`true` *( -- flag )*  "true"](#true)  Bitwise Operators  
 [`tuck` *( a b -- b a b )*  "tuck"](#tuck)  Data Stack Manipulators  
