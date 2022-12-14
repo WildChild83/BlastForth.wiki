@@ -802,6 +802,8 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 
 <h2 id="exclamation">!</h2>  
 
+[`!` *( n addr -- )*  "store"](#store)  Memory Operations  
+
 [↑ Index ↑](#alphanumeric-index)  
 
 <h2 id="number">#</h2>  
@@ -840,6 +842,7 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 <h2 id="plus">+</h2>  
 
 [`+` *( n1 n2 -- n' )*  "plus"](#plus-op)  Arithmetic Operators  
+[`+!` *( n addr -- )*  "plus store"](#plus-store)  Memory Operations  
 [`+culminate` *( R: limit index -- limit index' )*  "plus culminate"](#culminate)  Flow Control  
 [`+loop` *( n -- ) ( R: limit index -- limit index' | )*  "plus loop"](#plus-loop)  Flow Control  
 
@@ -894,12 +897,15 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 
 <h2 id="two">2</h2>  
 
-[`2*` *( n -- n' )*  "two star"](#two-star)  Arithmetic Operators  
-[`2+` *( n -- n' )*  "two plus"](#one-plus)  Arithmetic Operators  
-[`2-` *( n -- n' )*  "two minus"](#one-plus)  Arithmetic Operators  
-[`2/` *( n -- n' )*  "two slash"](#two-star)  Arithmetic Operators  
+[`2!` *( dlo dhi addr -- )*  "two store"](#store)  Memory Operations  
+[`2*` *( dlo dhi -- d'lo d'hi )*  "two star"](#two-star)  Arithmetic Operators  
+[`2+` *( dlo dhi -- d'lo d'hi )*  "two plus"](#one-plus)  Arithmetic Operators  
+[`2+!` *( dlo dhi addr -- )*  "two plus store"](#plus-store)  Memory Operations  
+[`2-` *( dlo dhi -- d'lo d'hi )*  "two minus"](#one-plus)  Arithmetic Operators  
 [`2-rot` *( a1 a2 b1 b2 c1 c2 -- c1 c2 a1 a2 b1 b2 )*  "two minus rote"](#2swap)  Data Stack Manipulators  
+[`2/` *( dlo dhi -- d'lo d'hi )*  "two slash"](#two-star)  Arithmetic Operators  
 [`2>r` *( dlo dhi -- ) ( R: -- dlo dhi )*  "two to R"](#2to-r)  Return Stack Manipulators  
+[`2@` *( addr -- dlo dhi )*  "two fetch"](#fetch)  Memory Operations  
 [`2drop` *( a1 a2 -- )*  "two drop"](#2swap)  Data Stack Manipulators  
 [`2dup` *( a1 a2 -- a1 a2 a1 a2 )*  "two doop"](#2swap)  Data Stack Manipulators  
 [`2nip` *( a1 a2 b1 b2 -- b1 b2 )*  "two nip"](#2swap)  Data Stack Manipulators  
@@ -971,6 +977,8 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 
 <h2 id="at">@</h2>  
 
+[`@` *( addr -- n )*  "fetch"](#fetch)  Memory Operations  
+
 [↑ Index ↑](#alphanumeric-index)  
 
 <h2 id="left-bracket">[</h2>  
@@ -1019,6 +1027,7 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 ## B
 
 [`begin` *( n -- )*  "begin"](#begin)  Flow Control  
+[`blank` *( addr u -- )*  "blank"](#blank)  Memory Operations  
 [`bounds` *( addr u -- limit index' )*  "bounds"](#bounds)  Flow Control  
 [`byte` *( -- n )*  "byte"](#byte)  Memory Operations  
 [`byte+` *( n -- n' )*  "byte plus"](#char-plus)  Memory Operations  
@@ -1030,6 +1039,9 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 
 ## C
 
+[`c!` *( c addr -- )*  "C store"](#store)  Memory Operations  
+[`c+!` *( c addr -- )*  "C plus store"](#plus-store)  Memory Operations  
+[`c@` *( addr -- c )*  "C fetch"](#fetch)  Memory Operations  
 [`case` *( value -- value )*  "case"](#case)  Flow Control  
 [`cell` *( -- n )*  "cell"](#byte)  Memory Operations  
 [`cell+` *( n -- n' )*  "cell plus"](#char-plus)  Memory Operations  
@@ -1041,6 +1053,8 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 [`char/` *( n -- n' )*  "char slash"](#halves)  Memory Operations  
 [`chars` *( n -- n' )*  "chars"](#halves)  Memory Operations  
 [`clrotate` *( c u -- c' )*  "C L rotate"](#clrotate)  Bitwise Operators  
+[`cmove` *( src dest length -- )*  "C move"](#cmove)  Memory Operations  
+[`cmove>` *( src dest length -- )*  "C move up"](#cmove-up)  Memory Operations  
 [`crrotate` *( c u -- c' )*  "C R rotate"](#crrotate)  Bitwise Operators  
 [`culminate` *( R: limit index -- limit index' )*  "culminate"](#culminate)  Flow Control  
 
@@ -1083,6 +1097,7 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 [`endcase` *( value -- )*  "end case"](#endcase)  Flow Control  
 [`endif` *( -- )*  "end if"](#endif)  Flow Control  
 [`endof` *( -- )*  "end of"](#endof)  Flow Control  
+[`erase` *( addr u -- )*  "erase"](#erase)  Memory Operations  
 [`exit` *( -- )*  "exit"](#exit)  Flow Control  
 
 [↑ Index ↑](#alphanumeric-index)  
@@ -1090,6 +1105,7 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 ## F
 
 [`false` *( -- flag )*  "false"](#false)  Bitwise Operators  
+[`fill` *( addr u c -- )*  "fill"](#fill)  Memory Operations  
 [`flag` *( n -- flag )*  "flag"](#flag)  Bitwise Operators  
 [`fm/mod` *( dlo dhi n -- mod quot )*  "F M slash mod"](#fm-mod)  Arithmetic Operators  
 [`fourth` *( a b c d -- a b c d a )*  "fourth"](#fourth)  Data Stack Manipulators  
@@ -1102,6 +1118,9 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 
 ## H
 
+[`h!` *( h addr -- )*  "H store"](#store)  Memory Operations  
+[`h+!` *( h addr -- )*  "H plus store"](#plus-store)  Memory Operations  
+[`h@` *( addr -- h )*  "H fetch"](#fetch)  Memory Operations  
 [`half` *( -- n )*  "half"](#byte)  Memory Operations  
 [`half+` *( n -- n' )*  "half plus"](#char-plus)  Memory Operations  
 [`half-` *( n -- n' )*  "half minus"](#char-plus)  Memory Operations  
@@ -1147,6 +1166,7 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 [`m*` *( n1 n2 -- d'lo d'hi )*  "M star"](#m-star)  Arithmetic Operators  
 [`m+` *( dlo dhi n -- d'lo d'hi )*  "M plus"](#m-plus)  Arithmetic Operators  
 [`mod` *( n1 n2 -- mod )*  "mod"](#umod)  Arithmetic Operators  
+[`move` *( src dest length -- )*  "move"](#move)  Memory Operations  
 [`mux` *( n1 n2 mask -- n' )*  "mux"](#mux)  Bitwise Operators  
 
 [↑ Index ↑](#alphanumeric-index)  
@@ -1163,6 +1183,8 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 
 [`of` *( value test -- value | )*  "of"](#of)  Flow Control  
 [`of?` *( value condition -- value | )*  "of question"](#of-question)  Flow Control  
+[`off` *( addr -- )*  "off"](#off)  Memory Operations  
+[`on` *( addr -- )*  "on"](#on)  Memory Operations  
 [`or` *( n1 n2 -- n' )*  "or"](#or)  Bitwise Operators  
 [`over` *( a b -- a b a )*  "over"](#over)  Data Stack Manipulators  
 
@@ -1199,6 +1221,8 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 ## S
 
 [`s>d` *( n -- dlo dhi )*  "S to D"](#s-to-d)  Arithmetic Operators  
+[`sc@` *( addr -- n )*  "S C fetch"](#s-h-fetch)  Memory Operations  
+[`sh@` *( addr -- n )*  "S H fetch"](#s-h-fetch)  Memory Operations  
 [`sm/rem` *( dlo dhi n -- rem quot )*  "S M slash rem"](#sm-rem)  Arithmetic Operators  
 [`sqrt` *( u -- u' )*  "square root"](#root2)  Arithmetic Operators  
 [`swap` *( a b -- b a )*  "swap"](#swap)  Data Stack Manipulators  
