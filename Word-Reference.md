@@ -1074,7 +1074,7 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 [`cell-` *( n -- n' )*  "cell minus"](#char-plus)  Memory Operations  
 [`cell/` *( n -- n' )*  "cell slash"](#halves)  Memory Operations  
 [`cells` *( n -- n' )*  "cells"](#halves)  Memory Operations  
-[`cells[` *( ... \] -- )*  "cellsbracket"](#chars-bracket)  Defining Words  
+[`cells[` *( ... \] -- )*  "cells bracket"](#chars-bracket)  Defining Words  
 [`char+` *( n -- n' )*  "char plus"](#char-plus)  Memory Operations  
 [`char-` *( n -- n' )*  "char minus"](#char-plus)  Memory Operations  
 [`char/` *( n -- n' )*  "char slash"](#halves)  Memory Operations  
