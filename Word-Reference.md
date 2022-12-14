@@ -556,6 +556,27 @@ Fill the region described by *addr, u* with spaces.
 `cell` *( -- 4 )*  "cell"  
 Push a literal 1, 2, or 4 onto the stack.  Note that the word `char` is NOT a synonym for `byte`, as it is already has a defined behavior.  See the *String Operators* section for the definition of `char`.
 
+<a id="pad">`pad` *( -- addr )*  
+Return the starting address of a region of *scratch memory*, which can be utilized for temporary data storage.  The `pad` region is always available; it does not need to be *allocated* and cannot be *freed*.
+
+<a id="pad-size">`pad-size` *( -- u )*  
+Return the size in bytes of the region returned by `pad`.  The default size is 64 bytes, and this can be changed in the *system/allocate.fs* file.  
+
+<a id="allocate">`allocate` *( u -- addr ior )*  
+Dynamically allocate *u* bytes from the free memory pool.  *Addr* is the starting address of the allocated region, and *ior* is zero if the operation succeeded or a non-zero throw code on failure (i.e. if not enough free memory is available).
+
+<a id="free">`free` *( addr -- ior )*  
+Return the region starting at *addr* to the free memory pool.  *Addr* must have been obtained from a previous call to `allocate` or `resize`.  *Ior* is zero if the operation succeeded or a non-zero throw code on failure.  Note that if you `free` an address twice, or `free` an address that wasn't returned by `allocate` or `resize`, the memory pool will be corrupted and undefined behavior will result.
+
+<a id="allocation">`allocation` *( addr -- u )*  
+Return the size in bytes of the region starting at *addr*, which must have been obtained from a previous call to `allocate` or `resize`.  The returned size will always be equal to or greater than the argument previously passed to `allocate` or `resize`.
+
+<a id="resize">`resize` *( addr1 u -- addr2 ior )*  
+Change the size of the region starting at *addr1* to *u* bytes.  *Addr2* is the region's new starting address, and *ior* is zero if the operation succeeded or a non-zero throw code on failure.  *Addr1* must have been obtained from a previous call to `allocate` or `resize`.
+
+<a id="available">`available` *( -- u )*  
+Return the size in bytes of the remaining free memory pool.  This number is decreased by `allocate` and increased by `free`.
+
 [↑ Contents ↑](#contents)  
 
 # Defining Words
@@ -1063,10 +1084,13 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 [`action-of` *( "name" -- xt )*  "action of"](#action-of)  Defining Words  
 [`again` *( -- )*  "again"](#again)  Flow Control  
 [`ahead` *( -- )*  "ahead"](#ahead)  Flow Control  
+[`allocate` *( u -- addr ior )*  "allocate"](#allocate)  Memory Operations  
+[`allocation` *( addr -- u )*  "allocation"](#allocation)  Memory Operations  
 [`alshift` *( n1 n2 -- n' )*  "A L shift"](#alshift)  Bitwise Operators  
 [`and` *( n1 n2 -- n' )*  "and"](#and)  Bitwise Operators  
 [`anon` *( -- xt )*  "anon"](#anon)  Defining Words  
 [`arshift` *( n1 n2 -- n' )*  "A R shift"](#arshift)  Bitwise Operators  
+[`available` *( -- u )*  "available"](#available)  Memory Operations  
 
 [↑ Index ↑](#alphanumeric-index)  
 
@@ -1168,6 +1192,7 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 [`flag` *( n -- flag )*  "flag"](#flag)  Bitwise Operators  
 [`fm/mod` *( dlo dhi n -- mod quot )*  "F M slash mod"](#fm-mod)  Arithmetic Operators  
 [`fourth` *( a b c d -- a b c d a )*  "fourth"](#fourth)  Data Stack Manipulators  
+[`free` *( addr -- ior )*  "free"](#free)  Memory Operations  
 
 [↑ Index ↑](#alphanumeric-index)  
 
@@ -1257,6 +1282,8 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 
 ## P
 
+[`pad` *( -- addr )*  "pad"](#pad)  Memory Operations  
+[`pad-size` *( -- u )*  "pad size"](#pad-size)  Memory Operations  
 [`pick` *( xn..x0 n -- xn..x0 xn )*  "pick"](#pick)  Data Stack Manipulators  
 [`power2` *( u -- u' )*  "power two"](#power2)  Arithmetic Operators  
 
@@ -1274,6 +1301,7 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 [`rdrop` *( R: -- n )*  "R drop"](#rdrop)  Return Stack Manipulators  
 [`rem` *( n1 n2 -- rem )*  "rem"](#umod)  Arithmetic Operators  
 [`repeat` *( -- )*  "repeat"](#repeat)  Flow Control  
+[`resize` *( addr1 u -- addr2 ior )*  "resize"](#resize)  Memory Operations  
 [`roll` *( xn..x0 n -- xn-1..x0 xn )*  "roll"](#roll)  Data Stack Manipulators  
 [`root2` *( u -- u' )*  "root two"](#root2)  Arithmetic Operators  
 [`rot` *( a b c -- b c a )*  "rote"](#rot)  Data Stack Manipulators  
