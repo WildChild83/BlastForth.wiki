@@ -474,7 +474,7 @@ Drop *value* and continue execution, exiting the `case..endcase` structure.
 ````
 
 <a id="catch">`catch` *( xt -- ior )*  "catch"  
-Push a new *exception frame* onto the Exception Stack.  Execute *xt* and catch any exceptions thrown by *xt*.  If an exception occurs, restore the Data and Return stacks to the state they were in when *xt* was first executed, and return the Throw Code in *ior*.  If no exception occurs, pop the execution frame and return zero in *ior*.
+Push a new *exception frame* onto the Exception Stack.  Execute *xt* and catch any exceptions thrown by *xt*.  If an exception occurs, restore the Data and Return stacks to the state they were in when *xt* was first executed, and return the Throw Code in *ior*.  If no exception is thrown, pop the exception frame and return zero in *ior*.
 
 <a id="throw">`throw` *( ior -- )*  "throw"  
 If *ior* is non-zero, pop an *exception frame* from the Exception Stack and continue execution at the `catch` that pushed the frame, passing *ior* as the Throw Code.  If *ior* is zero (indicating no error occurred), drop it and continue normal execution.  See the file *system/exceptions.fs* for a list of pre-defined Throw Codes.
