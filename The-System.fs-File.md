@@ -30,19 +30,17 @@ And actually, that's all `make` is: an alias for `constant`.  In fact you can ch
 
 # Sega ROM Header
 
+# Code Base
+
 # The "Next" Mechanism
 
 # Floating-Point Stack
 
+# System Modules
+
 # Sound Driver
 
-# Default Video Configuration
+# Video Configuration
 
-# Program Entry Point
-
-### User Code entry point
-
-### System Start-Up: Assembly part
-
-### System Start-Up: Forth part
+# End of System Code
 
