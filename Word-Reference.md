@@ -473,6 +473,12 @@ Drop *value* and continue execution, exiting the `case..endcase` structure.
     endcase ;
 ````
 
+<a id="catch">`catch` *( xt -- ior )*  "catch"  
+Push a new *exception frame* onto the Exception Stack.  Execute *xt* and catch any exceptions thrown by *xt*.  If an exception occurs, restore the Data and Return stacks to the state they were in when *xt* was first executed, and return the Throw Code in *ior*.  If no exception occurs, pop the execution frame and return zero in *ior*.
+
+<a id="throw">`throw` *( ior -- )*  "throw"  
+If *ior* is non-zero, pop an *exception frame* from the Exception Stack and continue execution at the `catch` that pushed the frame, passing *ior* as the Throw Code.  If *ior* is zero (indicating no error occurred), drop it and continue normal execution.  See the file *system/exceptions.fs* for a list of pre-defined Throw Codes.
+
 <a id="bracket-if">`[if]` *( n -- )*  "bracket if"  
 `[else]` *( -- )*  "bracket else"  
 `[then]` *( -- )*  "bracket then"  
@@ -1119,6 +1125,7 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 [`c,` *( c -- )*  "C comma"](#comma-op)  Defining Words  
 [`c@` *( addr -- c )*  "C fetch"](#fetch)  Memory Operations  
 [`case` *( value -- value )*  "case"](#case)  Flow Control  
+[`catch` *( xt -- ior)*  "catch"](#catch)  Flow Control  
 [`cell` *( -- n )*  "cell"](#byte)  Memory Operations  
 [`cell+` *( n -- n' )*  "cell plus"](#char-plus)  Memory Operations  
 [`cell-` *( n -- n' )*  "cell minus"](#char-plus)  Memory Operations  
@@ -1331,6 +1338,7 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 
 [`then` *( -- )*  "then"](#then)  Flow Control  
 [`third` *( a b c -- a b c a )*  "third"](#third)  Data Stack Manipulators  
+[`throw` *( ior -- )*  "throw"](#throw)  Flow Control  
 [`to` *( x "name" -- )*  "to"](#to)  Defining Words  
 [`true` *( -- flag )*  "true"](#true)  Bitwise Operators  
 [`tuck` *( a b -- b a b )*  "tuck"](#tuck)  Data Stack Manipulators  
