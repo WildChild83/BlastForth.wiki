@@ -17,12 +17,10 @@ And actually, that's all `make` is: an alias for `constant`.  In fact you can ch
 
 `true make Optimization`  
 
-```
-128 bytes make StackSize
- 64 bytes make ReturnStackSize
- 64 bytes make FloatStackSize
- 32 bytes make ExceptionStackSize
-```
+`128 bytes make StackSize`  
+` 64 bytes make ReturnStackSize`  
+` 64 bytes make FloatStackSize`  
+` 32 bytes make ExceptionStackSize`  
 
 `16 make DMAQueueItems`  
 
