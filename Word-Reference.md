@@ -625,6 +625,10 @@ Parse and compile a number from the input buffer, and repeat until a right brack
 <a id="constant">`constant` *( n "name" -- )*  "constant"  
 Create a new *constant* and place *n* in the constant's data field.  When invoked, the new word pushes *n* onto the Data Stack.
 
+*Example usage:*  
+`7 constant max-speed`  
+`... speed @ max-speed > if max-speed  speed ! endif ...`  
+
 <a id="colon-op">`:` *( "name" -- )*  "colon"  
 Create a new *colon definition* and switch the environment to *compilation state*.  Compile each subsequent word's address into the *data field* of the new colon definition (using `,`), until a `;` (semicolon) is encountered.  Once compiled, the new word can be invoked by other words like a "subroutine call."
 
@@ -667,10 +671,6 @@ Begin a new colon definition and place the interpreter in *compilation* state.  
 
 <a id="anon">`anon` *( -- xt )*  "anon"  
 Begin a new assembly primitive and make `Assembler` the active glossary.  Leave the *execution token* (*xt*) of the new primitive on the stack.  `anon` is like `:noname` for assembly primitives.
-
-*Example usage:*  
-`7 constant max-speed`  
-`... speed @ max-speed > if max-speed  speed ! endif ...`  
 
 <a id="buffer-colon">`buffer:` *( u "name" -- )*  "buffer colon"  
 Create a new *RAM buffer*.  Place the current value of the RAMspace pointer into the buffer's *data field* and advance the pointer by *n* bytes.  When invoked, the buffer will push it's RAM address onto the stack for software to access, i.e. with `@` (fetch) or `!` (store).  The new buffer exists in *linear memory*, which is allotted at compile time and is different from *dynamic memory*, which is allocated at run time by `allocate`.  All Defining Words that allot space in RAM use linear memory and implicitly invoke `buffer:`.
