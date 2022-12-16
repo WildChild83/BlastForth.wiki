@@ -477,7 +477,10 @@ Drop *value* and continue execution, exiting the `case..endcase` structure.
 Push a new *exception frame* onto the Exception Stack.  Execute *xt* and catch any exceptions thrown by *xt*.  If an exception occurs, restore the Data and Return stacks to the state they were in when *xt* was first executed, and return the Throw Code in *ior*.  If no exception is thrown, pop the exception frame and return zero in *ior*.
 
 <a id="throw">`throw` *( ior -- )*  "throw"  
-If *ior* is non-zero, pop an *exception frame* from the Exception Stack and continue execution at the `catch` that pushed the frame, passing *ior* as the Throw Code.  If *ior* is zero (indicating no error occurred), drop it and continue normal execution.  See the file *system/exceptions.fs* for a list of pre-defined Throw Codes.
+If *ior* is zero (indicating no error occurred), drop it and continue normal execution.  If *ior* is non-zero, pop an *exception frame* from the Exception Stack and continue execution at the `catch` that pushed the frame, passing *ior* as the Throw Code.  If the Exception Stack is empty (i.e. an "uncaught exception" occurs), then invoke `crash-system`, explained below. See the file *system/exceptions.fs* for a list of pre-defined Throw Codes.
+
+<a id="crash-system">`crash-system` *( ior -- )*  "crash system"  
+The behavior of `crash-system` depends on the *Debug* attribute in the *system.fs* file.  If *Debug* is *true* (meaning the program was compiled in Debug Mode), then initialize terminal output, display a stack trace and an error message corresponding to the value of *ior*, and lock the CPU.  If *Debug* is *false* (indicating a Release Mode build), then soft-reset the system.
 
 <a id="bracket-if">`[if]` *( n -- )*  "bracket if"  
 `[else]` *( -- )*  "bracket else"  
@@ -1142,6 +1145,7 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 [`cmove>` *( src dest length -- )*  "C move up"](#cmove-up)  Memory Operations  
 [`code` *( "name" -- )*  "code"](#code)  Defining Words  
 [`constant` *( n "name" -- )*  "constant"](#constant)  Defining Words  
+[`crash-system` *( ior -- )*  "crash system")[#crash-system)  Flow Control  
 [`create` *( "name" -- )*  "create"](#create)  Defining Words  
 [`crrotate` *( c u -- c' )*  "C R rotate"](#crrotate)  Bitwise Operators  
 [`culminate` *( R: limit index -- limit index' )*  "culminate"](#culminate)  Flow Control  
