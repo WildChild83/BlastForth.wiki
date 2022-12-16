@@ -1145,7 +1145,7 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 [`cmove>` *( src dest length -- )*  "C move up"](#cmove-up)  Memory Operations  
 [`code` *( "name" -- )*  "code"](#code)  Defining Words  
 [`constant` *( n "name" -- )*  "constant"](#constant)  Defining Words  
-[`crash-system` *( ior -- )*  "crash system")[#crash-system)  Flow Control  
+[`crash-system` *( ior -- )*  "crash system"](#crash-system)  Flow Control  
 [`create` *( "name" -- )*  "create"](#create)  Defining Words  
 [`crrotate` *( c u -- c' )*  "C R rotate"](#crrotate)  Bitwise Operators  
 [`culminate` *( R: limit index -- limit index' )*  "culminate"](#culminate)  Flow Control  
