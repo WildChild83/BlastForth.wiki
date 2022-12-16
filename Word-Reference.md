@@ -1273,6 +1273,7 @@ Parse *"text"*, delimited by a *right parenthesis* character, and display the st
 
 [`m*` *( n1 n2 -- d'lo d'hi )*  "M star"](#m-star)  Arithmetic Operators  
 [`m+` *( dlo dhi n -- d'lo d'hi )*  "M plus"](#m-plus)  Arithmetic Operators  
+[`marker` *( "name" -- )*  "marker"](#marker)  Defining Words  
 [`mod` *( n1 n2 -- mod )*  "mod"](#umod)  Arithmetic Operators  
 [`move` *( src dest length -- )*  "move"](#move)  Memory Operations  
 [`mux` *( n1 n2 mask -- n' )*  "mux"](#mux)  Bitwise Operators  
