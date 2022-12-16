@@ -572,10 +572,10 @@ Return the starting address of a region of *scratch memory*, which can be utiliz
 Return the size in bytes of the region returned by `pad`.  The default size is 64 bytes, and this can be changed in the *system/allocate.fs* file.  
 
 <a id="allocate">`allocate` *( u -- addr ior )*  
-Dynamically allocate *u* bytes from the free memory pool.  *Addr* is the starting address of the allocated region, and *ior* is zero if the operation succeeded or a non-zero throw code on failure (i.e. if not enough free memory is available).
+Allocate *u* bytes from the *dynamic memory* pool.  *Addr* is the starting address of the allocated region, and *ior* is zero if the operation succeeded or a non-zero throw code on failure (i.e. if not enough dynamic memory is available).
 
 <a id="free">`free` *( addr -- ior )*  
-Return the region starting at *addr* to the free memory pool.  *Addr* must have been obtained by a previous call to `allocate` or `resize`.  *Ior* is zero if the operation succeeded or a non-zero throw code on failure.  Note that if you `free` an address twice, or `free` an address that wasn't returned by `allocate` or `resize`, the memory pool will be corrupted and undefined behavior will result.
+Return the region starting at *addr* to the *dynamic memory* pool.  *Addr* must have been obtained by a previous call to `allocate` or `resize`.  *Ior* is zero if the operation succeeded or a non-zero throw code on failure.  Note that if you `free` an address twice, or `free` an address that wasn't returned by `allocate` or `resize`, the memory pool will be corrupted and undefined behavior will result.
 
 <a id="allocation">`allocation` *( addr -- u )*  
 Return the size in bytes of the region starting at *addr*, which must have been obtained by a previous call to `allocate` or `resize`.  The returned size will always be equal to or greater than the argument previously passed to `allocate` or `resize`.
@@ -584,10 +584,10 @@ Return the size in bytes of the region starting at *addr*, which must have been 
 Change the size of the region starting at *addr1* to *u* bytes.  *Addr2* is the region's new starting address, and *ior* is zero if the operation succeeded or a non-zero throw code on failure.  *Addr1* must have been obtained by a previous call to `allocate` or `resize`.
 
 <a id="available">`available` *( -- u )*  
-Return the size in bytes of the remaining free memory pool.  This number is decreased by `allocate` and increased by `free`.
+Return the size in bytes of the remaining dynamic memory pool.  This number is decreased by `allocate` and increased by `free`.
 
 <a id="init-memory">`init-memory` *( -- )*  
-*Initialize* the free memory pool.  This invalidates all addresses obtained by `allocate` or `resize`, and resets `available` to its maximum value.
+*Initialize* the dynamic memory pool.  This invalidates all addresses obtained by `allocate` or `resize`, and resets `available` to its maximum value.
 
 [↑ Contents ↑](#contents)  
 
