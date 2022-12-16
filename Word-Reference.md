@@ -748,34 +748,34 @@ BlastForth does NOT use ASCII nor Unicode character codes.  It uses a custom cha
 
 Unless otherwise noted, the words in this and all subsequent sections are *compile-only* words, and cannot be used in interpretation state.
 
-`emit` *( c -- )*  "emit"  
+<a id="emit">`emit` *( c -- )*  "emit"  
 Display the 8-bit character *c* on the terminal and advance the cursor one unit to the right.
 
-`space` *( -- )*  "space"  
+<a id="space">`space` *( -- )*  "space"  
 Emit one space to the terminal.  Equivalent to `bl emit`.
 
-`spaces` *( n -- )*  "spaces"  
+<a id="spaces">`spaces` *( n -- )*  "spaces"  
 If *n* is greater than zero, emit *n* spaces to the terminal.
 
-`type` *( addr u -- )*  "type"  
+<a id="type">`type` *( addr u -- )*  "type"  
 Display the string described by *addr, u* on the terminal and advance the cursor accordingly.
 
-`cr` *( -- )*  "C R"  
+<a id="cr">`cr` *( -- )*  "C R"  
 Perform a *carriage return*.  Move the terminal cursor to the far left column and one row downward.
 
-`page` *( -- )*  "page"  
+<a id="page">`page` *( -- )*  "page"  
 Move the terminal cursor to the top left corner of the active plane and clear the plane to blank characters.
 
-`char` *( "name" -- c )*  "char"  
+<a id="char">`char` *( "name" -- c )*  "char"  
 Parse *"name"* from the input buffer and return the first character of *"name"*, discarding any subsequent characters.  `char` can only be used in *interpretation* state.
 
-`[char]` *( "name" -- c )*  "bracket char"  
+<a id="bracket-char">`[char]` *( "name" -- c )*  "bracket char"  
 Parse *"name"* from the input buffer and return the first character of *"name"*, discarding any subsequent characters.  Use `[char]` when compiling and `char` when interpreting.
 
-`bl` *( -- c )*  "B L"  
+<a id="bl">`bl` *( -- c )*  "B L"  
 Push the character code for a *blank* (i.e. space) onto the stack.  Because the text parser uses whitespace as the delimiter between tokens, this is the only way for software to get the blank character. `bl` is a state-smart word and can be used in both interpretation and compilation states.
 
-`s"` *( "text" -- addr u )*  "S quote"  
+<a id="s-quote">`s"` *( "text" -- addr u )*  "S quote"  
 Parse *"text"*, delimited by a double quote (") character, from the input buffer and compile the string into the current colon definition.  When executed, push the string's starting address *addr* and length *u* onto the stack.  Note that a space must exist between the `s"` and the first character of the string.
 
 *Example usage:*  
@@ -789,11 +789,88 @@ Parse *"text"*, delimited by a double quote (") character, from the input buffer
     endcase ;
 ```
 
-`."` *( "text" -- )*  "dot quote"  
+<a id="dot-quote">`."` *( "text" -- )*  "dot quote"  
 Similar to `s"`, except `."` types the string on the terminal display instead of pushing it onto the stack.  `."` is the standard way to display a message to the user.
 
-`.(` *( "text" -- )*  "dot paren"  
+<a id="dot=paren">`.(` *( "text" -- )*  "dot paren"  
 Parse *"text"*, delimited by a *right parenthesis* character, and display the string immediately, at compile time, on the host machine's terminal.  Nothing is compiled into the ROM file.  `.(` is the standard way to display a message to the *programmer*.
+
+<a id="dot-flag">`.flag` *( flag -- )*  "dot flag"  
+If *flag* is zero, type *"no"* to the terminal.  If *flag* is non-zero, type *"yes"*.
+
+<a id="base">`base` *( -- addr )*  "base"  
+Return the address of a cell containing the current number radix.  Words that type numbers to the terminal type them in the number base corresponding to `base`.
+
+<a id="decimal">`decimal` *( -- )*  "decimal"  
+Store 10 into `base`.  Numbers will now be displayed in base ten.
+
+<a id="hex">`hex` *( -- )*  "hex"  
+Store 16 into `base`.  Numbers will now be displayed in base sixteen.
+
+<a id="dot-op">`.` *( n -- )*  "dot"  
+Type the *signed* number *n* to the terminal, using the value in `base` as the number radix, followed by a space.
+
+<a id="u-dot">`u.` *( u -- )*  "U dot"  
+Type the *unsigned* number *u* to the terminal, using the value in `base` as the number radix, followed by a space.
+
+<a id="d-dot">`d.` *( dlo dhi -- )*  "D dot"  
+Type the *signed* double-cell number *d* to the terminal, using the value in `base` as the number radix, followed by a space.
+
+<a id="ud-dot">`ud.` *( udlo udhi -- )*  "U D dot"  
+Type the *unsigned* double-cell number *ud* to the terminal, using the value in `base` as the number radix, followed by a space.
+
+<a id="dot-r">`.r` *( n align -- )*  "dot R"  
+`u.r` *( u align -- )*  "U dot R"  
+`d.r` *( dlo dhi align -- )*  "D dot R"  
+`ud.r` *( udlo udhi align -- )*  "U D dot R"  
+Type the given number to the terminal using *right alignment*.  The *align* parameter determines how wide of a column to display the number in.
+
+<a id="hex-dot">`hex.` *( u -- )*  "hex dot"  
+Type the number *u* in base sixteen, preceded by a "$" character, and ignore the value in `base`.
+
+<a id="dhex-dot">`dhex.` *( udlo udhi -- )*  "hex dot"  
+Type the double-cell number *ud* in base sixteen, preceded by a "$" character, and ignore the value in `base`.
+
+<a id="string">`string` *( n -- addr u )*  "string"  
+Convert the *signed* number *n* to a string using the *numeric string buffer*.  If the returned string is to be preserved then it should be moved (using `cmove`) to a permanent location as soon as possible.
+
+<a id="ustring">`ustring` *( u -- addr u )*  "U string"  
+Convert the *unsigned* number *u* to a string using the *numeric string buffer*.  If the returned string is to be preserved then it should be moved (using `cmove`) to a permanent location as soon as possible.
+
+<a id="dstring">`dstring` *( dlo dhi -- addr u )*  "D string"  
+Convert the *signed* double-cell number *d* to a string using the *numeric string buffer*.  If the returned string is to be preserved then it should be moved (using `cmove`) to a permanent location as soon as possible.
+
+<a id="udstring">`udstring` *( udlo udhi -- addr u )*  "U D string"  
+Convert the *unsigned* double-cell number *ud* to a string using the *numeric string buffer*.  If the returned string is to be preserved then it should be moved (using `cmove`) to a permanent location as soon as possible.
+
+<a id="less-number">`<#` *( -- )*  "less number"  
+Reset the *numeric string buffer* for a new number-to-string conversion.
+
+<a id="less-double-number">`<##` is a synonym of `<#`.
+
+<a id="hold">`hold` *( c -- )*  "hold"  
+Append the character *c* to the beginning of the numeric string buffer.  `hold` must occur between `<#` and `#>`, or between `<##` and `##>`.
+
+<a id="number-op">`#` *( u -- u' )*  "number"  
+Divide *u* by the value in `base`, leaving the quotient on the stack, and appending the remainder's character code to the beginning of the numeric string buffer.  `#` must occur between `<#` and `#>`.  Note that `#` operates on *single-cell numbers*, which is different from a Standard Forth implementation where it operates on double-cell numbers.  For double-cell number conversion use `##` instead.
+
+<a id="number-number">`##` *( udlo udhi -- ud'lo ud'hi )*  "double number"  
+Divide the double-cell number *ud* by the value in `base`, leaving the double-cell quotient on the stack and appending the remainder's character code to the beginning of the numeric string buffer.  `##` must occur between `<##` and `##>`.
+
+<a id="number-s">`#s` *( u -- 0 )*  "numbers"  
+Perform the function of `#` at least once and repeat until *u* is zero.  `#s` must occur between `<#` and `#>`.
+
+<a id="double-number-s">`##s` *( udlo udhi -- 0 0 )*  "double numbers"  
+Perform the function of `##` at least once and repeat until *ud* is zero.  `##s` must occur between `<##` and `##>`.
+
+<a id="sign">`sign` *( n -- )*  "sign"  
+If *n* is less than zero, append a "-" (negative) character to the beginning of the numeric string buffer.  `sign` must occur between `<#` and `#>`, or between `<##` and `##>`.
+
+<a id="number-greater">`#>` *( u -- addr' u' )*  "number greater"  
+Drop *u* and return the address and length of the converted string, which resides within the *numeric string buffer*.
+
+<a id="double-number-greater">`##>` *( udlo udhi -- addr' u' )*  "double number greater"  
+Drop *ud* and return the address and length of the converted string, which resides within the *numeric string buffer*.
 
 [↑ Contents ↑](#contents)  
 
