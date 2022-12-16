@@ -735,6 +735,9 @@ Parse *"name"* from the input buffer and return its execution token *xt*.  `[']`
 <a id="to-body">`>body` *( xt -- addr )*  "to body"  
 Return the *data field address* of *xt*.  `>body` is a state-smart word: it can be used in both interpretation and compilation states.
 
+<a id="marker">`marker` *( "name" -- )*  "marker"  
+Create a new *marker*.  When invoked, the `marker` erases all definitions from the compile-time environment that were defined after itself, including it's own definition.  Every word defined after the `marker` becomes unavailable once the marker is invoked.  Additionally, the *RAMspace* pointer is reset to the point it was at when the `marker` was defined (but the *ROMspace* pointer is unmodified).  The use of `marker` allows your program to consist of multiple, independent modules (i.e. title screen, overworld map, and level engine) that reuse the same linear RAM space, while also avoiding naming conflicts.
+
 [↑ Contents ↑](#contents)  
 
 # String Operators
